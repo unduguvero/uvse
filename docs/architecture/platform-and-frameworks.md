@@ -9,7 +9,7 @@ description: Role of Next.js, Astro/Starlight, FastAPI, SurfaceKit and NativeKit
 
 The hub architecture remains **proposed**, while the reusable **UVSE SurfaceKit implementation is verified on its own main branch**. Use **Next.js App Router + React + TypeScript** for a heavily interactive, authenticated Control Center; **Astro + Starlight** for searchable versioned documents and training; **FastAPI** for authoritative domain operations; **SurfaceKit** for browser React UI; and **NativeKit** for Expo/React Native. These are **independent repositories**, not a unified Git monorepo.
 
-The 18 November 2026 SurfaceKit release-candidate work merged to main at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e). Its clean Next/Vite and Astro/Starlight consumer fixtures passed locally, but no public package release, Control Center adoption or hosted UVSE Starlight site is proven.
+The SurfaceKit release-candidate acceptance lineage merged at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); latest GitHub main at the [18 November cross-repo audit](../status/workspace-main-audit-2026-11-18.md) is **f13b024** after more commits. The earlier clean Next/Vite and Astro/Starlight fixtures passed locally; affected latest-head tests, immutable package publication, uvse-web/Control Center adoption and a hosted Starlight site are unverified. UVSE production remains **NO-GO**.
 
 ## Framework responsibilities
 

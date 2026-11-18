@@ -5,7 +5,7 @@ description: Versioned and verified UVSE reference and role-specific user guidan
 
 # Documentation and role-specific training manuals
 
-**Current status:** architecture and authoring policy in Markdown; automated manual generation, screenshot approval workflow and Starlight delivery remain planned.
+**Current status:** architecture and authoring policy in Markdown; automated manual generation, screenshot approval workflow and Starlight delivery remain planned. Current mobile evidence includes 139 hashed **HTML prototype reference states**, not 139 verified application screens; see the [18 November workspace audit](../status/workspace-main-audit-2026-11-18.md).
 
 ## Knowledge types
 

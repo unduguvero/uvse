@@ -5,11 +5,26 @@ description: Define auditable gates and decisions across the independent UVSE re
 
 # Production Readiness Control Center
 
-**Status:** specification only; no Control Center application or readiness database has been deployed by this documentation work.
+**Status:** specification only; no Control Center application or readiness database has been deployed. **Authoritative UVSE production decision: NO-GO** ([uvse-api, 17 November](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md)). The [18 November multi-repo audit](../status/workspace-main-audit-2026-11-18.md) reconfirms unresolved P0 gates; it is not a new release approval.
 
 ## Objective
 
 Replace optimistic checklists with release-specific, evidence-backed status across owners, dependencies, scope, actual tests, security approvals and deployments. **Implemented**, **tested**, **verified**, **approved**, **published** and **released** are different facts. Unknown must never be displayed as green.
+
+## Current checked release gates (18 November 2026)
+
+| Gate | Verified or pending state | Boundary |
+| --- | --- | --- |
+| Legal, custody and privacy | **BLOCKED** | Independent Kenyan policy/legal approval and lifecycle controls missing |
+| Hosting, TLS, secrets, database recovery | **BLOCKED** | No named production ownership, tested restore/PITR or approved ingress |
+| Daraja / Resend, workers and alerting | **BLOCKED** | No authorized provider sandbox transaction/delivery, callback evidence and operational monitoring |
+| Independent security and cross-role finance | **BLOCKED / OPEN** | Audit policies, scoped role denial, support/incident and security signoff pending |
+| Guarded API Postgres suite | **NOT VERIFIED in latest scoped checkpoint** | 212 passed/662 skipped with PG URL unset; separate synthetic E2E reads do not replace skipped persistence tests |
+| NativeKit Mobile source cutover | **SOURCE_COMPLETE** | Zero old visual imports across 58 routes/2 app modules/16 runtime modules |
+| Latest mobile visual/device and signing | **PARTIAL** | Selected current-source Samsung debug screens and web/test checks passed, no settled finance, production-signed builds, full a11y/tablet/iOS |
+| SurfaceKit isolated library | **PRIOR ACCEPTANCE PASSED** | 212 unit, 12 consumers, 306 Storybook, five Astro, 89 licenses; newer main `f13b024` needs affected retest, host adoption remains open |
+| uvse-web FastAPI integration | **EARLY / OWNERSHIP CONFLICT** | Old Django prose and liveness-only FastAPI bridge |
+| Hub apps, health and MCP | **PLANNED** | No implementation/deployment exists in uvse |
 
 ## Workstreams and acceptance
 
@@ -55,7 +70,7 @@ CBO/Group wallets in KES. Eligible internal wallet transfers have 0 KES fee. Wit
 
 ## Confirmed SurfaceKit gate (component library only)
 
-- Main commit: 82f3ee2e75019e0969ac6ffa92da9cca422dc51e.
+- Accepted test-lineage commit: 82f3ee2e75019e0969ac6ffa92da9cca422dc51e. Latest GitHub main at audit: **f13b0243a6ded1871bb30a49f1ce987e7c0f28a6** (later Astro-runner test change; do not attribute original local test outputs automatically to this head).
 - 61 components, 12 patterns, 73 stories; 212/212 unit, 12/12 Next/Vite consumers, 306/306 Storybook and five Astro/Starlight checks passed in local acceptance.
 - Frozen lockfile and 89 production-license policies passed; notices checked.
 - GitHub Actions unavailable as gate, and **package publication and host integration remain pending**.

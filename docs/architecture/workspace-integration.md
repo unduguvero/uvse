@@ -18,12 +18,12 @@ description: Integrate docs, control center, workspace Make targets and code-rev
       uvse-web/                # Independent Next.js Admin, Client, Studio
       uvse-mobile/             # Independent Expo Admin, Client
       uvse-nativekit/          # Independent React Native UI package
-      uvse-surfacekit/         # Implemented web UI library, main 82f3ee2
+      uvse-surfacekit/         # React web library, latest GitHub main f13b024 (earlier accepted 82f3ee2)
       uvse-design-tokens/      # Independent token foundation
       undugufcms/              # Deprecated historical reference only
       undugu-vero.code-workspace  # Local multi-root file, verify actual contents
 
-Keep separate Git histories, locks, package managers, secrets and release pipelines. Do not run recursive cross-repository Git mutations without review.
+Keep separate Git histories, locks, package managers, secrets and release pipelines. Do not run recursive cross-repository Git mutations without review. See the [18 November GitHub main audit and safe local parity commands](../status/workspace-main-audit-2026-11-18.md). The user reports all local repositories on main, but their local HEADs and cleanliness were not inspected; do not infer `main...origin/main` parity.
 
 ## Sources of truth
 

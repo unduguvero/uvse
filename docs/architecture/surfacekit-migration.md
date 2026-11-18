@@ -7,7 +7,7 @@ description: Completed web library import and test evidence; remaining downstrea
 
 ## Current status — foundation complete, downstream migration not complete
 
-The original pack described uvse-surfacekit as an empty destination and advised importing from the legacy source. **That work is now complete**: the standalone @uvse/surfacekit library was imported and verified, then [PR #1](https://github.com/miannilisso/uvse-surfacekit/pull/1) and [PR #2](https://github.com/miannilisso/uvse-surfacekit/pull/2) were merged. Main at the time of review: **82f3ee2e75019e0969ac6ffa92da9cca422dc51e**.
+The original pack described uvse-surfacekit as an empty destination and advised importing from the legacy source. **That work is now complete**: the standalone @uvse/surfacekit library was imported and verified, then [PR #1](https://github.com/miannilisso/uvse-surfacekit/pull/1) and [PR #2](https://github.com/miannilisso/uvse-surfacekit/pull/2) were merged. Accepted local-test lineage: **82f3ee2e75019e0969ac6ffa92da9cca422dc51e**; **current GitHub main at the 18 November workspace audit: f13b0243a6ded1871bb30a49f1ce987e7c0f28a6** after follow-up merges and an Astro-runner test change. Earlier results are not automatic proof of tests rerun on this newer head.
 
 Keep legal attribution intact (LICENSE, NOTICE, THIRD_PARTY_NOTICES.md). Do **not** rerun the old source-import instructions; they are migration history only. Preserve independent repository ownership and avoid copying old .git history or secrets.
 
@@ -25,7 +25,7 @@ Keep legal attribution intact (LICENSE, NOTICE, THIRD_PARTY_NOTICES.md). Do **no
 | Production licenses and attributions | 89 packages passed; notices checked |
 | GitHub Actions | not used as gate due account-level failures |
 
-Local test evidence is not a released package or production acceptance. See [status snapshot](../status/current-state-2026-11-18.md).
+Local test evidence is not a released package, current-head suite run, web host integration or production acceptance. See the [full cross-repo audit](../status/workspace-main-audit-2026-11-18.md) and [status snapshot](../status/current-state-2026-11-18.md).
 
 ## Component and host boundaries
 

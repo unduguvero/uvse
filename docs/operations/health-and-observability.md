@@ -5,7 +5,7 @@ description: Aggregate trustworthy cross-repository health with signal freshness
 
 # System-wide health and observability
 
-**Implementation status:** designed but not installed in uvse. No dashboard in this repository currently proves availability.
+**Implementation status:** designed but not installed in uvse. No dashboard in this repository currently proves availability. The [18 November full workspace main audit](../status/workspace-main-audit-2026-11-18.md) confirms **UVSE production NO-GO**; do not paint local test results, source-backed mock screens, skipped PostgreSQL tests or unverified providers as live health.
 
 ## Principles
 

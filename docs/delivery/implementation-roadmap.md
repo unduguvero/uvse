@@ -5,13 +5,15 @@ description: Sequence hub and ecosystem work safely, recording what has actually
 
 # Implementation milestones and acceptance
 
-**As of 18 November 2026:** documentation baseline is being committed to uvse; SurfaceKit foundation and isolated consumer tests are **verified**; hub apps, evidence storage, health service and MCP gateway are **planned**, not implemented.
+**18 November 2026 workspace audit:** All eight GitHub remote `main` heads and their current source-owned readiness documents were reviewed in the [full main-branch audit](../status/workspace-main-audit-2026-11-18.md). **UVSE production decision is NO-GO.** NativeKit Mobile source cutover is complete and current-source device/UI evidence progressed, but full release QA remains open. SurfaceKit's original accepted isolated tests passed, while latest remote main has newer test changes. Hub apps, evidence storage, health service and MCP gateway are **planned**. **No new implementation milestone has started.**
 
 ## Milestone 0 — Baseline inventory and decision records
 
-- [x] Inventory current main refs and README capability claims across uvse, api, web, mobile, NativeKit, SurfaceKit and design tokens in the [status snapshot](../status/current-state-2026-11-18.md).
+- [x] Review current GitHub main heads and source-owned status for all eight repos, including deprecated Django, in the [audit](../status/workspace-main-audit-2026-11-18.md).
+- [ ] Validate clean local main and remote parity on the user's workstation; remote GitHub alone does not prove this.
 - [x] Record framework decision and explicit service boundaries.
-- [ ] Audit actual deployed API routes, sessions, payments and Django/FastAPI cutover, including contradictory documentation.
+- [ ] Reconcile the API's finance implementation with its stale README; run guarded PostgreSQL persistence tests (latest scoped checkpoint 212 passed/662 skipped) and confirm live provider/worker evidence.
+- [ ] Audit actual deployed routes, sessions, payments and uvse-web's Django/FastAPI cutover, including contradictory documentation.
 - [ ] Decide private-doc audience, hosting, storage and data-retention policy.
 - [ ] Validate current role, consent, wallet and MFA requirements against tests.
 
@@ -31,7 +33,8 @@ description: Sequence hub and ecosystem work safely, recording what has actually
 
 - [x] Import the reviewed web component source and preserve licensing.
 - [x] Rename @uvse/surfacekit and verify exports, 61 components, 12 patterns and 73 stories.
-- [x] Local unit (212), Next/Vite consumers (12), Storybook browser/a11y (306), Astro/Starlight fixture (five checks), build/peers/lockfile/legal verification.
+- [x] Earlier accepted local unit (212), Next/Vite consumers (12), Storybook browser/a11y (306), Astro/Starlight fixture (five checks), build/lockfile/legal (89 packages) verification.
+- [ ] Retest affected SurfaceKit checks at current remote main `f13b024`, which contains additional post-merge changes.
 - [ ] Publish an immutable artifact with digest and release notes.
 - [ ] Integrate actual uvse-web apps and new Control Center with role-specific functional/visual tests.
 - [ ] Define reliable remote CI / provenance and rollback gate.
