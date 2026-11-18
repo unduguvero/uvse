@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source_archive": "UVSE_Engineering_Operations_Documentation_Pack(1).zip",
+  "updated_on": "2026-11-18",
+  "published_in": "miannilisso/uvse",
+  "canonical_directory": "docs/",
+  "notice": "These Markdown files were revised, moved, and expanded to distinguish verified work from proposed services. The original ZIP's byte counts and SHA-256 hashes do not describe these edited files; no replacement content hashes are asserted.",
+  "original_to_current": [
+    {
+      "source_path": "uvse/FILE_MANIFEST.json",
+      "published_path": "docs/FILE_MANIFEST.json"
+    },
+    {
+      "source_path": "uvse/README.md",
+      "published_path": "docs/README.md"
+    },
+    {
+      "source_path": "uvse/UVSE_MASTER_IMPLEMENTATION_PROMPT.md",
+      "published_path": "docs/UVSE_MASTER_IMPLEMENTATION_PROMPT.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/architecture/platform-and-frameworks.md",
+      "published_path": "docs/architecture/platform-and-frameworks.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/architecture/surfacekit-migration.md",
+      "published_path": "docs/architecture/surfacekit-migration.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/architecture/workspace-integration.md",
+      "published_path": "docs/architecture/workspace-integration.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/delivery/implementation-roadmap.md",
+      "published_path": "docs/delivery/implementation-roadmap.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/delivery/opportunities-and-issues.md",
+      "published_path": "docs/delivery/opportunities-and-issues.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/evidence/evidence-studio.md",
+      "published_path": "docs/evidence/evidence-studio.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/index.md",
+      "published_path": "docs/index.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/knowledge/training-manuals.md",
+      "published_path": "docs/knowledge/training-manuals.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/operations/health-and-observability.md",
+      "published_path": "docs/operations/health-and-observability.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/operations/mcp-security.md",
+      "published_path": "docs/operations/mcp-security.md"
+    },
+    {
+      "source_path": "uvse/apps/docs/src/content/docs/readiness/control-center.md",
+      "published_path": "docs/readiness/control-center.md"
+    }
+  ],
+  "new_files": [
+    "docs/status/current-state-2026-11-18.md"
+  ],
+  "root_readme": "README.md",
+  "source_evidence": {
+    "uvse_surfacekit_main": "82f3ee2e75019e0969ac6ffa92da9cca422dc51e",
+    "status_as_of": "2026-11-18",
+    "test_results": "User-supplied local verification: 212 unit, 12 Next/Vite consumer, 306 Storybook, five Astro/Starlight compatibility; 89 production license records",
+    "limitations": "Not a production release; Control Center, Starlight host app and operations MCP not yet implemented in uvse."
+  }
+}
