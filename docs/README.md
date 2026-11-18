@@ -6,11 +6,13 @@
 
 This documentation was migrated from the *UVSE Engineering Operations Documentation Pack* and updated against the individual repository READMEs and verified local SurfaceKit acceptance results. It is a source-controlled **plan and status reference**, not a deployed operations console.
 
+**Workspace audit refresh (18 November):** [full eight-repository remote-main audit](status/workspace-main-audit-2026-11-18.md). All eight default to main remotely, local equality has not been verified, and the API's authoritative release decision is **NO-GO**.
+
 ## Current verified foundation
 
-- **UVSE SurfaceKit:** reusable @uvse/surfacekit web UI library merged to main at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); 61 components, 12 patterns, 73 Storybook stories; 212 component tests, 12 Next/Vite consumer tests and 306 Storybook browser/a11y tests passed locally. Five separate Astro 7.4.12 / Starlight 0.43.1 compatibility checks passed, including SSR, hydration, theme, sidebar hit-testing and dialog portals. Strict production-license policy passed for 89 packages and third-party notices were checked. **Not a published immutable package release.** GitHub Actions was unavailable as an acceptance gate.
-- **UVSE API:** independent FastAPI system; its README documents identity, invitation-only onboarding, consent, MFA, returning sessions and organization workflows. Full finance/deployment readiness has **not** been independently validated for this hub.
-- **UVSE Mobile:** independent Expo Admin/Client apps, with documented NativeKit consumer work and finance screens/flows; its README explicitly says a physical-device M-Pesa STK deposit has not been completed. Do not mistake repository descriptions for production acceptance.
+- **UVSE SurfaceKit:** reusable @uvse/surfacekit web UI library verified at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); 61 components, 12 patterns, 73 Storybook stories; 212 component tests, 12 Next/Vite consumer tests and 306 Storybook browser/a11y tests passed locally. Five separate Astro 7.4.12 / Starlight 0.43.1 compatibility checks passed, including SSR, hydration, theme, sidebar hit-testing and dialog portals. Strict production-license policy passed for 89 packages and third-party notices were checked. **Not a published immutable package release.** GitHub Actions was unavailable as an acceptance gate.
+- **UVSE API:** independent FastAPI with implemented IAM/onboarding and finance/audit/notification domains; its dated go/no-go explicitly blocks production. Latest documented guarded-Postgres-unset check: 212 passed / 662 skipped; skipped persistence cases are not evidence of a pass.
+- **UVSE Mobile:** NativeKit alpha.6 source cutover complete (zero legacy imports across 58 routes); current-source HTML parity and Samsung captures show partial progress, while device release approval and physical M-Pesa settlement remain open. Do not mistake repository descriptions for production acceptance.
 - **UVSE NativeKit:** independent Expo/React Native design system, with pre-release gates outstanding.
 - **UVSE Web:** Next.js Admin/Client/Studio shells; its README still describes Django as authority, which conflicts with the FastAPI-first direction. Audit actual integration before depending on legacy statements.
 - **UVSE Design Tokens:** independent internal foundation.
@@ -23,6 +25,7 @@ For exact source SHAs, distinctions and pending gates, see [Current state and ev
 | Topic | File |
 | --- | --- |
 | Current state, evidence and limitations | [Status snapshot](status/current-state-2026-11-18.md) |
+| Remote-main source review for all eight repos | [Full audit and safe local parity check](status/workspace-main-audit-2026-11-18.md) |
 | Platform decisions | [Architecture and frameworks](architecture/platform-and-frameworks.md) |
 | Completed SurfaceKit foundation and remaining adoption | [SurfaceKit migration](architecture/surfacekit-migration.md) |
 | Multi-root workspace, planned Make targets and code graph | [Workspace integration](architecture/workspace-integration.md) |

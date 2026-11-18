@@ -1,7 +1,13 @@
 # UVSE — Engineering, Knowledge & Operations Hub
 
+## Workspace main-branch review — 18 November 2026
+
+The [full eight-repository GitHub `main` audit](docs/status/workspace-main-audit-2026-11-18.md) records exact current SHAs, domain ownership, device evidence and release blockers. **Overall UVSE production status is NO-GO** under the [API's release decision](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md). All eight default to `main` remotely; the user's reported local `main` branches have **not** been independently inspected. This is a documentation-only checkpoint: no new Control Center, hosted Starlight, health or MCP app exists yet.
+
+**Updates since the previous snapshot:** API `01531377`; Mobile `f3e8829` (NativeKit source cutover completed and 18 November visual/device QA partially passed); NativeKit `3d18073` (pre-release); SurfaceKit `f13b024` (post-merge commits); Web and Design Tokens remain at their October heads. SurfaceKit's 212/12/306 plus five Astro checks remain valid **for the earlier tested lineage**, not automatically for every new main commit. Mobile's current-source screenshots and tests are not signed-release or Daraja-settlement evidence.
+
 **Repository:** [miannilisso/uvse](https://github.com/miannilisso/uvse)  
-**As of:** 18 November 2026  
+**As of:** 18 November 2026 (reviewed across all remote main branches)  
 **Status:** **documentation foundation established**; proposed Control Center, Starlight site and Operations MCP are **not yet implemented in this repository**.
 
 The UVSE repository coordinates architecture, cross-repository engineering, evidence, production readiness, operations security and role-specific documentation across the independent **Undugu Vero Social Ecosystem** repositories. It does not replace their Git histories, APIs, web/mobile apps or UI libraries.
@@ -10,7 +16,7 @@ The UVSE repository coordinates architecture, cross-repository engineering, evid
 
 | Area | State | Evidence / limitation |
 | --- | --- | --- |
-| **Web SurfaceKit** | **Library foundation verified** | [uvse-surfacekit main](https://github.com/miannilisso/uvse-surfacekit) commit [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); 61 components, 12 patterns, 73 Storybook stories |
+| **Web SurfaceKit** | **Library acceptance verified at earlier tested commit** | [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); latest remote main is **f13b024** with later test changes |
 | Unit tests | **Passed locally** | **212/212**; contract, lint, typecheck and package build also passed |
 | Next.js / Vite installed-tarball consumers | **Passed locally** | **12/12** |
 | Storybook browser/accessibility | **Passed locally** | **306/306** |
@@ -18,7 +24,7 @@ The UVSE repository coordinates architecture, cross-repository engineering, evid
 | Dependency and legal gates | **Passed locally** | Frozen lockfile, **89 production license records**, third-party notices |
 | SurfaceKit distribution | **Not yet released** | Immutable artifact, digest and host-app deployment acceptance are outstanding; GitHub Actions not used as verification gate |
 | **UVSE hub apps / MCP / telemetry** | **Planned** | No Control Center, hosted Starlight app, operations gateway or evidence data plane created by these docs |
-| Domain API and product apps | **Independent, under development** | Refer to owning repos; live finance/provider and old Django integration statements require reconciliation |
+| Domain API and product apps | **Independent, under development; production NO-GO** | API/finance code and Mobile NativeKit cutover exist, but legal, database, provider, security, workers, latest devices and web FastAPI cutover remain gated |
 
 Results above are user-provided local acceptance and source repository observations from **18 November 2026**, not an assertion of production readiness. See the [full status and source-SHA inventory](docs/status/current-state-2026-11-18.md).
 
@@ -30,6 +36,7 @@ The supplied *UVSE Engineering Operations Documentation Pack* has been revised a
 | --- | --- |
 | Overview and complete navigation | [Documentation hub](docs/README.md) |
 | Repository readiness and actual evidence | [Current state](docs/status/current-state-2026-11-18.md) |
+| All eight repository main-head findings | [Full workspace audit](docs/status/workspace-main-audit-2026-11-18.md) |
 | Framework and service boundaries | [Architecture](docs/architecture/platform-and-frameworks.md) |
 | Completed SurfaceKit foundation and remaining integration | [SurfaceKit adoption](docs/architecture/surfacekit-migration.md) |
 | Multi-root workspace and planned tooling | [Workspace integration](docs/architecture/workspace-integration.md) |

@@ -5,7 +5,7 @@ description: Source-controlled architecture, evidence rules, training and implem
 
 # UVSE Engineering & Operations Hub
 
-**Documentation status:** available in Git at uvse/docs. **Control Center, Starlight site and MCP are proposed**, not running applications created by these documents.
+**Documentation status:** available in Git at uvse/docs. **Control Center, Starlight site and MCP are proposed**, not running applications created by these documents. **Overall production decision: NO-GO.** [Full eight-repository main-branch audit](status/workspace-main-audit-2026-11-18.md).
 
 SurfaceKit is a verified browser UI foundation, merged to main on 18 November 2026, with 212 unit, 12 consumer, 306 Storybook browser and five Astro/Starlight acceptance checks passed locally. No immutable package release or production deployment is attested by that result.
 

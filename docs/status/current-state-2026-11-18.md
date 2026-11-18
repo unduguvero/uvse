@@ -1,51 +1,36 @@
-# UVSE repository status and evidence snapshot
+# UVSE current-state snapshot — 18 November 2026
 
-**Date reviewed:** 18 November 2026  
-**Purpose:** preserve what is actually demonstrated, not infer platform readiness.
+**Source of truth for this checkpoint:** [full eight-repository main-branch audit](workspace-main-audit-2026-11-18.md). **Production release decision: NO-GO** per [uvse-api](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) (recorded 17 November). This is a remote source-and-documentation review, not a new local test run or live deployment audit.
 
-## Repo and verification matrix
+## Repositories on GitHub main
 
-| Repository | Main SHA at inspection | Supported current state | Remaining uncertainty |
-| --- | --- | --- | --- |
-| [uvse](https://github.com/miannilisso/uvse) | Previously README-only | Coordination/docs repository; this documentation change creates docs/ | No hub applications/services, deployments, secret/access controls or operational data plane verified |
-| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | 82f3ee2e75019e0969ac6ffa92da9cca422dc51e | 61 web components, 12 enterprise patterns, 73 Storybook stories; merged PR #1 foundation and PR #2 dependency/Astro work | No published immutable release, no actual uvse-web/control-center adoption or production deploy attested |
-| [uvse-api](https://github.com/miannilisso/uvse-api) | 9bfffcc892a0ef18b9cded4d9f6b346ccbf5b0be | README identifies independent FastAPI persistence, IAM, invitation/consent, MFA, returning sessions and onboarding | Finance and complete runtime verification need reconciliation with mobile and real API tests |
-| [uvse-web](https://github.com/miannilisso/uvse-web) | 204114a6d9f9d3bedbe1578041f7ecdff419fac6 | Next.js Admin, Client and Sanity Studio shells described in README | README still asserts Django ownership, conflicts with API direction; audit deployed routes and auth |
-| [uvse-mobile](https://github.com/miannilisso/uvse-mobile) | 13f5741ff07b825a2f3134d14c5be16437abcdcc | README reports Expo Admin/Client workflows, NativeKit foundation, wallet summaries, internal transfers, withdrawal and M-Pesa STK UI | Physical-device STK success not demonstrated; no blanket finance production acceptance |
-| [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit) | afe9a195ecc55c1672d93378fb5cc151092f7da1 | Independent Expo/React Native design system and showcase | README says pre-release; CI, device APK and full visual/a11y acceptance pending |
-| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee | Framework-neutral internal token foundation | Consumer migration and canonical ownership remain separate decisions |
-
-Commit SHAs and README descriptions are source evidence as of this date; they **do not certify deployment or uninspected source code**.
-
-## SurfaceKit acceptance record
-
-**Source:** user-supplied local terminal results in the 18 November 2026 UVSE SurfaceKit verification and connected [PR #2](https://github.com/miannilisso/uvse-surfacekit/pull/2). The package was merged with commit [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e).
-
-| Gate | Result | Boundaries |
+| Repository | Latest remote main SHA | Scope and release boundary |
 | --- | --- | --- |
-| Package contracts | Passed: 61 components, 12 patterns, 73 stories | Distribution contract, not downstream integration |
-| Lint, TypeScript and build | Passed | Local runner |
-| Component unit tests | **212/212 passed**, 73 files | Some nonfatal React act() / key warnings remain |
-| Next.js/Vite installed tarball | **12/12 passed**, 3 files | Isolated consumer harness |
-| Storybook browser/a11y | **306/306 passed**, 74 files | Local Playwright/Storybook |
-| Astro/Starlight | **5/5 passed** | Astro 7.4.12, React integration 7.1.9, Starlight 0.43.1, React 19.3.1; SSR, nonoverlap, hydration, themes, portal/Escape |
-| Reproducibility | Frozen pnpm lockfile install passed | Local |
-| Legal inventory | **89 locked packages** passed; attribution check passed | Policy contains reviewed composite MIT/ISC/BSD-3-Clause expression |
-| Remote GitHub Actions | Not used as gate | Account-level startup failures; don't claim remote CI green |
-| Publication and production | **Not confirmed** | No immutable artifact/digest or production roll-out acceptance evidenced |
+| [uvse](https://github.com/miannilisso/uvse) | b2e33ef0c8246b1f328141ca42a727d35e001c5e **before these documentation updates** | Only README/docs; Control Center, Starlight host, MCP, evidence DB, telemetry not created |
+| [uvse-api](https://github.com/miannilisso/uvse-api) | 01531377f6c0026e1cbd8316b28b764d859f9189 | FastAPI IAM/onboarding, finance/audit/notifications implementation; **production NO-GO** |
+| [uvse-web](https://github.com/miannilisso/uvse-web) | 204114a6d9f9d3bedbe1578041f7ecdff419fac6 | Next.js Admin/Client/Studio shells and diagnostic FastAPI health bridge; stale Django ownership prose |
+| [uvse-mobile](https://github.com/miannilisso/uvse-mobile) | f3e8829b227ddf90b589733f7d515ecfaa6788e6 | Expo Admin/Client; NativeKit source cutover complete; 18 November source/UI/device smoke, production QA still open |
+| [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit) | 3d180730f6fdd3c8235bb984e901206502cbb515 | NativeKit 0.2.0-alpha.6 consumer verified; still pre-release |
+| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | f13b0243a6ded1871bb30a49f1ce987e7c0f28a6 | Browser UI library verified at earlier accepted commit; subsequent test adjustments, no immutable distribution or host acceptance |
+| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee | Internal token foundation; consumer convergence still needs review |
+| [undugufcms](https://github.com/miannilisso/undugufcms) | f7a75894be4cee5af13aa905bd059ba791878ff3 | Deprecated Django reference only |
 
-The last branch development commit before squash was ef91693; the merged main SHA is authoritative for the code state. Do not report 530 total as a single 2026-11-18 run: those groups were validated in separate runs.
+All eight GitHub default branches are `main`. The user reports their local checkouts are on `main`; local branches, worktree cleanliness and local-vs-remote equality were **not** inspected. See the report for commands to verify without discarding changes.
 
-## Outstanding cross-repository checks
+## Completed versus pending
 
-1. Reconcile uvse-api and uvse-mobile financial/approval claims with tested deployed API endpoints, persistence, provider callbacks and tenancy.
-2. Remove obsolete Django runtime assertions in uvse-web only through a dedicated reviewed change after actual routing audit.
-3. Validate uvse-web package consumption and NativeKit adoption on physical device; do not count isolated kit tests as host-app acceptance.
-4. Establish immutable SurfaceKit publication, provenance and digest before consumers pin releases.
-5. Scaffold uvse Control Center and docs app with appropriate private access, and build read-only telemetry/readiness before MCP mutations.
-6. Preserve incident, backup, consent, wallet/fee/approval and organization role checks as unknown until evidence is attached.
+**SurfaceKit library:** the verified PR #1/#2 acceptance lineage passed **212/212** component tests, **12/12** installed Next/Vite consumer tests, **306/306** Storybook browser/a11y tests, and **five** isolated Astro/Starlight checks; frozen installation, **89** production-license records and third-party notices passed. Remote main moved from the accepted `82f3ee2` to `f13b024` through additional commits. Rerun affected tests if certifying the new head; passing earlier package tests is not web-host integration or production publication.
 
-## Status language
+**Mobile/NativeKit:** 18 November status reports **zero legacy visual imports** across 58 Expo routes, two app modules and 16 shared runtime modules, using the checksum-locked alpha.6 NativeKit package. Current-source Mobile checks include frozen install, contracts, lint, typecheck, tests and web exports; physical Samsung SM-A165F captures cover selected Client/Admin screens in both themes, but are Metro JS running in existing development APKs. Client finance stepper first steps were opened then canceled; no provider transaction or wallet write was submitted. Full current-binary/release signing, onboarding, multi-role scope, TalkBack, dynamic type and tablet/iOS acceptance remain open.
 
-Use **unknown, planned, in_progress, implemented, pending_verification, verified, approved, release_ready** and separately **blocked, failed, deferred, superseded, reopened**. Exact environment, SHA, test and reviewer evidence is mandatory for stronger states. A merged PR is not a production release.
+**API domain:** the independent FastAPI backend includes onboarding, domain authorization, finance/ledger, audit/inbox and notification implementations; user and source release records still say **NO-GO**. Latest explicitly scoped API test record reports **212 passed, 662 PostgreSQL-related tests skipped** with `UVSE_TEST_DATABASE_URL` unset. A separate eight-account synthetic E2E verifier covered auth and scoped reads, not provider settlement. Reconcile API README's obsolete "Finance unavailable" line and its older audit evidence only in an API-owned reviewed change.
 
+**Web and tokens:** uvse-web's historical Django authority documentation conflicts with the independent FastAPI plan; actual web apps remain limited in domain integration. uvse-design-tokens' adoption guide still references legacy SurfaceKit package naming. Audit both before host migration.
+
+## Release blockers and sequencing
+
+The current [API production no-go](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) blocks: Kenyan legal/privacy/custody review; hosting/TLS/secret manager; PostgreSQL backup/PITR and tested restore; Daraja/Resend sandbox operations; monitored workers, incident and support ownership; independent security review; dynamic audit/recipient coverage; scoped organization/role routes; guarded Postgres persistence verification; and mobile release-device signing/accessibility/role/provider validation.
+
+**Next step is documentation and local-main parity confirmation, not a new software milestone.** The full audit provides exact SHAs, local-safe commands, source links and required reconciliations. Keep the Starlight app, Control Center, health/evidence stores and MCP gateway as **planned**.
+
+Use statuses **unknown, planned, in_progress, implemented, pending_verification, verified, approved, release_ready**, plus **blocked/failed/deferred** as appropriate. A UI demo, merged PR, test file and deployed release are not equivalent evidence.
