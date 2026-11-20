@@ -1,5 +1,7 @@
 # UVSE current-state snapshot — 18 November 2026
 
+> **Superseded launch-priority note:** the [20 November mobile-only scope](../readiness/mobile-only-launch-scope-2026-11-20.md) is binding. This dated snapshot predates that decision; Web Admin/Client parity and new hub services are deferred from the mobile release.
+
 > **Historical snapshot (18 November 2026).** Superseded for current repo heads and API/Mobile tests by the [20 November six-repository production audit](production-audit-2026-11-20.md). Do not reuse older alpha.6 or 212-pass/662-skipped as current-state evidence; the 20 November Mobile record reports NativeKit alpha.8 and 885 API PostgreSQL tests passing in its separate local run. Overall production remains **NO-GO**.
 
 **Source of truth for this checkpoint:** [full eight-repository main-branch audit](workspace-main-audit-2026-11-18.md). **Production release decision: NO-GO** per [uvse-api](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) (recorded 17 November). This is a remote source-and-documentation review, not a new local test run or live deployment audit.

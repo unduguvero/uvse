@@ -1,5 +1,7 @@
 # UVSE Master Implementation Prompt — Control Center, Docs, SurfaceKit & MCP
 
+> **This historical master prompt is superseded for current launch.** Use the [mobile-only binding scope](readiness/mobile-only-launch-scope-2026-11-20.md) and [updated Codex prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md). Do not scaffold Web parity, Control Center, Starlight or MCP before Client/Admin mobile and FastAPI operational completion.
+
 > **Superseded as a Codex starting prompt on 20 November 2026.** Use the [six-repository production Codex prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md), [updated audit](status/production-audit-2026-11-20.md) and [production execution plan](delivery/production-execution-plan-2026-11-20.md). This original briefing is retained for historical Control Center/MCP design; it predates NativeKit alpha.8 and the newest 885-test PostgreSQL checkpoint.
 
 **Target:** miannilisso/uvse (not the discontinued uvse-docs repository)  

@@ -138,7 +138,7 @@ At the end of each focused task, report:
 5. PR/merge status, dependencies and next smallest task.
 6. Updated status/feature matrix and any human approval needed.
 
-Continue automatically through **safe, clearly scoped mobile-only implementation and tests**, not deferred web/MCP/Starlight/SufaceKit feature work, until all mobile launch software tasks are complete. Stop only at real human approval, absent credentials, inaccessible provider/production environment, unreviewed migration or another explicit safety boundary. Never claim to complete production deployment, external legal approval or sandbox payouts without actual evidence. Do not wait for generic aesthetic feedback.
+Continue automatically through **safe, clearly scoped mobile-only implementation and tests**, not deferred web/MCP/Starlight/SurfaceKit feature work, until all mobile launch software tasks are complete. Stop only at real human approval, absent credentials, inaccessible provider/production environment, unreviewed migration or another explicit safety boundary. Never claim to complete production deployment, external legal approval or sandbox payouts without actual evidence. Do not wait for generic aesthetic feedback.
 
 ## Initial instruction
 

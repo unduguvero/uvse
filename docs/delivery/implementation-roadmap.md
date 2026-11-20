@@ -3,6 +3,8 @@ title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
 ---
 
+> **Binding current scope (20 November 2026): MOBILE-ONLY Client/Admin + FastAPI first production release.** See [mobile-only launch decision](../readiness/mobile-only-launch-scope-2026-11-20.md) and [updated execution plan](production-execution-plan-2026-11-20.md). This older roadmap is historical; its Web parity and Control Center milestones are **deferred**, not required for mobile GO/NO-GO. Backend/provider, security, legal, signed device and recoverability gates remain mandatory.
+
 > **New authoritative execution sequence (20 November 2026):** [Phases 0–8 for production completion](production-execution-plan-2026-11-20.md). This older milestone checklist remains for historical traceability. The current six-repo project prioritizes API-backed functional community/finance flows, secure web/mobile, operational workers, actual provider/device acceptance and legal release gates—not HTML visual parity. Production decision **NO-GO**.
 
 # Implementation milestones and acceptance
