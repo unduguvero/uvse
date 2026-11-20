@@ -2,6 +2,8 @@
 
 **Local path assumed only after Codex verifies it:** ~/Projects/undugu-vero. There is no Git repository for the parent directory implied by these docs. The six active sibling code repositories are **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web**. Optional **uvse/** is the separate documentation/coordination repository, **not yet cloned locally** at the time of this document. Retired generic surfacekit and undugufcms are not workspace roots.
 
+**Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all six repos available for review; prioritize verify-api, verify-api-pg, verify-mobile and verify-nativekit. Web, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
+
 ## Parent directory proposal
 
     undugu-vero/

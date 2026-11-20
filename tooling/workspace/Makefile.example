@@ -18,7 +18,7 @@ help:
 	  'verify-api: unit-only API checks; postgres cases skipped unless separately configured' \
 	  'verify-api-pg: guarded local PostgreSQL integration tests (requires explicit URL)' \
 	  'verify-mobile/nativekit/surfacekit/tokens/web: each owner repository gates' \
-	  'verify-all-safe: sequential owner checks without live providers or DB mutation' \
+	  'verify-all-safe: mobile launch baseline (API, Mobile, NativeKit) without live providers or DB mutation' \
 	  'docs-check: require cloned uvse docs and check links via its validated script' \
 	  'readiness-report: location of evidence and audit documents'
 
@@ -72,8 +72,8 @@ verify-tokens:
 verify-web:
 	@cd "$(ROOT)/uvse-web" && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm build
 
-verify-all-safe: verify-api verify-tokens verify-mobile verify-nativekit verify-surfacekit verify-web
-	@echo 'Local checks completed. PG, real devices, external providers, deployment and legal approval are separate gates.'
+verify-all-safe: verify-api verify-mobile verify-nativekit
+	@echo 'Mobile-launch baseline checks completed. PG, signed Client/Admin builds, devices, external providers, deployment and legal approval remain separate gates; Web/SurfaceKit/tokens intentionally deferred.'
 
 docs-check:
 	@test -d "$(ROOT)/uvse/docs" || { echo 'Clone the optional uvse docs repository first'; exit 2; }

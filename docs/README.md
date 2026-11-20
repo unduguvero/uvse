@@ -2,11 +2,14 @@
 
 **Current source-based baseline:** [20 November 2026 audit](status/production-audit-2026-11-20.md). This folder contains reviewed Markdown documentation and implementation briefs, **not a deployed private documentation app**. The separate uvse repository is not yet cloned on the user's workstation.
 
+**First-release priority: MOBILE-ONLY Client and Admin Expo apps backed by FastAPI. Web Admin/Client parity, Control Center, Starlight, MCP and SurfaceKit host adoption are deferred.** [Binding mobile launch scope](readiness/mobile-only-launch-scope-2026-11-20.md).
+
 **Release decision: NO-GO.** Later test evidence (885 API PostgreSQL tests reported on 20 Nov) supersedes older 212/662 skip-based checkpoints **for that local run**, but does not replace legal, provider, operations or security approvals.
 
 ## Start here
 
-1. [Six active repositories and production blockers](status/production-audit-2026-11-20.md)
+1. **[Mobile-only launch scope and release gates](readiness/mobile-only-launch-scope-2026-11-20.md)**
+2. [Six active repositories and production blockers](status/production-audit-2026-11-20.md)
 2. [Role and feature completeness matrix](status/feature-matrix-2026-11-20.md)
 3. [Phased production execution and acceptance plan](delivery/production-execution-plan-2026-11-20.md)
 4. [Codex full implementation prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md)

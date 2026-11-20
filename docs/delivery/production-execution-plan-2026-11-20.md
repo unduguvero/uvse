@@ -1,5 +1,7 @@
 # UVSE production completion — execution and acceptance plan
 
+**First production release is MOBILE-ONLY: both Expo Client/Admin applications, FastAPI and essential provider/operations/legal services.** [Binding scope and gate ledger](../readiness/mobile-only-launch-scope-2026-11-20.md). **Web Admin/Client parity, Control Center, hosted Starlight and SurfaceKit consumer adoption are deferred**; no release gate should require those unrelated deliverables.
+
 **Baseline:** [20 November six-repo audit](../status/production-audit-2026-11-20.md) and [role/feature matrix](../status/feature-matrix-2026-11-20.md). **Production decision is NO-GO** until separately signed off. Implementation priority: **correct, secure, accessible, usable workflows with existing NativeKit and SurfaceKit**; cosmetic redesign and HTML screenshot parity are non-goals.
 
 ## Nonnegotiable execution rules
@@ -83,17 +85,17 @@
 
 **Exit:** audited request→decision→delivery→support/reconciliation chain is testable; production monitoring remains separately gated.
 
-## Phase 6 — secure Web Admin/Client and functional UI parity
+## Phase 6 — mobile Client/Admin end-to-end launch acceptance; Web deferred
 
-**Outcome:** current uvse-web shells become authenticated, usable, policy-correct web apps using SurfaceKit patterns.
+**Outcome:** both Expo applications complete their **approved mobile-launch scope** with FastAPI-backed data, real permissions, durable mutations and accessible screens. **There is no requirement to implement Web Admin or Client parity for mobile-only go-live.**
 
-- Remove stale Django source-of-truth assumptions from current **design**, after auditing legacy document/route references; no new Django runtime. FastAPI owns domain state.
-- Server-side BFF session/token handling for separate Admin/Client audiences, secure/httpOnly/SameSite cookies, CSRF defenses, token rotation, rate limits, server-generated permissions; do not expose auth secrets in client JS.
-- Pin a reviewed immutable SurfaceKit artifact; use public component exports, working tabs/cards/tables/wizards/dialogs/toasts/forms and token mapping. Minimal aesthetics are fine. Build for keyboard, focus, sensible responsive layout, readable contrast and explicit state/errors.
-- Implement the required community/finance/notifications/onboarding/account actions in web roles actually included in release scope. If web is deferred from initial launch, document and approve mobile-only launch **without claiming web parity**.
-- Browser E2E with real disposable Postgres and safe fixture, duplicate/wrong-scope/race/approval tests, SSR/session and logged-out/expired cases.
+- Complete screen-to-API-to-PostgreSQL acceptance for Member, executive appointment, Foundation Admin, Branch Admin, CBO Admin and Group Leader scenarios **as authorized by current policies**. Include lost-factor recovery, onboarding/security, organization operations, invitations, real approval queue, Finance, supported Grow, audit and inbox.
+- Use existing NativeKit alpha.8 components and working screen patterns; fix essential errors, navigation, feedback, accessibility and layout without starting a broad visual redesign.
+- Test Android with actual Client/Admin release bundles, authorized synthetic personas, financial journals and wrong-role/tenant/replay negative cases. Isolated component tests and Metro debug screenshots do **not** close this phase.
+- Preserve legal-content publishing functionality needed for correct mobile consent if Sanity Studio is still the authoritative editorial source. Treat this as a **narrow operational dependency**, not permission to build web apps.
+- Leave uvse-web Admin/Client shells, full SurfaceKit host adoption and broad Design Tokens migration for a **separately approved post-mobile milestone**. If an actual essential API/web dependency is discovered, document and implement only that narrowly scoped dependency.
 
-**Exit:** every in-scope operation completed via Web and Mobile or explicitly excluded by approved launch scope.
+**Exit:** all **mobile** in-scope user and administrator workflows reach a persisted, correctly authorized and audited outcome; missing Web app UI is **not** a blocker.
 
 ## Phase 7 — deployment, reliability, device and independent security
 
@@ -104,14 +106,14 @@
 - Independent security review: IAM, multi-tenant isolation, consent/KYC/privacy retention, crypto, provider signatures, request smuggling/CSRF/CORS, IDOR, SQL injection, PII leakage, supply chain and resilience.
 - Dependency license, SBOM, secret scanning, artifact checksums, rollbacks, database migrations/recovery, incident drills, idempotent deployment; restore and track CI or approved equivalent gate with evidence.
 
-**Exit:** staging parity, threat-model findings resolved, operations team can recover a failed rollout.
+**Exit:** mobile Client/Admin staging parity, threat-model findings resolved, operations team can recover a failed rollout. No Web Admin/Client parity signoff is required.
 
 ## Phase 8 — compliance and controlled go-live
 
 **Outcome:** explicit go/no-go decision and controlled release.
 
 - Written Kenyan legal/regulatory/custody/pooled-funds/escrow/privacy and fee review; provider onboarding and fund-source/float authority; approved data retention and complaints procedure.
-- Reconcile release scope by role/workflow, issue severity, provider sandbox evidence, production environment and approved artifact SHA/digests, rollback, audit/notification readiness, signoffs.
+- Reconcile **mobile-only** release scope by Client/Admin role and workflow, Android/iOS inclusion, issue severity, provider sandbox evidence, production environment and approved signed mobile artifact SHA/digests, rollback, audit/notification readiness and signoffs. Explicitly defer web parity.
 - Named Product, Finance Ops, Legal, Security, Operations and Release owners approve their actual gates. Unknown/unassigned P0 = NO-GO.
 - Enable production rails in bounded steps, least privilege and amount limits only after explicit approvals, with rollback and measured smoke/monitoring.
 
@@ -121,4 +123,4 @@
 
 Codex should work **one vertical feature at a time**, create tests first, implement the smallest change in owning repo, run local acceptance, commit and push reviewed feature branch, update source and uvse hub docs with exact proof, and request merge/release decision only after objective gates. Maintain a machine-readable evidence ledger with fields gate, repo, sha, environment, owner, status, evidence URI, command, output digest, observed_at, approved_by, expires_at. No fabricated screenshots, pass counts or production credentials.
 
-**Immediate first action for Codex:** Phase 0 local workspace inventory, then Phase 1 API reconciliation. Do not start Phase 7/8 or live money movement before their prerequisites.
+**Immediate first action for Codex:** Phase 0 local workspace inventory, then Phase 1 API reconciliation, followed by Client/Admin mobile vertical acceptance. No web UI milestone before mobile launch. Do not start Phase 7/8 or live money movement before their prerequisites.

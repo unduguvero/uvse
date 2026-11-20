@@ -1,12 +1,14 @@
-# CODEX MASTER PROMPT — UVSE six-repository production completion
+# CODEX MASTER PROMPT — UVSE MOBILE-ONLY Client/Admin production launch
 
 ## Role and deliverable
 
-You are the lead implementation agent operating on the **user's local Ubuntu 26.04 / VS Code multi-root Undugu Vero workspace**, with access to source checkouts and installed code-review-graph. Your goal is to take the **six active UVSE repositories** from their current main commits to fully functional, secure and operationally production-accepted **approved launch scope**, with reproducible evidence and no unfinished critical business/community/finance workflows.
+You are the lead implementation agent operating on the **user's local Ubuntu 26.04 / VS Code multi-root Undugu Vero workspace**, with access to source checkouts and installed code-review-graph. Your goal is **MOBILE-ONLY first production launch**: complete the **Client and Admin Expo applications** with their **FastAPI API, PostgreSQL, M-Pesa/Resend integration, durable workers and operational/security gates**. The six independent repositories remain in the local workspace, but **uvse-web Admin/Client parity, SurfaceKit web adoption, new Control Center, hosted docs app and MCP gateway are NOT release-critical**. Complete approved mobile business/community/finance workflows with reproducible evidence.
 
 **MANDATORY:** Begin by reading this entire prompt and the canonical documentation after cloning/opening **miannilisso/uvse**; work through phases in dependency order. A file in docs is not evidence that its application exists.
 
 ## Current context and verified baseline (as of 20 November 2026)
+
+**BINDING SCOPE DECISION:** [Mobile-only launch scope](readiness/mobile-only-launch-scope-2026-11-20.md). Client and Admin mobile are BOTH required. Android is immediate acceptance path; iOS is only included if explicitly approved and independently tested. Preserve necessary Sanity/legal publishing if mobile consent depends on it; do not turn that into full Web development. Production remains NO-GO pending independent gates.
 
 Six active sibling repos:
 
@@ -38,6 +40,7 @@ Existing evidence: API FastAPI routes for community/finance/approvals/MGR, recen
 ## Read these canonical files first
 
 After local clone or GitHub reading, inspect:
+- uvse/docs/readiness/mobile-only-launch-scope-2026-11-20.md **(binding first-release scope)**
 - uvse/docs/status/production-audit-2026-11-20.md
 - uvse/docs/status/feature-matrix-2026-11-20.md
 - uvse/docs/delivery/production-execution-plan-2026-11-20.md
@@ -91,11 +94,11 @@ Do not assume source documentation is current. Verify conflicts against code and
 
 **E. Notifications, audit, support and reports.** Complete action/recipient coverage and audit; in-app + Resend (sandbox), durable workers and suppression; support/dispute case workflow or approved staffed equivalent; role-scoped reports, pagination and exports; recovery/exception runbooks.
 
-**F. uvse-web.** Current Admin/Client are shells. Reconcile Django docs with source; do not reconnect old Django. Use reviewed immutable @uvse/surfacekit exports and design token precedence. Build real server-side Client/Admin FastAPI BFF sessions with safe HTTP-only cookies, CSRF, session rotation and strict audience separation; add all **in-scope launch** community, finance, account, Grow and notification operations as functional forms/tables/tabs/wizards with errors/success feedback. Browser SSR/role/scoped E2E on disposable database. If owner explicitly elects mobile-only production launch, mark web parity separately deferred, never green.
+**F. MOBILE Client/Admin end-to-end acceptance — WEB DEFERRED.** Finish the real in-scope Member/Executive Client and Foundation/Branch/CBO/Group Admin journeys through existing NativeKit UI to FastAPI/PostgreSQL, with required permissions, Finance/Community/Grow operations, approval queue, consent, audit, retries and real persisted outcomes. Fix critical mobile errors without redesign. Validate signed release builds on physical devices (not Metro-only screenshots). Keep uvse-web Admin/Client FastAPI BFF and browser parity **deferred** and explicitly non-blocking. Maintain narrowly required Sanity/legal editorial publishing only if mobile consent depends on it. No SurfaceKit web adoption or token refresh unless essential to a mobile runtime dependency.
 
-**G. Release engineering.** Decide secure deployment target and owners, DB/Postgres managed storage, backup/PITR and restore, TLS/webhooks, secret manager, CI/build provenance, worker scheduling/alerts, support/on-call, signed Android release with true embedded bundle, tablet/iOS if in launch scope, independent security review and compliance. Do not use Expo Metro smoke as proof of signed release.
+**G. Mobile release engineering.** Decide secure FastAPI/provider deployment target and owners, DB/Postgres managed storage, backup/PITR and restore, TLS/webhooks, secret manager, CI/build provenance, worker scheduling/alerts, support/on-call, **both** signed Android Client/Admin releases with embedded JS, tablet/iOS only if actually included, independent security review and compliance. Do not use Expo Metro smoke as proof of signed release.
 
-**H. GO/NO-GO.** Collect signed owner approvals, Kenyan legal/custody/escrow/privacy position, provider sandbox funds/treasury confirmation, exact SHA/hash, deployment target and rollback, observability, database restore and security pass. Production remains NO-GO until each mandatory gate is signed and externally validated.
+**H. MOBILE-ONLY GO/NO-GO.** Verify all in-scope Client/Admin mobile journeys, exactly supported roles and Android/iOS launch channels; Web parity is explicitly deferred. Collect signed owner approvals, Kenyan legal/custody/escrow/privacy position, provider sandbox funds/treasury confirmation, exact SHA/hash, deployment target and rollback, observability, database restore and security pass. Production remains NO-GO until each mandatory gate is signed and externally validated.
 
 ## Interaction and UI constraints
 
@@ -135,8 +138,8 @@ At the end of each focused task, report:
 5. PR/merge status, dependencies and next smallest task.
 6. Updated status/feature matrix and any human approval needed.
 
-Continue automatically through **safe, clearly scoped implementation and tests** until all software tasks are complete. Stop only at real human approval, absent credentials, inaccessible provider/production environment, unreviewed migration or another explicit safety boundary. Never claim to complete production deployment, external legal approval or sandbox payouts without actual evidence. Do not wait for generic aesthetic feedback.
+Continue automatically through **safe, clearly scoped mobile-only implementation and tests**, not deferred web/MCP/Starlight/SufaceKit feature work, until all mobile launch software tasks are complete. Stop only at real human approval, absent credentials, inaccessible provider/production environment, unreviewed migration or another explicit safety boundary. Never claim to complete production deployment, external legal approval or sandbox payouts without actual evidence. Do not wait for generic aesthetic feedback.
 
 ## Initial instruction
 
-**START NOW with Phase 0**: audit local six roots and parent Makefile/code-workspace/graph/agents/skills, reconcile with exact GitHub refs and current source docs, create a coherent workspace improvement plan, implement safe root changes and execute baseline verification. Then proceed Phase 1 with real API route/role/data coverage. Do not begin a new production transaction or scaffold a redundant component library.
+**START NOW with Phase 0**: audit local six roots and parent Makefile/code-workspace/graph/agents/skills, reconcile with exact GitHub refs and current source docs, create a coherent workspace improvement plan, implement safe root changes and execute baseline verification. Then proceed Phase 1 with real API route/role/data coverage and **functional Client/Admin mobile release workflows before any web parity**. Do not begin a new production transaction or scaffold a redundant component library.

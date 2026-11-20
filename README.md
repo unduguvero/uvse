@@ -1,17 +1,19 @@
 # UVSE — Undugu Vero Engineering & Production Completion
 
-**Status (20 November 2026): production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. It has **not yet been cloned into the user's local workspace**. The current objective is to complete all **approved** business, community, finance, security and operational launch workflows; basic functional UI with existing NativeKit and SurfaceKit components takes priority over visual polish.
+**Launch priority (20 November 2026): MOBILE-ONLY Client and Admin apps. Production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. It has **not yet been cloned into the user's local workspace**. The current objective is to complete **approved Client/Admin mobile business, community, finance, security and operational workflows** backed by FastAPI; use existing NativeKit, and defer web Admin/Client parity, SurfaceKit host adoption, new Control Center and Starlight until after the mobile launch unless strictly required for backend/legal operations.
+
+**Binding launch scope:** [Mobile-only Client/Admin release definition](docs/readiness/mobile-only-launch-scope-2026-11-20.md). Android is the immediate acceptance path; iOS must be accepted on-device if included, or explicitly excluded by release owner. Sanity/legal publishing may remain a narrow operational dependency; the web app is not a launch deliverable.
 
 ## The six active source repositories
 
 | Repository | Main at 20 Nov audit | Responsibility and status |
 | --- | --- | --- |
 | [uvse-api](https://github.com/miannilisso/uvse-api) | [3b143ca](https://github.com/miannilisso/uvse-api/commit/3b143ca876eae31e8f7150bfaca68989a565c82b) | FastAPI domain ownership: IAM, organizations/community, KES ledger, finance, contributions/MGR, audit and notifications. Source implemented; production gates open. |
-| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | [34bc989](https://github.com/miannilisso/uvse-design-tokens/commit/34bc989be190ee19b5ecb4434fa9f0d6a5c767ee) | Independent brand/semantic foundation; adoption guide needs current-package reconciliation. |
+| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | [34bc989](https://github.com/miannilisso/uvse-design-tokens/commit/34bc989be190ee19b5ecb4434fa9f0d6a5c767ee) | Independent token foundation; **non-blocking** unless current NativeKit/Expo dependencies require an update. |
 | [uvse-mobile](https://github.com/miannilisso/uvse-mobile) | [1fc962a](https://github.com/miannilisso/uvse-mobile/commit/1fc962af9d4edbe34c3dd27d9e951ca12364a957) | Expo Client/Admin using NativeKit alpha.8 and FastAPI contracts; improved auth, account forms, Community, Finance and Grow. |
 | [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit) | [840490d](https://github.com/miannilisso/uvse-nativekit/commit/840490d1d77f6966e6cfbf1694c1058c05332889) | React Native UI patterns, immutable local alpha.8 artifact, pre-release. |
-| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | [f13b024](https://github.com/miannilisso/uvse-surfacekit/commit/f13b0243a6ded1871bb30a49f1ce987e7c0f28a6) | React 19 DOM UI library (61 components/12 patterns), isolated consumers locally validated in earlier runs; downstream adoption pending. |
-| [uvse-web](https://github.com/miannilisso/uvse-web) | [204114a](https://github.com/miannilisso/uvse-web/commit/204114a6d9f9d3bedbe1578041f7ecdff419fac6) | Next.js Admin, Client, Sanity Studio shells; FastAPI health bridge, real identity/community/finance Web parity pending. |
+| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | [f13b024](https://github.com/miannilisso/uvse-surfacekit/commit/f13b0243a6ded1871bb30a49f1ce987e7c0f28a6) | React DOM UI library, maintained independently; **web consumer adoption deferred, not a mobile go-live gate**. |
+| [uvse-web](https://github.com/miannilisso/uvse-web) | [204114a](https://github.com/miannilisso/uvse-web/commit/204114a6d9f9d3bedbe1578041f7ecdff419fac6) | **Deferred from mobile launch**: Next.js Admin/Client shells; retain only any essential legal/Sanity publishing operations, if required. |
 
 **Not active workspace roots:** retired generic surfacekit and deprecated undugufcms. The current library is **uvse-surfacekit**, which remains active. The separate **uvse** hub should be cloned when ready; **do not** silently add it as an existing seventh checkout.
 
@@ -26,6 +28,7 @@
 
 | Document | Purpose |
 | --- | --- |
+| [Mobile-only launch scope and release gates](docs/readiness/mobile-only-launch-scope-2026-11-20.md) | **Binding first-release boundary**: Client+Admin mobile, FastAPI and operations, deferred web |
 | [Current six-repository audit](docs/status/production-audit-2026-11-20.md) | Code ownership, latest commits, source-based progress and production blockers |
 | [Role × feature matrix](docs/status/feature-matrix-2026-11-20.md) | Identity, organization, community, wallet, approval, provider, Grow, audit, notifications and web gaps |
 | [Production execution plan](docs/delivery/production-execution-plan-2026-11-20.md) | Ordered phases 0–8, safe acceptance gates and release ownership |
@@ -53,4 +56,4 @@ Then read **docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md**. Codex must
 - Follow each repo's pinned Node/pnpm/uv/Expo/Gradle toolchain and AGENTS.md; keep repositories separate, use focused branches/PRs, and record exact SHA, test/DB environment, audit and rollback evidence.
 - No personal credentials, TOTP, recovery codes, Wallet PINs, raw KYC or member financial screenshots in Git/docs/agent input.
 
-**Next local action:** clone this hub only if needed, verify all six local main checkouts against origin without resetting, inspect existing parent tooling, then follow **Phase 0** of the Codex prompt. Production remains **NO-GO** until its independently approved gates pass.
+**Next local action:** clone this hub only if needed, verify all six local main checkouts against origin without resetting, inspect parent tooling, then execute **Phase 0 followed immediately by mobile/API launch-critical vertical slices** from the Codex prompt. Do not prioritize new web apps. Production remains **NO-GO** until its independently approved gates pass.

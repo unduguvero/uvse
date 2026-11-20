@@ -1,8 +1,10 @@
 # UVSE role × feature × evidence matrix — 20 November 2026
 
+**Binding first-release scope:** [Client and Admin mobile-only launch](../readiness/mobile-only-launch-scope-2026-11-20.md). The **Web** column below is informational/deferred; "Not implemented" in Web is **not** a mobile-release failure. All listed **Mobile + FastAPI** operations remain subject to the approved supported-product/role launch scope and safety gates. Android release evidence is primary; iOS requires explicit inclusion/acceptance or approved exclusion.
+
 **Interpretation:** "source exists" means a route/service/UI/API client was inspected; "local test reported" refers to source-owned dated test evidence; "end-to-end not verified" means the selected full action/persistence/provider/device effect has not been demonstrated here. Do not convert checkboxes to green without a specific actor, environment, request, DB/audit evidence and reviewer.
 
-| Domain / operation | Actor and ownership | Backend | Mobile | Web | Release gate |
+| Domain / operation | Actor and ownership | Backend | Mobile | Web (DEFERRED) | Mobile release gate |
 | --- | --- | --- | --- | --- | --- |
 | Invitation create/resend/revoke/accept, exact audience and recipient | Foundation/Branch/CBO/Group Admin per policy; Client invited Member | Source exists; new 20 Nov recipient verification | API-backed flows; device write journey not fully tested | Shell / not verified | Proof expiry/replay, wrong audience and recipient, all state/audit effects |
 | Consent, private KYC, profile edit, onboarding completion | Invited Client / Admin | Onboarding/KYC API source exists | Screens and forms implemented; many device mutations not submitted | Not implemented | Exact legal tuples, encrypted private docs, revision race, final state |

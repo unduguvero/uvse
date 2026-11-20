@@ -3,6 +3,8 @@ title: Production Readiness Control Center
 description: Define auditable gates and decisions across the independent UVSE repositories.
 ---
 
+> **Binding launch priority:** [Mobile-only Client/Admin scope](mobile-only-launch-scope-2026-11-20.md). The first release does **not** require Web Admin/Client parity, new SurfaceKit consumer adoption, a Control Center, Starlight or MCP. Android launch is primary; iOS requires a deliberate inclusion/acceptance decision. Production NO-GO remains until mobile/backend/provider, legal, security, backup and operations evidence exists.
+
 > **Current six-repo assessment (20 November 2026):** [Production audit](../status/production-audit-2026-11-20.md) and [role/feature matrix](../status/feature-matrix-2026-11-20.md). Release stays **NO-GO**. API's previous 212 passed / 662 skipped checkpoint is superseded for the latest documented local run by **885 PostgreSQL-backed API tests passing**, but this does not close external provider, legal, hosting, backup/restore, security or signed-device gates. NativeKit is **alpha.8**, not the historical alpha.6. Finish approved business/community/finance interactions and errors before cosmetic changes; the Control Center remains a planned service.
 
 # Production Readiness Control Center

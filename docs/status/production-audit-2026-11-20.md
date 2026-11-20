@@ -1,5 +1,7 @@
 # UVSE production-readiness audit — 20 November 2026
 
+**Launch scope decision (20 November): MOBILE-ONLY first production release — Client/Admin Expo + FastAPI + actual operational/legal dependencies. [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Web Admin/Client parity and SurfaceKit adoption are **deferred**, not production blockers.**
+
 **Scope:** six active Undugu Vero repositories on GitHub main; the separate UVSE coordination repository is the documentation destination, not yet cloned locally. **Decision: NO-GO for production.** This document is a code-tree/documentation audit, **not** a fresh execution of every test or any live provider, device, deployment or security check.
 
 ## Active workspace and source commits
@@ -52,7 +54,7 @@ See [detailed capability and role matrix](feature-matrix-2026-11-20.md). Priorit
 5. **Grow:** contributions, enrollment, partial payments, recurring cycles, goal/escrow, MGR invitations, sequence, disbursement, release/refund and independent custodial approval, while unimplemented savings/loans/investments remain honestly disabled.
 6. **Audit/notifications:** recipient/event mapping for sensitive dynamic actions, in-app inbox, email outbox, Resend provider and webhook suppression, durable scheduler, retries, dead-letter/alert, privacy/redaction and retention.
 7. **Support, administration and reports:** implement a minimal auditable cases/disputes/recovery workflow or formally approved external staffed process; actionable Admin approvals queue, search/filter/pagination, operational reports, exports and an incident escalation path.
-8. **Web parity:** migrate shell pages to secure, API-backed Admin/Client paths. A basic usable form using existing SurfaceKit patterns is sufficient; missing permissions, server data and robust error states are not.
+8. **Web parity — DEFERRED:** uvse-web Admin/Client browser functionality is **not a first mobile-release gate**. Preserve only any necessary Sanity/legal editorial publishing dependency for lawful mobile onboarding; do not spend launch-critical engineering capacity migrating Next.js shells.
 9. **Operations:** production deployment, network/TLS, secrets, role-separated DB migration/runtime users, backup/PITR and restore drill, operational SLO/monitoring, workers, CI/build provenance, Android release signing and incident procedures.
 10. **Legal/security:** accountable financial/custody/privacy/escrow review in Kenya, data retention/consent, independent security assessment, threat model, staff escalation and sign-offs.
 
@@ -67,8 +69,8 @@ See [detailed capability and role matrix](feature-matrix-2026-11-20.md). Priorit
 | P0 | Incomplete webhook/worker/recovery/backup operations | Independent staging/provider tests, monitored workers, tested restore and rollback |
 | P1 | Inconsistent repo docs and domain registry | Focused owner-repo updates after inspecting source; hub carries explicit current discrepancies |
 | P1 | Admin approvals route unavailable | Wire existing API safely, ensure capability-gated scopes and tested action result |
-| P1 | No API-backed web parity | Implement secure Web BFF, sessions, functional forms and browser acceptance |
-| P1 | NativeKit/SurfaceKit release gates | Stable digest-pinned artifacts, host QA, signing/distribution and a11y |
+| DEFERRED | No API-backed Web Admin/Client parity | Post-mobile milestone; **does not block the approved mobile-only launch**. Verify legal-document publishing separately if in scope. |
+| P1 / DEFERRED | NativeKit/SurfaceKit release gates | **NativeKit** package/device/signing/a11y is mobile-critical; **SurfaceKit** web release and host adoption are deferred. |
 | P2 | Outdated screenshot alignment or cosmetic UI polish | Deferred; only fix presentation that blocks use, accessibility or correct state |
 
 ## Local workspace state limitation
