@@ -3,6 +3,8 @@ title: Multi-Repository Workspace Integration
 description: Integrate docs, control center, workspace Make targets and code-review-graph without forming a monorepo.
 ---
 
+> **Current six-repo local topology (20 November):** [Local workspace orchestration and agents](../workspace/local-orchestration-and-agents.md). Retain **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web**. Remove generic surfacekit and undugufcms from active VS Code roots. **uvse is a separate docs repo to clone** before adding it as an optional seventh local root. The illustrative older tree below is historical and must be reconciled, not copied verbatim.
+
 # Workspace integration, Makefile and code-review-graph
 
 ## Actual and planned workspace layout

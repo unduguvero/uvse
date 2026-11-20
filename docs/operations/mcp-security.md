@@ -3,6 +3,8 @@ title: Operations MCP Gateway and Security
 description: Typed, scoped and auditable UVSE operations without role impersonation or credential forwarding.
 ---
 
+> **Milestone sequencing (20 November):** The MCP gateway remains **planned**. The [production execution plan](../delivery/production-execution-plan-2026-11-20.md) prioritizes verifying FastAPI business/community/finance operations and secure Web/Mobile clients before privileged MCP tooling. Do not implement MCP as a shortcut to domain authorization or payments. Overall production remains **NO-GO**.
+
 # UVSE Operations MCP gateway
 
 **Implementation status:** proposed independent service; this repository's documents do not create a working MCP endpoint.

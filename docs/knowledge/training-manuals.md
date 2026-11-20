@@ -3,6 +3,8 @@ title: System Documentation and Training Manuals
 description: Versioned and verified UVSE reference and role-specific user guidance.
 ---
 
+> **20 November functional priority:** Training must document **actual API-backed actions and correct errors**, not visual similarity to the old HTML screenshots. Screenshot parity is **deferred**; current Mobile uses NativeKit alpha.8. See [role and feature matrix](../status/feature-matrix-2026-11-20.md). Private KYC/finance evidence requires redaction and access control.
+
 # Documentation and role-specific training manuals
 
 **Current status:** architecture and authoring policy in Markdown; automated manual generation, screenshot approval workflow and Starlight delivery remain planned. Current mobile evidence includes 139 hashed **HTML prototype reference states**, not 139 verified application screens; see the [18 November workspace audit](../status/workspace-main-audit-2026-11-18.md).

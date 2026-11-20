@@ -3,6 +3,8 @@ title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
 ---
 
+> **New authoritative execution sequence (20 November 2026):** [Phases 0–8 for production completion](production-execution-plan-2026-11-20.md). This older milestone checklist remains for historical traceability. The current six-repo project prioritizes API-backed functional community/finance flows, secure web/mobile, operational workers, actual provider/device acceptance and legal release gates—not HTML visual parity. Production decision **NO-GO**.
+
 # Implementation milestones and acceptance
 
 **18 November 2026 workspace audit:** All eight GitHub remote `main` heads and their current source-owned readiness documents were reviewed in the [full main-branch audit](../status/workspace-main-audit-2026-11-18.md). **UVSE production decision is NO-GO.** NativeKit Mobile source cutover is complete and current-source device/UI evidence progressed, but full release QA remains open. SurfaceKit's original accepted isolated tests passed, while latest remote main has newer test changes. Hub apps, evidence storage, health service and MCP gateway are **planned**. **No new implementation milestone has started.**

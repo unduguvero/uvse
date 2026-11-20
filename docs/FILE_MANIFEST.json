@@ -65,7 +65,12 @@
   ],
   "new_files": [
     "docs/status/current-state-2026-11-18.md",
-    "docs/status/workspace-main-audit-2026-11-18.md"
+    "docs/status/workspace-main-audit-2026-11-18.md",
+    "docs/status/production-audit-2026-11-20.md",
+    "docs/status/feature-matrix-2026-11-20.md",
+    "docs/delivery/production-execution-plan-2026-11-20.md",
+    "docs/workspace/local-orchestration-and-agents.md",
+    "docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md"
   ],
   "root_readme": "README.md",
   "source_evidence": {
@@ -73,5 +78,6 @@
     "status_as_of": "2026-11-18",
     "test_results": "User-supplied local verification: 212 unit, 12 Next/Vite consumer, 306 Storybook, five Astro/Starlight compatibility; 89 production license records",
     "limitations": "Not a production release; Control Center, Starlight host app and operations MCP not yet implemented in uvse."
-  }
+  },
+  "note_2026_11_20": "Six active source repositories plus separate not-yet-cloned uvse hub; historical ZIP path mapping retained. Tooling and agent templates are in tooling/workspace and .agents/skills."
 }

@@ -1,5 +1,7 @@
 # Undugu Vero multi-repository main-branch audit
 
+> **Historical workspace inventory.** This eight-repository audit predates the user's removal of generic SurfaceKit and deprecated Django from local roots. Use the [current six-repository audit (20 November)](production-audit-2026-11-20.md). uvse-surfacekit remains active. uvse coordination repo is not yet cloned locally.
+
 **Audit date:** 18 November 2026 (Africa/Nairobi)  
 **Scope:** remote GitHub `main` trees, recent commits, package/workspace structures, current source-owned README/status/release/QA documents, and the pre-existing UVSE hub documentation.  
 **Conclusion:** **production NO-GO**. This audit updates documentation only. **No implementation milestone has started and no other repository was modified.**

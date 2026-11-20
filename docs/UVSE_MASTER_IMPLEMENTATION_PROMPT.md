@@ -1,5 +1,7 @@
 # UVSE Master Implementation Prompt — Control Center, Docs, SurfaceKit & MCP
 
+> **Superseded as a Codex starting prompt on 20 November 2026.** Use the [six-repository production Codex prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md), [updated audit](status/production-audit-2026-11-20.md) and [production execution plan](delivery/production-execution-plan-2026-11-20.md). This original briefing is retained for historical Control Center/MCP design; it predates NativeKit alpha.8 and the newest 885-test PostgreSQL checkpoint.
+
 **Target:** miannilisso/uvse (not the discontinued uvse-docs repository)  
 **As of:** 18 November 2026  
 **Nature:** implementation brief for remaining work; not proof of deployed services. **Status as of the [eight-repository main audit](status/workspace-main-audit-2026-11-18.md): documentation-only checkpoint; NO-GO for UVSE production; no milestone scaffolding started.**

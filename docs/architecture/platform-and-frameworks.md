@@ -3,6 +3,8 @@ title: Platform and Framework Architecture
 description: Role of Next.js, Astro/Starlight, FastAPI, SurfaceKit and NativeKit in the UVSE hub.
 ---
 
+> **20 November audit:** [Current architecture and six-repo ownership](../status/production-audit-2026-11-20.md). The uvse hub remains a separate documentation repository not yet cloned locally. FastAPI owns domain authority; Mobile consumes NativeKit alpha.8; Web currently has only shells and a health bridge. Reuse existing UI systems, prioritize function and security. The Control Center/Starlight/MCP remain planned and must not displace completing business operations.
+
 # Platform and framework architecture
 
 ## Decision and current evidence

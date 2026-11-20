@@ -3,6 +3,8 @@ title: Evidence Studio and Screenshot Management
 description: Govern screenshots, recordings and test artifacts as traceable release evidence.
 ---
 
+> **20 November status:** Evidence Studio remains proposed. For immediate production completion, capture source/role/tenant/DB and UI test evidence in approved ignored local directories and protected archives; do not block correct Community/Finance implementation on a new gallery. See [execution plan](../delivery/production-execution-plan-2026-11-20.md). Avoid screenshots of secrets/KYC/private wallet records.
+
 # Evidence Studio and screenshot management
 
 **Implementation status:** proposed; no protected Evidence Studio service is installed by this documentation change.

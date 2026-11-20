@@ -3,6 +3,8 @@ title: UVSE SurfaceKit Adoption and Migration
 description: Completed web library import and test evidence; remaining downstream integration and release work.
 ---
 
+> **Current 20 November note:** uvse-surfacekit remains one of the six **active** repositories; only the old generic SurfaceKit was removed. See [latest audit](../status/production-audit-2026-11-20.md). The prior 212 unit / 12 consumer / 306 Storybook / five Astro passes belong to a reported local acceptance lineage, not a deployed or immutable published web-app consumer. Functional web adoption is the next in-scope task; do not rebuild the library.
+
 # UVSE SurfaceKit adoption and migration
 
 ## Current status — foundation complete, downstream migration not complete
