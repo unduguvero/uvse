@@ -8,6 +8,8 @@
 
 **Mandatory addition:** [Complete onboarding, Sanity legal consent and profile avatar design](mobile-onboarding-consent-avatar-2026-11-20.md). **Both mobile audiences** must finish invite/consent/profile/KYC/security/summary/activation. Avatars are optional to a user but **upload, change and remove must function** in Profile onboarding and Settings. The feature and its privacy acceptance are launch-critical.
 
+**Mandatory identifier foundation:** [unique usernames, immutable wallet account numbers and scoped recipient lookup](identity-wallet-identifiers-recipient-lookup-2026-11-20.md). This work precedes completion of onboarding and wallet transfers; it extends current progress. Client and eligible Branch Admin send flows must search by email, username or account number and select from all currently authorized destination wallets.
+
 **In scope for first release:**
 
 1. **UVSE Client mobile** — invited Member audience and eligible executive appointments, with **full versioned legal consent from Sanity-approved content, profile avatar picker/upload/remove**, working onboarding, security, optional KYC, community, wallet/Finance, supported Grow programs, notifications and support access.

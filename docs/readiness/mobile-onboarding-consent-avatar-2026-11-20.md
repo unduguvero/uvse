@@ -4,6 +4,8 @@
 **Applies to:** both **Client (Members and member executives)** and **Admin (authorized Foundation/Branch/CBO/Group staff)** Expo applications, with FastAPI-owned authority.  
 **Status:** **release-critical requirement, implementation/acceptance pending**. Existing onboarding and legal services are partly operational; this document does not assert that Sanity ingestion or avatar uploads are implemented. [Binding mobile-only scope](mobile-only-launch-scope-2026-11-20.md). **Production remains NO-GO.**
 
+**Identity addition:** after the invited profile is completed, FastAPI assigns one globally unique username from the first and last name. It stays attached to the identity when the display name changes and is included in the final onboarding summary and Profile screen. Email already bound and verified by the invitation is not verified again. See the [identifier and recipient lookup foundation](identity-wallet-identifiers-recipient-lookup-2026-11-20.md).
+
 ## Inspected existing source (at 20 November GitHub main)
 
 - [Sanity legalDocument](https://github.com/miannilisso/uvse-web/blob/main/apps/studio/sanity/schemaTypes/legalDocument.ts): `privacy` and `terms` Portable Text documents with kind, version, title, effectiveAt, body, `sha256:...` hash and `approvedForUse`. Legal seed imports **unapproved drafts with effective date 2099**, not launch-ready publications; publishing needs actual legal review.
