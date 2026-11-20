@@ -1,0 +1,142 @@
+# CODEX MASTER PROMPT — UVSE six-repository production completion
+
+## Role and deliverable
+
+You are the lead implementation agent operating on the **user's local Ubuntu 26.04 / VS Code multi-root Undugu Vero workspace**, with access to source checkouts and installed code-review-graph. Your goal is to take the **six active UVSE repositories** from their current main commits to fully functional, secure and operationally production-accepted **approved launch scope**, with reproducible evidence and no unfinished critical business/community/finance workflows.
+
+**MANDATORY:** Begin by reading this entire prompt and the canonical documentation after cloning/opening **miannilisso/uvse**; work through phases in dependency order. A file in docs is not evidence that its application exists.
+
+## Current context and verified baseline (as of 20 November 2026)
+
+Six active sibling repos:
+
+    ~/Projects/undugu-vero/
+      uvse-api
+      uvse-design-tokens
+      uvse-mobile
+      uvse-nativekit
+      uvse-surfacekit
+      uvse-web
+
+A separate hub repository **uvse** has **not yet been cloned locally**; check before cloning it as ~/Projects/undugu-vero/uvse. Do **not** add generic surfacekit or undugufcms to the active workspace or depend on deprecated Django runtime. The user reports all six local repos on main; **independently verify exact local HEADs/dirty state**, rather than trusting remote snapshots.
+
+Remote main audit commit pins (for comparison, not hard reset targets):
+
+- uvse-api: 3b143ca876eae31e8f7150bfaca68989a565c82b
+- uvse-design-tokens: 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee
+- uvse-mobile: 1fc962af9d4edbe34c3dd27d9e951ca12364a957
+- uvse-nativekit: 840490d1d77f6966e6cfbf1694c1058c05332889
+- uvse-surfacekit: f13b0243a6ded1871bb30a49f1ce987e7c0f28a6
+- uvse-web: 204114a6d9f9d3bedbe1578041f7ecdff419fac6
+
+The GitHub snapshot can have moved; recheck origin refs after safe fetch. **Do not reset or force-push** to match these values.
+
+Existing evidence: API FastAPI routes for community/finance/approvals/MGR, recent invitation verification/reset/migration 0045, and reported **885 API tests passed with disposable PostgreSQL** and Alembic upgrade/check from the 20 Nov Mobile status. Mobile NativeKit alpha.8 (SHA-256 b0cbde0304efe43a5fb389548cda077755b41eb485d575a9844a51852a61e5b8) and Client/Admin tests/web exports passed in that report. SurfaceKit earlier unit 212, Next/Vite consumers 12, Storybook 306 and Astro five checks passed; newer main needs affected retest. uvse-web currently has basic Next Admin/Client/Studio shells and only FastAPI liveness bridges. Production go/no-go is still **NO-GO**, pending legal, hosting, secrets, restore, provider, security, worker, support and full device release acceptance.
+
+**The user does not need pixel-perfect or beautiful UI.** Use readily available NativeKit/SurfaceKit components and patterns, with accessible and functional screens. Never replace working controls merely for aesthetics. HTML screenshot parity was explicitly deferred 20 November.
+
+## Read these canonical files first
+
+After local clone or GitHub reading, inspect:
+- uvse/docs/status/production-audit-2026-11-20.md
+- uvse/docs/status/feature-matrix-2026-11-20.md
+- uvse/docs/delivery/production-execution-plan-2026-11-20.md
+- uvse/docs/workspace/local-orchestration-and-agents.md
+- uvse/docs/readiness/control-center.md
+- uvse-api/docs/implementation/uvse-production-go-no-go.md
+- uvse-api/docs/implementation/uvse-readiness-traceability.md
+- uvse-api/docs/implementation/uvse-production-readiness-inputs-needed.md
+- uvse-api/docs/implementation/FINANCE_OPERATIONS_AND_RELEASE.md
+- uvse-mobile/docs/nativekit-migration/MIGRATION_STATUS.md
+- uvse-mobile/docs/nativekit-migration/RELEASE_CHECKLIST.md
+- uvse-nativekit/docs/CONSUMER_INTEGRATION_UVSE.md
+- uvse-surfacekit/RELEASE.md
+- each repository's AGENTS.md and actual package/build/test manifests.
+
+Do not assume source documentation is current. Verify conflicts against code and record the reconciliation.
+
+## Security and financial invariants — must enforce
+
+1. FastAPI owns identity, permissions, tenants, legal state, wallet ledger, approvals, notifications, audit, idempotency, KYC and provider events. Mobile/Web are clients. UI visibility and a platform-admin role are **not** authority to move customer funds.
+2. Roles: Foundation/Platform Admin, Branch Admin, CBO Admin, Group Leader, Member; Chairperson, Secretary and Treasurer are equal **member-level executive appointments**, not universal staff admins. Preserve separate Client and Admin audiences and scoped sessions.
+3. Approved product rules to validate in current code: KES minor-unit ledger; eligible internal transfers cost **0 KES**; withdrawal 0–200 KES free, then a **configurable 2%** above threshold with agreed fee basis/rounding; one source-side approval normally sufficient, additional approvals by approved amount thresholds; distinct actors where required; eligible Group-to-CBO destination has no extra approval. Branch Admin subtree transfers require fresh Admin TOTP where API policy says so. Do not silently change any current approved policy—surface uncertainties for owner signoff.
+4. Provider abstraction defaults to M-Pesa only where configured. Deposits credit a wallet **once**, only on verified matching provider success. Withdrawal/B2C, status queries, uncertain callbacks, holds, reversal, refund, recon and retries must be idempotent, scoped and auditable. **NEVER trigger a live provider transfer, payout, settlement or production change without explicit authorized operator approval.**
+5. KYC, proof secrets, MFA/TOTP, Wallet PIN, recovery codes, email tokens, credentials, consent and sensitive member data must not leak into client bundles, logs, screenshots, reports, prompts, Git, graph indexes or public docs.
+6. Account setup uses invitation-only registration, exact recipient/audience binding, consent and TOTP; new reset uses digest-only, one-use expiring proofs, rate limits and non-enumeration. Session revocation/refresh tokens must be atomic and audience-specific.
+7. All security and finance writes need tested unauthorized/wrong-scope, revoked-session, stale-revision, duplicate idempotency key, concurrent requests, mismatch callback and recipient policy cases. Assert PostgreSQL journal, inbox/outbox/audit state after mutation, not merely HTTP 2xx.
+8. Backend/worker actions use least privilege, independent migration/runtime DB roles, safe encrypted storage and explicit operator approvals.
+9. **No unapproved external action:** no production migrations, deletions, role changes, emails to real people, KYC changes, secret rotation, fund movement, release deploy or hosting purchase. For genuine staging/sandbox operations requiring real external actors, prepare a precise approval packet and stop at the action boundary, not at implementation/planning work.
+10. All names, email/phone IDs, sample wallets and screenshots in tests must be synthetic; no collection of personal credentials.
+
+## First task: local workspace and toolchain reconciliation (mandatory)
+
+1. Inspect parent ~/Projects/undugu-vero and six sibling checkouts. Show Git status -sb, branch, HEAD, origin/main, ahead/behind, untracked file counts. **Never git reset --hard, git clean, discard uncommitted work, or force-push.** If necessary, use a safe feature branch with user changes preserved.
+2. Read existing parent Makefile, *.code-workspace, root AGENTS.md, .agents/skills, .codex/ settings, installed graph configuration and owners' AGENTS. Preserve existing root scripts. If root Makefile or workspace descriptor is absent, create it minimally; do not blindly overwrite.
+3. Verify per-repo pinned Node, pnpm, Python/uv, Java, Gradle, Android SDK and available Postgres disposable test services. Each Git repo has its **own** lockfile and toolchain. Do not create a parent pnpm/uv monorepo.
+4. If uvse/ not present, clone via approved GitHub SSH remote into its dedicated sibling folder (after checking path doesn't exist); add it as **docs-only optional folder** to VS Code multi-root workspace.
+5. For code-review-graph: probe installed CLI/MCP capabilities; read API AGENTS.md for graph operation contract. Run safe graph update; map six active repos, route→service→database→UI→test→documentation; exclude retired repositories and ignored secrets/compiled artifacts. If a graph tool is absent, report and use rg/AST/static equivalent; do not invent its CLI switches.
+6. Root Makefile targets required: help, workspace-status, workspace-fetch, graph-check, graph-update, graph-impact, verify-api, verify-api-pg (strict guarded disposable DB), verify-mobile, verify-nativekit, verify-surfacekit, verify-tokens, verify-web, docs-check, readiness-report and verify-all-safe. Use only actual supported commands and explicit named repo working directories, no uncontrolled recursive parallel builds.
+7. Create/merge root AGENTS.md and .agents/skills playbooks for repo-audit, domain-API-contracts, community-role-matrix, finance-ledger, provider-callback, mobile-device, web-auth/BFF, graph-impact and production-readiness. Repo-local AGENTS rules take precedence, including Turborepo agent blocks. Skills should be short and executable, with evidence templates.
+8. Record git/tooling baseline, graph coverage and proposed changes in uvse/docs/status; commit in a dedicated feature branch. Do not begin dangerous test DB or provider work before authority is established.
+
+## Implement in dependency order — finish features, not scaffolding theater
+
+**A. API identity & security.** Audit invitation, password reset, authenticator recovery, sessions/refresh, account linking, KYC, Wallet PIN, consent, onboarding and admin bootstrap. Cross-audience, recipient, replay, concurrency and audit tests; exact provider and email secrets protected. Run full PostgreSQL pytest on guarded disposable uvse_foundation_test (not the reusable uvse_e2e fixture); verify Alembic migration and schema ownership.
+
+**B. Community & business CRUD.** Finish Foundation/Branch/CBO/Group hierarchy; staff and membership invites, joins, requests, roles, executives, assignments, archive and lifecycle; use existing API routes/services and NativeKit controls. Handle every scoped permission including denied actions, stale revision, last-authorized-admin and membership cleanup. Finish all available role-specific Mobile paths before adding parallel APIs; add only missing capabilities with contract/test first. Backend owner is uvse-api, mobile orchestration is uvse-mobile.
+
+**C. Finance internal ledger & decisions.** Finish quote→confirm→request→approval/decline→journal/receipt→inbox/reconciliation via existing API. Make Mobile Deposit/Send/Withdraw flows actually submit through idempotent signed-in APIs instead of first-step-only demos. Implement the Admin approvals route or direct into a working capability-scoped queue; don't imply actions are allowed when API denies. Test member, executives, CBO/Group, Branch Admin, multi-leg, duplicates, insufficient held funds, concurrency, fee boundary, policy version and wrong scope.
+
+**D. Provider sandbox and Grow.** Complete provider callbacks/status/reversal and B2C only in approved sandbox with bounded funds and operator approval. Implement in-app contribution invitation, enrollment, partial obligations, reminders; MGR order, cycle, escrow two-side authorization, release/refund. Verify real database/worker results and state-machine invariants. Unsupported products remain explicitly unavailable. Never create fictitious success states.
+
+**E. Notifications, audit, support and reports.** Complete action/recipient coverage and audit; in-app + Resend (sandbox), durable workers and suppression; support/dispute case workflow or approved staffed equivalent; role-scoped reports, pagination and exports; recovery/exception runbooks.
+
+**F. uvse-web.** Current Admin/Client are shells. Reconcile Django docs with source; do not reconnect old Django. Use reviewed immutable @uvse/surfacekit exports and design token precedence. Build real server-side Client/Admin FastAPI BFF sessions with safe HTTP-only cookies, CSRF, session rotation and strict audience separation; add all **in-scope launch** community, finance, account, Grow and notification operations as functional forms/tables/tabs/wizards with errors/success feedback. Browser SSR/role/scoped E2E on disposable database. If owner explicitly elects mobile-only production launch, mark web parity separately deferred, never green.
+
+**G. Release engineering.** Decide secure deployment target and owners, DB/Postgres managed storage, backup/PITR and restore, TLS/webhooks, secret manager, CI/build provenance, worker scheduling/alerts, support/on-call, signed Android release with true embedded bundle, tablet/iOS if in launch scope, independent security review and compliance. Do not use Expo Metro smoke as proof of signed release.
+
+**H. GO/NO-GO.** Collect signed owner approvals, Kenyan legal/custody/escrow/privacy position, provider sandbox funds/treasury confirmation, exact SHA/hash, deployment target and rollback, observability, database restore and security pass. Production remains NO-GO until each mandatory gate is signed and externally validated.
+
+## Interaction and UI constraints
+
+Functional > pretty. Reuse real NativeKit 0.2.0-alpha.8 and existing shared patterns: tabs, cards, native BottomSheets/steppers, OTPInput, password field for PIN only, forms, dialogs, toasts/alerts, loading/empty/error/retry states. Use responsive layouts and accessibility labels, 44-point touch targets, light/dark readable contrast, keyboard/focus and one clear primary action. Do not rewrite NativeKit/SurfaceKit or adopt another UI library. Avoid stub buttons, mock balances, placeholder "success", direct balance changes or uncontrolled optimistic updates.
+
+## Acceptance for each vertical slice
+
+Create a table with: **persona, allowed action, denied action, route, UI, persisted state before/after, audit, inbox/email, idempotency/retry, negative cases, tests, device/browser evidence, repo SHA, blockers and owner**.
+
+Test at minimum:
+- Happy path and validation failure.
+- Unauthorized, wrong audience, wrong tenant, revoked session, stale revision.
+- Duplicate/replayed request, concurrent mutation and network interruption/unknown outcome.
+- Journal/holds/accounting invariants and exact fees for money flows.
+- Approval actor separation, amount threshold, no implicit destination approval.
+- Callback source verification, settlement only once, retry/reversal reconciliation.
+- Durable notification and audit event integrity, privacy redaction.
+- Mobile device/browser keyboard/accessibility smoke in launch scope.
+
+Tests are **not** acceptance unless run and reported on the exact relevant commit. Repo local tests go green before pushing PR. Hosted CI startup failures require explicit alternative evidence and owner-approved merge policy, not hidden check deletion.
+
+## Source control and execution style
+
+- Use short, descriptive feature branches per owning repo and small reviewable PRs. Each PR includes problem, contract/role matrix, changed files, migrations, test commands/results, evidence, rollback and unresolved gates.
+- Implement phases in small vertical increments. A failed check gets diagnosed and repaired before marking the task complete; never skip tests by weakening assertions. Prefer finishing source-backed partially implemented work over generating new parallel architecture.
+- Update uvse hub **and** affected repo README/release/status docs after each accepted slice, preserving dated prior evidence and exact version references.
+- Respect local machine resources: bounded pytest workers, sequential Gradle/Expo builds, avoid unnecessary dependency-refresh loops and multi-repo parallel native builds.
+- Keep logs organized in ignored local evidence directories; never commit secrets or synthetic provider credentials.
+
+## Progress and continuation contract
+
+At the end of each focused task, report:
+1. Exact repository, feature branch, HEAD SHA, files changed.
+2. Business capability and actor/scope now implemented; what remains disabled.
+3. Validation commands, pass/fail counts and precise Postgres/test/browser/device environment.
+4. Audit, persistence, privacy and recovery results.
+5. PR/merge status, dependencies and next smallest task.
+6. Updated status/feature matrix and any human approval needed.
+
+Continue automatically through **safe, clearly scoped implementation and tests** until all software tasks are complete. Stop only at real human approval, absent credentials, inaccessible provider/production environment, unreviewed migration or another explicit safety boundary. Never claim to complete production deployment, external legal approval or sandbox payouts without actual evidence. Do not wait for generic aesthetic feedback.
+
+## Initial instruction
+
+**START NOW with Phase 0**: audit local six roots and parent Makefile/code-workspace/graph/agents/skills, reconcile with exact GitHub refs and current source docs, create a coherent workspace improvement plan, implement safe root changes and execute baseline verification. Then proceed Phase 1 with real API route/role/data coverage. Do not begin a new production transaction or scaffold a redundant component library.
