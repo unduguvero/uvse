@@ -71,7 +71,8 @@
     "docs/delivery/production-execution-plan-2026-11-20.md",
     "docs/workspace/local-orchestration-and-agents.md",
     "docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md",
-    "docs/readiness/mobile-only-launch-scope-2026-11-20.md"
+    "docs/readiness/mobile-only-launch-scope-2026-11-20.md",
+    "docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md"
   ],
   "root_readme": "README.md",
   "source_evidence": {
@@ -81,5 +82,6 @@
     "limitations": "Not a production release; Control Center, Starlight host app and operations MCP not yet implemented in uvse."
   },
   "note_2026_11_20": "Six active source repositories plus separate not-yet-cloned uvse hub; historical ZIP path mapping retained. Tooling and agent templates are in tooling/workspace and .agents/skills.",
-  "launch_scope_2026_11_20": "MOBILE-ONLY: both Client and Admin Expo apps plus FastAPI/essential operations; browser parity deferred; production NO-GO."
+  "launch_scope_2026_11_20": "MOBILE-ONLY: both Client and Admin Expo apps plus FastAPI/essential operations; browser parity deferred; production NO-GO.",
+  "onboarding_scope_2026_11_20": "Client/Admin full onboarding; Sanity-approved Privacy/Terms exported with dual-digest provenance to immutable FastAPI publications and Postgres consent; optional private avatar CRUD in onboarding and Profile Settings."
 }

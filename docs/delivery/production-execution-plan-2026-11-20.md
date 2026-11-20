@@ -27,12 +27,16 @@
 
 **Exit:** workspace bootstrap is reproducible and reversible; local-main/report SHA matrix and graph freshness evidence exist; no secret leaks or destructive actions.
 
-## Phase 1 — authoritative API contracts, data quality and security foundation
+## Phase 1 — authoritative API contracts, legal publishing, onboarding media and security foundation
+
+**Binding implementation requirements:** [Sanity legal consent and avatar specification](../readiness/mobile-onboarding-consent-avatar-2026-11-20.md). Complete this launch-critical vertical **before** prioritizing broad community or finance UI scope. Existing API contract and Sanity legal document formats must be reconciled rather than replaced.
 
 **Outcome:** exact current OpenAPI and role/tenant policy matrix, guarded database coverage and sound identity workflows.
 
 - Audit active route definitions, domain catalog semantics, migration head 0045+, generated mobile contracts, wrong-scope and race tests. Reconcile API README and source progress without overstating provider readiness.
-- Validate invitation recipient binding, legal-consent tuple, password reset, lost-factor manual review, TOTP, recovery bundle handling, profile/KYC, account linking, wallet PIN, audience isolation, one-use refresh/session revocation and bootstrap. Test no account enumeration, replay, expiry, secret exposure, lockout and audit failures.
+- Validate the complete **Client/Admin onboarding** chain: invitation binding, approved Sanity Privacy/Terms → exact FastAPI effective publication → distinct affirmative consent and immutable PostgreSQL receipts → profile with optional private avatar → optional KYC → TOTP/recovery/PIN → safe summary/version confirmation → atomic activation; plus password reset, lost-factor manual review, audience isolation, one-use refresh/session revocation and bootstrap. Test no account enumeration, stale legal/hash acceptance, replay, expiry, lockout or secret leakage.
+- Implement controlled Sanity Portable Text export/conversion and operator publication. Preserve both Sanity origin and FastAPI published-body hashes; never assume the hashes match. Reject unapproved/future-effective drafts; require legal signoff before any real document becomes effective.
+- Implement secure **own-avatar** API/media storage distinct from KYC, server image decode/re-encode/EXIF removal, private render, owner/revision/replace/remove/audit, body and pixel limits and an optional onboarding gate; regenerate OpenAPI/client contracts and add authorization/race/malicious-image tests.
 - For Foundation/Branch/CBO/Group/Member and executive appointments, define **operation → actor → scope → resource → preconditions → revision → audit/notification → denial** matrix. Inspect current memberships, move/archive, staff permissions and approval constraints before extending APIs.
 - Run source checks: uv lock --check, Ruff check/format, mypy, Pyright, architecture, Alembic upgrade/check on guarded disposable target, full pytest with its Postgres tests enabled. The latest reported 885-test Postgres run is evidence of a prior checkpoint, not a substitute for rerunning after new changes.
 - Add contract drift checks and negative HTTP/integration tests that assert actual persistent state, not mocked response shape alone.
@@ -89,7 +93,7 @@
 
 **Outcome:** both Expo applications complete their **approved mobile-launch scope** with FastAPI-backed data, real permissions, durable mutations and accessible screens. **There is no requirement to implement Web Admin or Client parity for mobile-only go-live.**
 
-- Complete screen-to-API-to-PostgreSQL acceptance for Member, executive appointment, Foundation Admin, Branch Admin, CBO Admin and Group Leader scenarios **as authorized by current policies**. Include lost-factor recovery, onboarding/security, organization operations, invitations, real approval queue, Finance, supported Grow, audit and inbox.
+- Complete screen-to-API-to-PostgreSQL acceptance for Member, executive appointment, Foundation Admin, Branch Admin, CBO Admin and Group Leader scenarios **as authorized by current policies**. Include **current Sanity legal reading/consent and stale-version reconsent, optional avatar gallery/camera/preview/replace/remove during onboarding and Profile Settings**, lost-factor recovery, optional KYC, onboarding/security/summary, organization operations, invitations, real approval queue, Finance, supported Grow, audit and inbox.
 - Use existing NativeKit alpha.8 components and working screen patterns; fix essential errors, navigation, feedback, accessibility and layout without starting a broad visual redesign.
 - Test Android with actual Client/Admin release bundles, authorized synthetic personas, financial journals and wrong-role/tenant/replay negative cases. Isolated component tests and Metro debug screenshots do **not** close this phase.
 - Preserve legal-content publishing functionality needed for correct mobile consent if Sanity Studio is still the authoritative editorial source. Treat this as a **narrow operational dependency**, not permission to build web apps.

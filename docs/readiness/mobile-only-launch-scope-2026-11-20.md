@@ -6,14 +6,16 @@
 
 ## Launch boundary
 
+**Mandatory addition:** [Complete onboarding, Sanity legal consent and profile avatar design](mobile-onboarding-consent-avatar-2026-11-20.md). **Both mobile audiences** must finish invite/consent/profile/KYC/security/summary/activation. Avatars are optional to a user but **upload, change and remove must function** in Profile onboarding and Settings. The feature and its privacy acceptance are launch-critical.
+
 **In scope for first release:**
 
-1. **UVSE Client mobile** — invited Member audience and eligible executive appointments, with working onboarding, security, profile/KYC if required, community, wallet/Finance, supported Grow programs, notifications and support access.
-2. **UVSE Admin mobile** — authorized Foundation/Branch/CBO/Group staff audiences and real organization/community administration, invitations, memberships, approvals, KYC review, secure settings, audit and finance operations appropriate to each actual role.
+1. **UVSE Client mobile** — invited Member audience and eligible executive appointments, with **full versioned legal consent from Sanity-approved content, profile avatar picker/upload/remove**, working onboarding, security, optional KYC, community, wallet/Finance, supported Grow programs, notifications and support access.
+2. **UVSE Admin mobile** — invited Foundation/Branch/CBO/Group staff with the **same complete onboarding, approved Sanity legal consent and private profile avatar** flow, plus organization/community management, invitations, memberships, approvals, KYC review, secure settings, audit and finance operations appropriate to each actual role.
 3. **uvse-api FastAPI** — authoritative IAM, legal consent, role/tenant policy, membership, finance, KES ledger, provider callbacks, contributions, Grow, notifications, audit and operations. Backend and database are indispensable even without a website.
 4. **uvse-nativekit** — the versioned, verified mobile UI dependency; fix package issues only when they block Client/Admin function, security, compatibility or accessibility. Use existing patterns instead of a new visual overhaul.
 5. **Service operations** — PostgreSQL, Alembic, secrets, TLS ingress/callback endpoints, Redis/outbox/workers, Resend/Daraja integrations, backup/PITR/restore, logs/alerts, incident/support procedures, signing and distribution of approved mobile builds.
-6. **Real legal/consent publishing** — legal text, hashes, approval and delivery required for actual onboarding must be operational. If the existing Sanity Studio is the approved editorial interface, retain only that necessary bounded dependency; this does **not** require shipping Admin or Client web apps.
+6. **Sanity Studio legal publishing — mandatory narrow dependency** — Privacy and Terms are versioned, reviewed and approved in the existing Studio, then safely and deterministically exported through a trusted operator-controlled pipeline into FastAPI's immutable published-legal records. Mobile fetches via FastAPI; PostgreSQL owns user acceptance/audit, **not Sanity userConsent**. Sanity Portable Text hashes and API UTF-8 content hashes differ; both need independent verification and provenance. Studio editorial availability does not require shipping Admin/Client web applications.
 
 **Deferred from the first mobile release unless an actual backend/operations dependency requires it:**
 
@@ -27,7 +29,7 @@
 ## Priority order
 
 1. **Local workspace/tooling audit:** six active source roots, optional newly cloned uvse docs; parent Makefile, workspace definition, AGENTS, skills, code-review-graph, isolated lockfiles and non-destructive Git main parity. Lightweight work only; do not spend this milestone building a dashboard.
-2. **API IAM and security:** invitations, email/consent, password reset, TOTP/recovery, PIN, session/workspace, KYC/privacy, audit and anti-replay, wrong audience/role/tenant. Guarded disposable PostgreSQL runs.
+2. **API IAM, Sanity consent and private avatar:** complete and verify trusted Sanity-approved Privacy/Terms publication into FastAPI, exact version/hash acceptance, immutable consent, onboarding resumability, password reset/TOTP/recovery/PIN, profile photo own-only upload/change/remove, optional KYC and explicit summary activation. Guarded disposable PostgreSQL and device checks; no public avatar/KYC URLs.
 3. **Mobile community/organization:** Client Member read/invite participation; Admin role-specific organization, Branch/CBO/Group, staff and executive appointments, create/edit/archive/lifecycle and permitted approvals. Full persistence and denied-action evidence.
 4. **Mobile Finance and Grow:** KES ledgers, quote/send/internal transfer, deposit, withdrawal, approvals (including fixing dedicated Admin /approvals unavailable route), holds/reconciliation, contribution obligations/partial payment/reminders, goal/MGR states and valid source-side authorization.
 5. **Provider and worker integration:** synthetic first, approved M-Pesa Daraja sandbox, bounded Resend, webhooks, retries/reversals, refunds, delivery/inbox/audit coverage, dead-letter and on-call evidence. No unapproved real financial writes.
@@ -44,7 +46,9 @@ Use **existing NativeKit alpha.8 screens and API clients**. Do not count an open
 
 | Gate | Release-critical? | Closing evidence |
 | --- | --- | --- |
-| Client and Admin authentication, security, enrollment/consent | **Yes** | Device app journeys, guarded Postgres state, wrong-role and expiry tests |
+| Client and Admin full onboarding, consent and security | **Yes** | Invitation, Sanity-approved current Privacy/Terms → FastAPI, independent checkbox acceptance, KYC optional, TOTP/recovery/PIN, summary, activation, device+Postgres wrong-role/expiry evidence |
+| Sanity legal source → API published text and exact consent | **Yes** | Reviewed effective versions, deterministic Portable Text conversion, two hashes/provenance, operator-controlled publication and immutable consent; no fallback to draft/future-effective material |
+| Own-profile avatar (optional field, functional feature mandatory) | **Yes** | Private encrypted/ACL storage, MIME/decode/EXIF stripping, own-only upload/replace/remove, onboarding + Settings preview, cross-user denial, nonblocking skip |
 | Community/organization administration, membership and permissions | **Yes** | Scope-specific lifecycle writes with audit, invite, denial and persistence evidence |
 | Financial operations expressly supported in first-launch scope | **Yes** | End-to-end ledger, 0 KES internal fee/approved withdrawal policy, approvals, reconciled settlement |
 | M-Pesa/Resend/notifications/schedulers | **Yes when used** | Authorized sandbox callbacks, delivery/suppression, durable workers, alerts and support |

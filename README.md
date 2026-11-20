@@ -2,6 +2,8 @@
 
 **Launch priority (20 November 2026): MOBILE-ONLY Client and Admin apps. Production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. It has **not yet been cloned into the user's local workspace**. The current objective is to complete **approved Client/Admin mobile business, community, finance, security and operational workflows** backed by FastAPI; use existing NativeKit, and defer web Admin/Client parity, SurfaceKit host adoption, new Control Center and Starlight until after the mobile launch unless strictly required for backend/legal operations.
 
+**Onboarding is launch-critical:** both Client/Admin require full invitation → Sanity-approved Privacy/Terms via FastAPI → explicit PostgreSQL consent → profile with **optional avatar upload** → optional KYC → TOTP/recovery/PIN → summary confirmation → activated session. See [Sanity consent + avatar specification](docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md). This integration is **not yet accepted end-to-end**.
+
 **Binding launch scope:** [Mobile-only Client/Admin release definition](docs/readiness/mobile-only-launch-scope-2026-11-20.md). Android is the immediate acceptance path; iOS must be accepted on-device if included, or explicitly excluded by release owner. Sanity/legal publishing may remain a narrow operational dependency; the web app is not a launch deliverable.
 
 ## The six active source repositories
@@ -28,6 +30,7 @@
 
 | Document | Purpose |
 | --- | --- |
+| [Full onboarding, Sanity legal consent and profile avatars](docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md) | **Mandatory mobile launch criteria**: trusted legal sync, exact consent evidence, optional private avatar |
 | [Mobile-only launch scope and release gates](docs/readiness/mobile-only-launch-scope-2026-11-20.md) | **Binding first-release boundary**: Client+Admin mobile, FastAPI and operations, deferred web |
 | [Current six-repository audit](docs/status/production-audit-2026-11-20.md) | Code ownership, latest commits, source-based progress and production blockers |
 | [Role × feature matrix](docs/status/feature-matrix-2026-11-20.md) | Identity, organization, community, wallet, approval, provider, Grow, audit, notifications and web gaps |

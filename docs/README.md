@@ -9,6 +9,7 @@
 ## Start here
 
 1. **[Mobile-only launch scope and release gates](readiness/mobile-only-launch-scope-2026-11-20.md)**
+1a. **[Full onboarding, Sanity-approved consent and profile avatar specification](readiness/mobile-onboarding-consent-avatar-2026-11-20.md)**
 2. [Six active repositories and production blockers](status/production-audit-2026-11-20.md)
 2. [Role and feature completeness matrix](status/feature-matrix-2026-11-20.md)
 3. [Phased production execution and acceptance plan](delivery/production-execution-plan-2026-11-20.md)
