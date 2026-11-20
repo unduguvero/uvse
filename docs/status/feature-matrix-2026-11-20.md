@@ -1,5 +1,7 @@
 # UVSE role × feature × evidence matrix — 20 November 2026
 
+> **New source gap (Nov 20):** [KYC National ID number/KRA PIN and matching certificate image/PDF](../readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) is a mandatory feature for in-scope mobile KYC submissions. Current FastAPI KYC types are only `national_id_front`, `national_id_back`, `passport` and no KRA certificate/PIN fields; Mobile uses those existing types. Mark **implementation pending**, not verified. Format validation must be paired with real authorized review and encrypted storage.
+
 > **New KYC launch gate:** [National ID front/back images or one/two PDFs; passport one image/PDF; secured Sanity integration](../readiness/kyc-national-id-passport-upload-2026-11-20.md). Current FastAPI code supports encrypted JPEG/PNG and owner/reviewer scopes but not PDF. These are **not yet verified implemented**. Reviewer access to sensitive media requires actual private delivery testing.
 
 **Binding first-release scope:** [Client and Admin mobile-only launch](../readiness/mobile-only-launch-scope-2026-11-20.md). The **Web** column below is informational/deferred; "Not implemented" in Web is **not** a mobile-release failure. All listed **Mobile + FastAPI** operations remain subject to the approved supported-product/role launch scope and safety gates. Android release evidence is primary; iOS requires explicit inclusion/acceptance or approved exclusion.

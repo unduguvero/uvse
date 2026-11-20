@@ -1,5 +1,7 @@
 # UVSE production completion — execution and acceptance plan
 
+> **Phase 1/6 KYC amendment:** Implement [typed National ID and KRA PIN/certificate requirements](../readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) as part of full mobile onboarding. Inputs and documents are separate: national ID number + two-side ID evidence, KRA PIN number + one KRA certificate image/PDF, or passport number + identity-page evidence with KRA applicability policy. Extend existing FastAPI KYC case with encrypted sensitive numbers, document-set atomicity, secure Sanity review and generated Mobile contracts. Validate KRA format and reviewer mismatch, negative tests and optional onboarding skip semantics before Community/Finance expansion.
+
 > **First onboarding security extension:** Implement [ID/passport image and PDF KYC with private Sanity review](../readiness/kyc-national-id-passport-upload-2026-11-20.md) under Phase 1/6. Current FastAPI KYC supports owner-scoped encrypted JPEG/PNG only; PDF support, multi-file document sets and secure Sanity reviewer access must be built and accepted. Never expose ID assets through ordinary Sanity CDN.
 
 **First production release is MOBILE-ONLY: both Expo Client/Admin applications, FastAPI and essential provider/operations/legal services.** [Binding scope and gate ledger](../readiness/mobile-only-launch-scope-2026-11-20.md). **Web Admin/Client parity, Control Center, hosted Starlight and SurfaceKit consumer adoption are deferred**; no release gate should require those unrelated deliverables.

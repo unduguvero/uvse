@@ -1,5 +1,7 @@
 # UVSE Mobile — full onboarding, Sanity legal consent, and profile avatars
 
+> **New identity/KRA field amendment:** [National ID number and KRA PIN certificate](kyc-identity-numbers-kra-pin-certificate-2026-11-20.md). In the KYC step, collect the ID number before front/back images/PDF and a separate KRA PIN plus one certificate image/PDF when policy requires. Passport cases collect passport number, and KRA applicability follows approved rules. National ID, KRA certificate and profile avatar have separate privacy, media and review lifecycles.
+
 > **KYC media amendment:** [Secure national ID and passport image/PDF uploads and Sanity Studio integration](kyc-national-id-passport-upload-2026-11-20.md). Images: separate ID front/back via camera/gallery. PDF: one document covering both sides or two side-labeled documents. Passport: one image/PDF. This is **separate from avatars**. The existing FastAPI image-only encrypted KYC implementation requires PDF capability; do not expose raw documents as ordinary Sanity dataset assets.
 
 **Requirement approved for first mobile-only launch:** 20 November 2026  

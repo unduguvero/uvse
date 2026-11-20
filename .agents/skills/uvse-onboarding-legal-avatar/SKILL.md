@@ -1,5 +1,7 @@
 # UVSE mobile onboarding + Sanity consent + profile avatar skill
 
+> **KYC number-and-certificate extension:** Read uvse/docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md. Validate National ID number with two-side evidence, individual KRA PIN as 11 characters with A prefix and one matching certificate PDF/image, passport number and policy-based KRA applicability. Model sensitive encrypted identifiers, document-set completeness, signed private reviewer access, PostgreSQL tests and Mobile two-audience QA; no unapproved KYC activation change.
+
 > **KYC-specific extension:** Read uvse/docs/readiness/kyc-national-id-passport-upload-2026-11-20.md. Enforce ID both-sides photo or one/two PDF rules, single passport photo/PDF, malformed-PDF security tests and secure backend-only or private Sanity Media Library reviewer workflow. KYC assets are not avatars; ordinary Sanity dataset CDN assets are never private by URL.
 
 Use whenever touching invitation-based Client/Admin registration, legal documents, explicit acceptance, profile/avatar media, KYC and final account activation.

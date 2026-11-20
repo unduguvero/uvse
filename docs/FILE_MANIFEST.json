@@ -73,7 +73,8 @@
     "docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md",
     "docs/readiness/mobile-only-launch-scope-2026-11-20.md",
     "docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md",
-    "docs/readiness/kyc-national-id-passport-upload-2026-11-20.md"
+    "docs/readiness/kyc-national-id-passport-upload-2026-11-20.md",
+    "docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md"
   ],
   "root_readme": "README.md",
   "source_evidence": {
@@ -85,5 +86,6 @@
   "note_2026_11_20": "Six active source repositories plus separate not-yet-cloned uvse hub; historical ZIP path mapping retained. Tooling and agent templates are in tooling/workspace and .agents/skills.",
   "launch_scope_2026_11_20": "MOBILE-ONLY: both Client and Admin Expo apps plus FastAPI/essential operations; browser parity deferred; production NO-GO.",
   "onboarding_scope_2026_11_20": "Client/Admin full onboarding; Sanity-approved Privacy/Terms exported with dual-digest provenance to immutable FastAPI publications and Postgres consent; optional private avatar CRUD in onboarding and Profile Settings.",
-  "kyc_scope_2026_11_20": "National ID both sides: two images or one/two PDFs; passport one image/PDF. Private Sanity Media Library only if verified, otherwise encrypted FastAPI KYC storage with authorized Sanity Studio access; no ordinary public Sanity assets."
+  "kyc_scope_2026_11_20": "National ID both sides: two images or one/two PDFs; passport one image/PDF. Private Sanity Media Library only if verified, otherwise encrypted FastAPI KYC storage with authorized Sanity Studio access; no ordinary public Sanity assets.",
+  "kra_pin_scope_2026_11_20": "National ID number plus full front/back documents; typed personal KRA PIN and single matching certificate PDF/image; passport number and applicable KRA policy; existing optional KYC skip preserved; encrypted FastAPI data and private Sanity review only."
 }

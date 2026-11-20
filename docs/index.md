@@ -3,6 +3,8 @@ title: UVSE Engineering, Knowledge and Operations Hub
 description: Six-repository source audit, production readiness and secure implementation plan.
 ---
 
+> **KYC form addition:** [National ID number and KRA PIN with secure certificate upload](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) must be implemented within Mobile Client/Admin onboarding and authorized review before first release.
+
 # UVSE — current production completion project
 
 **As of 20 November 2026:** first-release priority is **mobile-only (Client and Admin Expo apps + FastAPI)**; UVSE production is **NO-GO**. The uvse repository is the separate documentation hub, not yet cloned locally. Full interactive Control Center and hosted Starlight remain planned.

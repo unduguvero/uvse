@@ -1,5 +1,7 @@
 # UVSE coordination repository agent rules
 
+> **KYC data model requirement:** Read docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md. Require National ID number alongside front/back documents, typed KRA PIN alongside one certificate image/PDF for applicable Kenyan individuals, and passport number for passport submissions. Encrypt identifiers and files; restrict owner/reviewer access; do not display full numbers in analytics/logs or save KYC in public Sanity dataset assets. Do not silently turn optional KYC into a mandatory activation rule.
+
 > **Mandatory KYC safety:** See docs/readiness/kyc-national-id-passport-upload-2026-11-20.md for national ID/passport camera/gallery/PDF upload matrix. Never upload raw ID/passport to ordinary Sanity dataset assets, regardless of private dataset; require actual private visibility or FastAPI encrypted storage + authorized Studio access, full negative tests and audit.
 
 **Scope:** This repository is the independent UVSE engineering documentation/coordination hub. Do not mistake its docs for a running Control Center, Starlight site, MCP gateway or production system.

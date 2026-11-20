@@ -1,5 +1,7 @@
 # UVSE Mobile KYC — national ID and passport image/PDF uploads, private Sanity integration
 
+> **Extension:** [Add typed National ID number, passport number where applicable, and KRA PIN number + one KRA certificate PDF/image](kyc-identity-numbers-kra-pin-certificate-2026-11-20.md). Number and evidence must form one reviewable KYC submission. For individuals KRA PIN format is `^A[0-9]{9}[A-Z]$` (11 characters); backend review verifies certificate content, not regex alone. KRA files must use private storage, not Sanity dataset CDN.
+
 **Requirement extension:** 20 November 2026. **Launch scope:** both Expo Client and Admin onboarding and subsequent profile/KYC correction or review. **Production status: NO-GO.** This is a product and security specification; implementation not yet accepted.
 
 ## Mandatory input matrix
