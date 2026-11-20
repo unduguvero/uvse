@@ -1,5 +1,7 @@
 # UVSE production-readiness audit — 20 November 2026
 
+> **Additional identified gap:** [Full image/PDF national ID/passport intake with private Sanity review](../readiness/kyc-national-id-passport-upload-2026-11-20.md). The KYC service currently accepts JPEG/PNG encrypted images, not PDFs. Sanity standard dataset assets remain publicly fetchable by URL even in a private dataset, so sensitive KYC media must use approved private Media Library or authenticated encrypted backend storage with scoped Studio review.
+
 **Launch scope decision (20 November): MOBILE-ONLY first production release — Client/Admin Expo + FastAPI + actual operational/legal dependencies. [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Web Admin/Client parity and SurfaceKit adoption are **deferred**, not production blockers.**
 
 **Scope:** six active Undugu Vero repositories on GitHub main; the separate UVSE coordination repository is the documentation destination, not yet cloned locally. **Decision: NO-GO for production.** This document is a code-tree/documentation audit, **not** a fresh execution of every test or any live provider, device, deployment or security check.

@@ -1,5 +1,7 @@
 # UVSE Mobile — full onboarding, Sanity legal consent, and profile avatars
 
+> **KYC media amendment:** [Secure national ID and passport image/PDF uploads and Sanity Studio integration](kyc-national-id-passport-upload-2026-11-20.md). Images: separate ID front/back via camera/gallery. PDF: one document covering both sides or two side-labeled documents. Passport: one image/PDF. This is **separate from avatars**. The existing FastAPI image-only encrypted KYC implementation requires PDF capability; do not expose raw documents as ordinary Sanity dataset assets.
+
 **Requirement approved for first mobile-only launch:** 20 November 2026  
 **Applies to:** both **Client (Members and member executives)** and **Admin (authorized Foundation/Branch/CBO/Group staff)** Expo applications, with FastAPI-owned authority.  
 **Status:** **release-critical requirement, implementation/acceptance pending**. Existing onboarding and legal services are partly operational; this document does not assert that Sanity ingestion or avatar uploads are implemented. [Binding mobile-only scope](mobile-only-launch-scope-2026-11-20.md). **Production remains NO-GO.**

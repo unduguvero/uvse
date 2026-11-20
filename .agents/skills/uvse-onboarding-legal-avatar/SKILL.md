@@ -1,5 +1,7 @@
 # UVSE mobile onboarding + Sanity consent + profile avatar skill
 
+> **KYC-specific extension:** Read uvse/docs/readiness/kyc-national-id-passport-upload-2026-11-20.md. Enforce ID both-sides photo or one/two PDF rules, single passport photo/PDF, malformed-PDF security tests and secure backend-only or private Sanity Media Library reviewer workflow. KYC assets are not avatars; ordinary Sanity dataset CDN assets are never private by URL.
+
 Use whenever touching invitation-based Client/Admin registration, legal documents, explicit acceptance, profile/avatar media, KYC and final account activation.
 
 ## Read first

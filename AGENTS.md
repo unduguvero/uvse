@@ -1,5 +1,7 @@
 # UVSE coordination repository agent rules
 
+> **Mandatory KYC safety:** See docs/readiness/kyc-national-id-passport-upload-2026-11-20.md for national ID/passport camera/gallery/PDF upload matrix. Never upload raw ID/passport to ordinary Sanity dataset assets, regardless of private dataset; require actual private visibility or FastAPI encrypted storage + authorized Studio access, full negative tests and audit.
+
 **Scope:** This repository is the independent UVSE engineering documentation/coordination hub. Do not mistake its docs for a running Control Center, Starlight site, MCP gateway or production system.
 
 - Keep six active source repositories independent; uvse itself is an optional seventh local sibling when cloned. Do not restore old generic surfacekit or deprecated Django repo to the active workspace.

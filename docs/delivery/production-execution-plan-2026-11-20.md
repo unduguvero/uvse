@@ -1,5 +1,7 @@
 # UVSE production completion — execution and acceptance plan
 
+> **First onboarding security extension:** Implement [ID/passport image and PDF KYC with private Sanity review](../readiness/kyc-national-id-passport-upload-2026-11-20.md) under Phase 1/6. Current FastAPI KYC supports owner-scoped encrypted JPEG/PNG only; PDF support, multi-file document sets and secure Sanity reviewer access must be built and accepted. Never expose ID assets through ordinary Sanity CDN.
+
 **First production release is MOBILE-ONLY: both Expo Client/Admin applications, FastAPI and essential provider/operations/legal services.** [Binding scope and gate ledger](../readiness/mobile-only-launch-scope-2026-11-20.md). **Web Admin/Client parity, Control Center, hosted Starlight and SurfaceKit consumer adoption are deferred**; no release gate should require those unrelated deliverables.
 
 **Baseline:** [20 November six-repo audit](../status/production-audit-2026-11-20.md) and [role/feature matrix](../status/feature-matrix-2026-11-20.md). **Production decision is NO-GO** until separately signed off. Implementation priority: **correct, secure, accessible, usable workflows with existing NativeKit and SurfaceKit**; cosmetic redesign and HTML screenshot parity are non-goals.

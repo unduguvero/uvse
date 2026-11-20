@@ -1,5 +1,7 @@
 # UVSE role × feature × evidence matrix — 20 November 2026
 
+> **New KYC launch gate:** [National ID front/back images or one/two PDFs; passport one image/PDF; secured Sanity integration](../readiness/kyc-national-id-passport-upload-2026-11-20.md). Current FastAPI code supports encrypted JPEG/PNG and owner/reviewer scopes but not PDF. These are **not yet verified implemented**. Reviewer access to sensitive media requires actual private delivery testing.
+
 **Binding first-release scope:** [Client and Admin mobile-only launch](../readiness/mobile-only-launch-scope-2026-11-20.md). The **Web** column below is informational/deferred; "Not implemented" in Web is **not** a mobile-release failure. All listed **Mobile + FastAPI** operations remain subject to the approved supported-product/role launch scope and safety gates. Android release evidence is primary; iOS requires explicit inclusion/acceptance or approved exclusion.
 
 **Interpretation:** "source exists" means a route/service/UI/API client was inspected; "local test reported" refers to source-owned dated test evidence; "end-to-end not verified" means the selected full action/persistence/provider/device effect has not been demonstrated here. Do not convert checkboxes to green without a specific actor, environment, request, DB/audit evidence and reviewer.

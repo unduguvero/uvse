@@ -1,5 +1,7 @@
 # UVSE documentation hub
 
+> **Current KYC requirement:** [Secure ID/passport PDF and image intake with Sanity review integration](readiness/kyc-national-id-passport-upload-2026-11-20.md). Raw national IDs must not go to ordinary Sanity dataset assets.
+
 **Current source-based baseline:** [20 November 2026 audit](status/production-audit-2026-11-20.md). This folder contains reviewed Markdown documentation and implementation briefs, **not a deployed private documentation app**. The separate uvse repository is not yet cloned on the user's workstation.
 
 **First-release priority: MOBILE-ONLY Client and Admin Expo apps backed by FastAPI. Web Admin/Client parity, Control Center, Starlight, MCP and SurfaceKit host adoption are deferred.** [Binding mobile launch scope](readiness/mobile-only-launch-scope-2026-11-20.md).

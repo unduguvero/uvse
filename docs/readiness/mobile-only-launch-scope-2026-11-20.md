@@ -1,5 +1,7 @@
 # UVSE mobile-only production launch — binding scope decision
 
+> **Additional mobile-only launch gate:** [National ID and passport image/PDF KYC submission](kyc-national-id-passport-upload-2026-11-20.md). Both Client/Admin onboarding must handle two separate ID images, a one/two-PDF ID option covering both faces, or one passport image/PDF, with owner-scoped validation. Sanity integration must be private Media Library or secured Studio access to encrypted FastAPI storage; **never** publicly retrievable Content Lake assets.
+
 **Decision recorded:** 20 November 2026  
 **Priority:** **Mobile-only first production release**. This document supersedes prior cross-platform launch assumptions in the UVSE hub.  
 **Production authorization:** **NO-GO** until release owners close required gates. Scope prioritization is **not** deployment approval.
