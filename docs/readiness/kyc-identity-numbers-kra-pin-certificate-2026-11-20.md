@@ -18,7 +18,7 @@ Read this **with** [National ID and passport image/PDF upload matrix](kyc-nation
 
 ### KRA PIN certificate — Kenyan individual
 
-1. Show a separate **KRA PIN** text input and **KRA PIN certificate** upload. For a Kenyan individual who elects to **submit a complete KYC package requiring a KRA PIN**, require **both** fields. Specify the KRA applicability rule in server policy rather than implicitly requiring it of every foreign passport holder or changing the existing onboarding KYC-skip decision.
+1. Show a separate **KRA PIN** text input and **KRA PIN certificate** upload. For a Kenyan individual submitting a **National ID KYC package**, require **both** the KRA PIN field and the matching certificate unless a specific approved exemption exists. Keep the applicability/exemption policy server-owned; do not implicitly impose Kenyan KRA requirements on every foreign passport holder or change the existing onboarding KYC-skip decision.
 2. Accept exactly **one** certificate: **PDF** chosen from files or **JPEG/PNG image** taken by camera or chosen from gallery. Show preview, replace/delete, progress, retry and explicit upload confirmation. PDF is the typical downloaded KRA certificate; allow image scans with equal content checks.
 3. Individual KRA PIN format (from official KRA): **11 characters**, `A` + **nine digits** + **one letter**, e.g. `A123456789Z`. Normalize by trim + uppercase; validate with `^A[0-9]{9}[A-Z]$` for **individuals**. KRA states company PINs begin `P`; do not silently accept a company PIN as an individual's PIN. If a business/corporate KYC path is separately approved, support `^P[0-9]{9}[A-Z]$` in that **distinct** subject type. Official reference: https://www.kra.go.ke/component/kra_services/service/16
 4. Validate the entered PIN against the visible PIN on the certificate during reviewer acceptance. An 11-character regex match or successful upload is **not KRA registration verification**. Do not promise automated KRA registry validation without an authorized provider/API and approved integration. Allow reviewer `verified`, `needs_changes`, `rejected` with bounded reasons and authorized audit.
@@ -55,7 +55,7 @@ In either route, PostgreSQL remains authoritative for owner identity, KRA PIN an
 ## Mobile form UX and validation
 
 - **National ID**: first field for number; then image/PDF upload mode, per-side labels, previews, progress and correction.
-- **KRA PIN**: PIN text field with uppercase normalization and inline format errors, then **KRA PIN certificate** image/PDF uploader; upload can be deferred as draft but a required KRA field is not complete until number **and** document exist.
+- **KRA PIN**: PIN text field with uppercase normalization and inline format errors, then **KRA PIN certificate** image/PDF uploader. For a submitted Kenyan National ID KYC package, both are required unless server policy explicitly exempts that case; uploads may remain drafts, but a required PIN section is not complete until number **and** document exist.
 - **Passport**: number + one identity-page image/PDF; separate conditional KRA section only if policy says it applies.
 - Show consent/privacy notice for government IDs, document-purpose, reviewer, retention and controls before upload.
 - Provide step indicators, validation errors, skip/resume under approved existing optional KYC policy, `pending_verification`, `needs_changes`, `verified` and `rejected`; no false success.
