@@ -1,30 +1,14 @@
 ---
-title: UVSE Engineering & Operations Hub
-description: Source-controlled architecture, evidence rules, training and implementation readiness.
+title: UVSE Engineering, Knowledge and Operations Hub
+description: Six-repository source audit, production readiness and secure implementation plan.
 ---
 
-# UVSE Engineering & Operations Hub
+# UVSE — current production completion project
 
-**Documentation status:** available in Git at uvse/docs. **Control Center, Starlight site and MCP are proposed**, not running applications created by these documents. **Overall production decision: NO-GO.** [Full eight-repository main-branch audit](status/workspace-main-audit-2026-11-18.md).
+**As of 20 November 2026:** Six source repositories remain active; UVSE production is **NO-GO**. The uvse repository is the separate documentation hub, not yet cloned locally. Full interactive Control Center and hosted Starlight remain planned.
 
-SurfaceKit is a verified browser UI foundation, merged to main on 18 November 2026, with 212 unit, 12 consumer, 306 Storybook browser and five Astro/Starlight acceptance checks passed locally. No immutable package release or production deployment is attested by that result.
+Start with [current production audit](status/production-audit-2026-11-20.md), [role and feature matrix](status/feature-matrix-2026-11-20.md), [production execution plan](delivery/production-execution-plan-2026-11-20.md), [Codex master prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md) and [root workspace setup](workspace/local-orchestration-and-agents.md).
 
-## Start here
+This project prioritizes working, secure, accessible business/community/finance flows using existing NativeKit and SurfaceKit components. Historic screenshot/pixel parity is not a milestone gate. The API owns IAM, ledger, KYC, approvals and audit; client UI cannot authorize a business action by itself.
 
-- [Current repository status and evidence](status/current-state-2026-11-18.md)
-- [Architecture and frameworks](architecture/platform-and-frameworks.md)
-- [SurfaceKit migration and remaining gates](architecture/surfacekit-migration.md)
-- [Multi-root workspace guidance](architecture/workspace-integration.md)
-- [MCP authorization and policy](operations/mcp-security.md)
-- [Evidence Studio](evidence/evidence-studio.md)
-- [Health and incidents](operations/health-and-observability.md)
-- [Training manuals](knowledge/training-manuals.md)
-- [Opportunity/issue workflow](delivery/opportunities-and-issues.md)
-- [Production readiness](readiness/control-center.md)
-- [Milestones and acceptance](delivery/implementation-roadmap.md)
-- [Master implementation prompt](UVSE_MASTER_IMPLEMENTATION_PROMPT.md)
-
-> **Security:** Private docs, search indexes, screenshots and finance/member records require explicit access controls before any Starlight public deployment. Markdown does not implement privacy, auth or telemetry by itself.
-
-The source content began in an Astro/Starlight-oriented pack. Its canonical location is now docs/. A future apps/docs app must explicitly configure its content ingestion and links.
-
+The [documentation index](README.md) links architectural, evidence, training, incident and historical records. Production release requires human legal/security/finance/operations/provider approval and actual deployment, not just a passing local test suite.

@@ -1,90 +1,56 @@
-# UVSE — Engineering, Knowledge & Operations Hub
+# UVSE — Undugu Vero Engineering & Production Completion
 
-## Workspace main-branch review — 18 November 2026
+**Status (20 November 2026): production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. It has **not yet been cloned into the user's local workspace**. The current objective is to complete all **approved** business, community, finance, security and operational launch workflows; basic functional UI with existing NativeKit and SurfaceKit components takes priority over visual polish.
 
-The [full eight-repository GitHub `main` audit](docs/status/workspace-main-audit-2026-11-18.md) records exact current SHAs, domain ownership, device evidence and release blockers. **Overall UVSE production status is NO-GO** under the [API's release decision](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md). All eight default to `main` remotely; the user's reported local `main` branches have **not** been independently inspected. This is a documentation-only checkpoint: no new Control Center, hosted Starlight, health or MCP app exists yet.
+## The six active source repositories
 
-**Updates since the previous snapshot:** API `01531377`; Mobile `f3e8829` (NativeKit source cutover completed and 18 November visual/device QA partially passed); NativeKit `3d18073` (pre-release); SurfaceKit `f13b024` (post-merge commits); Web and Design Tokens remain at their October heads. SurfaceKit's 212/12/306 plus five Astro checks remain valid **for the earlier tested lineage**, not automatically for every new main commit. Mobile's current-source screenshots and tests are not signed-release or Daraja-settlement evidence.
-
-**Repository:** [miannilisso/uvse](https://github.com/miannilisso/uvse)  
-**As of:** 18 November 2026 (reviewed across all remote main branches)  
-**Status:** **documentation foundation established**; proposed Control Center, Starlight site and Operations MCP are **not yet implemented in this repository**.
-
-The UVSE repository coordinates architecture, cross-repository engineering, evidence, production readiness, operations security and role-specific documentation across the independent **Undugu Vero Social Ecosystem** repositories. It does not replace their Git histories, APIs, web/mobile apps or UI libraries.
-
-## Current verified status
-
-| Area | State | Evidence / limitation |
+| Repository | Main at 20 Nov audit | Responsibility and status |
 | --- | --- | --- |
-| **Web SurfaceKit** | **Library acceptance verified at earlier tested commit** | [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); latest remote main is **f13b024** with later test changes |
-| Unit tests | **Passed locally** | **212/212**; contract, lint, typecheck and package build also passed |
-| Next.js / Vite installed-tarball consumers | **Passed locally** | **12/12** |
-| Storybook browser/accessibility | **Passed locally** | **306/306** |
-| Astro / Starlight compatibility | **Passed in isolated fixture** | Five checks: SSR/static output, nonoverlapping sidebar, hydrated React interaction, themes, dialog portal/Escape; Astro 7.4.12 / Starlight 0.43.1 |
-| Dependency and legal gates | **Passed locally** | Frozen lockfile, **89 production license records**, third-party notices |
-| SurfaceKit distribution | **Not yet released** | Immutable artifact, digest and host-app deployment acceptance are outstanding; GitHub Actions not used as verification gate |
-| **UVSE hub apps / MCP / telemetry** | **Planned** | No Control Center, hosted Starlight app, operations gateway or evidence data plane created by these docs |
-| Domain API and product apps | **Independent, under development; production NO-GO** | API/finance code and Mobile NativeKit cutover exist, but legal, database, provider, security, workers, latest devices and web FastAPI cutover remain gated |
+| [uvse-api](https://github.com/miannilisso/uvse-api) | [3b143ca](https://github.com/miannilisso/uvse-api/commit/3b143ca876eae31e8f7150bfaca68989a565c82b) | FastAPI domain ownership: IAM, organizations/community, KES ledger, finance, contributions/MGR, audit and notifications. Source implemented; production gates open. |
+| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | [34bc989](https://github.com/miannilisso/uvse-design-tokens/commit/34bc989be190ee19b5ecb4434fa9f0d6a5c767ee) | Independent brand/semantic foundation; adoption guide needs current-package reconciliation. |
+| [uvse-mobile](https://github.com/miannilisso/uvse-mobile) | [1fc962a](https://github.com/miannilisso/uvse-mobile/commit/1fc962af9d4edbe34c3dd27d9e951ca12364a957) | Expo Client/Admin using NativeKit alpha.8 and FastAPI contracts; improved auth, account forms, Community, Finance and Grow. |
+| [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit) | [840490d](https://github.com/miannilisso/uvse-nativekit/commit/840490d1d77f6966e6cfbf1694c1058c05332889) | React Native UI patterns, immutable local alpha.8 artifact, pre-release. |
+| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | [f13b024](https://github.com/miannilisso/uvse-surfacekit/commit/f13b0243a6ded1871bb30a49f1ce987e7c0f28a6) | React 19 DOM UI library (61 components/12 patterns), isolated consumers locally validated in earlier runs; downstream adoption pending. |
+| [uvse-web](https://github.com/miannilisso/uvse-web) | [204114a](https://github.com/miannilisso/uvse-web/commit/204114a6d9f9d3bedbe1578041f7ecdff419fac6) | Next.js Admin, Client, Sanity Studio shells; FastAPI health bridge, real identity/community/finance Web parity pending. |
 
-Results above are user-provided local acceptance and source repository observations from **18 November 2026**, not an assertion of production readiness. See the [full status and source-SHA inventory](docs/status/current-state-2026-11-18.md).
+**Not active workspace roots:** retired generic surfacekit and deprecated undugufcms. The current library is **uvse-surfacekit**, which remains active. The separate **uvse** hub should be cloned when ready; **do not** silently add it as an existing seventh checkout.
 
-## Documentation
+## Fresh evidence vs release status
 
-The supplied *UVSE Engineering Operations Documentation Pack* has been revised and placed under **docs/**. This is the **canonical Markdown source** today; the former proposed `apps/docs/src/content/docs/` directory is **not yet an installed Starlight application**.
+- [20 Nov Mobile status](https://github.com/miannilisso/uvse-mobile/blob/main/docs/nativekit-migration/MIGRATION_STATUS.md) reports **885 API tests passed with a guarded disposable PostgreSQL target**, Alembic upgrade/check passed, Mobile Client 119/Admin 109/runtime 67/API client 71/auth 64/contracts 4 and 22 boundary test checks in separately reported groups, plus Expo web builds and selected Samsung debug auth/form screens.
+- **NativeKit alpha.8** is checksum-pinned locally; older alpha.6 notes in historical source docs are superseded. No real finance/provider mutation was submitted in that device evidence. HTML screenshot parity was deferred on 20 November.
+- **SurfaceKit** earlier reported **212/212** component, **12/12** Next/Vite consumer, **306/306** Storybook browser/a11y, five Astro/Starlight checks, and 89 production-license records; these were not a fresh suite re-run on all later main commits.
+- **uvse-api's authoritative production decision is still NO-GO**: legal/custody/privacy, Daraja/Resend, production hosting/TLS/secrets, backup/PITR/restore, workers/on-call/support, independent security and signed device acceptance are open. Code and local PG test success do not close these external gates.
 
-| Area | Guide |
+## Current documents and implementation handoff
+
+| Document | Purpose |
 | --- | --- |
-| Overview and complete navigation | [Documentation hub](docs/README.md) |
-| Repository readiness and actual evidence | [Current state](docs/status/current-state-2026-11-18.md) |
-| All eight repository main-head findings | [Full workspace audit](docs/status/workspace-main-audit-2026-11-18.md) |
-| Framework and service boundaries | [Architecture](docs/architecture/platform-and-frameworks.md) |
-| Completed SurfaceKit foundation and remaining integration | [SurfaceKit adoption](docs/architecture/surfacekit-migration.md) |
-| Multi-root workspace and planned tooling | [Workspace integration](docs/architecture/workspace-integration.md) |
-| Evidence and private screenshot lifecycle | [Evidence Studio](docs/evidence/evidence-studio.md) |
-| Health and incident workflows | [Observability](docs/operations/health-and-observability.md) |
-| Secure scoped read/write gateway | [MCP security](docs/operations/mcp-security.md) |
-| Training and documentation governance | [Role manuals](docs/knowledge/training-manuals.md) |
-| Issues, visual fixes and opportunities | [Improvement pipeline](docs/delivery/opportunities-and-issues.md) |
-| Delivery milestones and risks | [Roadmap](docs/delivery/implementation-roadmap.md) |
-| Production release evidence and gates | [Readiness control](docs/readiness/control-center.md) |
-| Implementation handoff | [Master prompt](docs/UVSE_MASTER_IMPLEMENTATION_PROMPT.md) |
-| Original ZIP path mapping | [File manifest](docs/FILE_MANIFEST.json) |
+| [Current six-repository audit](docs/status/production-audit-2026-11-20.md) | Code ownership, latest commits, source-based progress and production blockers |
+| [Role × feature matrix](docs/status/feature-matrix-2026-11-20.md) | Identity, organization, community, wallet, approval, provider, Grow, audit, notifications and web gaps |
+| [Production execution plan](docs/delivery/production-execution-plan-2026-11-20.md) | Ordered phases 0–8, safe acceptance gates and release ownership |
+| [Codex master implementation prompt](docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md) | Copy/use locally in Codex to start with actual workspace/graph/tooling audit and implement vertical features |
+| [Root workspace tooling guidance](docs/workspace/local-orchestration-and-agents.md) | Makefile, VS Code workspace, code-review-graph, AGENTS and skill design |
+| [Workspace templates](tooling/workspace/README.md) | Safe Makefile example, VS Code multi-root and root AGENTS starter |
+| [Agent skills](.agents/skills/) | Workspace audit, financial safety and production gate playbooks |
+| [Readiness Control Center requirements](docs/readiness/control-center.md) | Designed dashboard/release evidence, not currently deployed |
+| [Original docs index](docs/README.md) | Architecture, MCP, training, knowledge, evidence and historical snapshots |
 
-## Ecosystem repository ownership
+## Clone the hub when needed
 
-- [uvse-api](https://github.com/miannilisso/uvse-api): FastAPI, SQLAlchemy/PostgreSQL, domain IAM, onboarding and server-side authorization.
-- [uvse-web](https://github.com/miannilisso/uvse-web): independent Next.js Admin, Client and Sanity Studio. Its existing README contains historical Django statements requiring audit.
-- [uvse-mobile](https://github.com/miannilisso/uvse-mobile): Expo Admin and Client, using independent API and NativeKit work.
-- [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit): separate React Native UI kit; pre-release gates remain.
-- [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit): verified React DOM library and Storybook gallery; independently versioned and released.
-- [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens): framework-neutral token foundation.
-- **undugufcms**: deprecated **reference-only** Django code; no new runtime dependencies.
+From the local workspace root, **only if uvse is absent**:
 
-## Planned architecture — not created by these docs
+    cd ~/Projects/undugu-vero
+    test ! -e uvse && git clone git@github.com:miannilisso/uvse.git uvse
 
-    uvse/
-      README.md
-      docs/                       # implemented in this repository
-      apps/control-center/        # planned authenticated Next.js hub
-      apps/docs/                  # planned private Astro/Starlight website
-      services/operations-mcp/   # planned typed and secured gateway
-      packages/contracts/        # planned control-plane contracts
+Then read **docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md**. Codex must inspect the user's existing parent Makefile, code-review-graph and multi-root settings before merging templates; it must not reset any of the six independently versioned source repos.
 
-Use **Next.js** for interactive authenticated operations, **Astro/Starlight** for searchable private documentation, **SurfaceKit** for browser UI, **NativeKit** for mobile, and existing **FastAPI** for business/domain rules and ledgers. Private docs need access controls protecting HTML, search and static assets, not only hidden navigation.
+## Engineering and safety boundaries
 
-## Security and acceptance rules
+- **uvse-api** is the only domain authorization and ledger authority. Web/Mobile display and submit scoped commands; their UI is not permission proof.
+- Use reusable public NativeKit and SurfaceKit patterns. Accessible tabs, forms, BottomSheets/steppers, toasts and error/retry feedback are required; visual perfection is not.
+- Never move real funds, initiate production B2C, modify production DB, send member email, change roles or access secrets without explicit authorized operator approval. Production legal/provider/security signoffs must be human.
+- Follow each repo's pinned Node/pnpm/uv/Expo/Gradle toolchain and AGENTS.md; keep repositories separate, use focused branches/PRs, and record exact SHA, test/DB environment, audit and rollback evidence.
+- No personal credentials, TOTP, recovery codes, Wallet PINs, raw KYC or member financial screenshots in Git/docs/agent input.
 
-- Control Center entry role does **not** override actual Group/CBO/Branch permissions; server-side domain checks remain in uvse-api.
-- Finance, consent, approval and audit rules must be verified against live API and persistence, not inferred from a dashboard or a test fixture.
-- No passwords, TOTP, recovery keys, wallet PINs, access tokens, raw KYC or unredacted member/financial evidence in Git, prompts, public assets or MCP tool arguments.
-- Each implementation claim must carry owner, exact commit, environment, test/provenance, date and outcome.
-- Keep **planned / implemented / tested / verified / approved / released** distinct. GitHub PR merge does not mean a feature has shipped to production.
-
-## Next implementation milestone
-
-Scaffold a **protected read-only Next.js Control Center and Astro/Starlight docs app** while preserving this docs/ tree. First reconcile API/mobile finance, role authorization and uvse-web's obsolete Django instructions; then integrate a published, digest-pinned SurfaceKit artifact in focused host-app PRs. Add Evidence Studio/health, then read-only MCP, then tightly authorized write actions after threat modelling and policy tests.
-
-This repository presently has **no package install/build command** for those planned apps. Do not run proposed Make targets as if they already exist.
-
-See [implementation roadmap](docs/delivery/implementation-roadmap.md) and [master prompt](docs/UVSE_MASTER_IMPLEMENTATION_PROMPT.md) for the implementation sequence and exact release gates.
-
+**Next local action:** clone this hub only if needed, verify all six local main checkouts against origin without resetting, inspect existing parent tooling, then follow **Phase 0** of the Codex prompt. Production remains **NO-GO** until its independently approved gates pass.

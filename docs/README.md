@@ -1,59 +1,41 @@
-# UVSE — Engineering, Knowledge & Operations Documentation
+# UVSE documentation hub
 
-**Repository:** miannilisso/uvse  
-**Status:** documentation baseline established; Control Center, hosted Starlight application, Evidence Studio, health aggregation and operations MCP remain proposed.  
-**Reviewed:** 18 November 2026
+**Current source-based baseline:** [20 November 2026 audit](status/production-audit-2026-11-20.md). This folder contains reviewed Markdown documentation and implementation briefs, **not a deployed private documentation app**. The separate uvse repository is not yet cloned on the user's workstation.
 
-This documentation was migrated from the *UVSE Engineering Operations Documentation Pack* and updated against the individual repository READMEs and verified local SurfaceKit acceptance results. It is a source-controlled **plan and status reference**, not a deployed operations console.
+**Release decision: NO-GO.** Later test evidence (885 API PostgreSQL tests reported on 20 Nov) supersedes older 212/662 skip-based checkpoints **for that local run**, but does not replace legal, provider, operations or security approvals.
 
-**Workspace audit refresh (18 November):** [full eight-repository remote-main audit](status/workspace-main-audit-2026-11-18.md). All eight default to main remotely, local equality has not been verified, and the API's authoritative release decision is **NO-GO**.
+## Start here
 
-## Current verified foundation
+1. [Six active repositories and production blockers](status/production-audit-2026-11-20.md)
+2. [Role and feature completeness matrix](status/feature-matrix-2026-11-20.md)
+3. [Phased production execution and acceptance plan](delivery/production-execution-plan-2026-11-20.md)
+4. [Codex full implementation prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md)
+5. [Local Makefile/workspace/graph/agents/skills plan](workspace/local-orchestration-and-agents.md)
 
-- **UVSE SurfaceKit:** reusable @uvse/surfacekit web UI library verified at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); 61 components, 12 patterns, 73 Storybook stories; 212 component tests, 12 Next/Vite consumer tests and 306 Storybook browser/a11y tests passed locally. Five separate Astro 7.4.12 / Starlight 0.43.1 compatibility checks passed, including SSR, hydration, theme, sidebar hit-testing and dialog portals. Strict production-license policy passed for 89 packages and third-party notices were checked. **Not a published immutable package release.** GitHub Actions was unavailable as an acceptance gate.
-- **UVSE API:** independent FastAPI with implemented IAM/onboarding and finance/audit/notification domains; its dated go/no-go explicitly blocks production. Latest documented guarded-Postgres-unset check: 212 passed / 662 skipped; skipped persistence cases are not evidence of a pass.
-- **UVSE Mobile:** NativeKit alpha.6 source cutover complete (zero legacy imports across 58 routes); current-source HTML parity and Samsung captures show partial progress, while device release approval and physical M-Pesa settlement remain open. Do not mistake repository descriptions for production acceptance.
-- **UVSE NativeKit:** independent Expo/React Native design system, with pre-release gates outstanding.
-- **UVSE Web:** Next.js Admin/Client/Studio shells; its README still describes Django as authority, which conflicts with the FastAPI-first direction. Audit actual integration before depending on legacy statements.
-- **UVSE Design Tokens:** independent internal foundation.
-- **This hub:** no Control Center, Starlight app, MCP gateway, evidence database or telemetry service is implemented merely by committing these documents.
+## Architecture, security and operations
 
-For exact source SHAs, distinctions and pending gates, see [Current state and evidence](status/current-state-2026-11-18.md).
+- [Framework ownership: Next.js, Astro/Starlight, FastAPI, SurfaceKit, NativeKit](architecture/platform-and-frameworks.md)
+- [SurfaceKit foundation and host migration](architecture/surfacekit-migration.md)
+- [Workspace integration background](architecture/workspace-integration.md)
+- [MCP gateway security design](operations/mcp-security.md)
+- [Health, incident and worker monitoring](operations/health-and-observability.md)
+- [Evidence Studio and privacy](evidence/evidence-studio.md)
+- [Knowledge and role training manuals](knowledge/training-manuals.md)
+- [Issues, opportunities and visual defects](delivery/opportunities-and-issues.md)
+- [Readiness Control Center specification](readiness/control-center.md)
+- [Previous milestone plan](delivery/implementation-roadmap.md)
+- [Original master prompt — superseded](UVSE_MASTER_IMPLEMENTATION_PROMPT.md)
 
-## Documentation index
+## Historical records
 
-| Topic | File |
-| --- | --- |
-| Current state, evidence and limitations | [Status snapshot](status/current-state-2026-11-18.md) |
-| Remote-main source review for all eight repos | [Full audit and safe local parity check](status/workspace-main-audit-2026-11-18.md) |
-| Platform decisions | [Architecture and frameworks](architecture/platform-and-frameworks.md) |
-| Completed SurfaceKit foundation and remaining adoption | [SurfaceKit migration](architecture/surfacekit-migration.md) |
-| Multi-root workspace, planned Make targets and code graph | [Workspace integration](architecture/workspace-integration.md) |
-| Secured MCP gateway | [MCP security](operations/mcp-security.md) |
-| Telemetry, health and incidents | [Health and observability](operations/health-and-observability.md) |
-| Screenshots and build evidence | [Evidence Studio](evidence/evidence-studio.md) |
-| Role-specific manuals and knowledge governance | [Training manuals](knowledge/training-manuals.md) |
-| Issue and opportunity intake | [Improvement pipeline](delivery/opportunities-and-issues.md) |
-| Release gate policy | [Readiness Control Center](readiness/control-center.md) |
-| Implementation sequence | [Roadmap](delivery/implementation-roadmap.md) |
-| Detailed handoff brief | [Master implementation prompt](UVSE_MASTER_IMPLEMENTATION_PROMPT.md) |
-| Documentation inventory | [File manifest](FILE_MANIFEST.json) |
+- [18 November workspace audit (historical eight-repo scope)](status/workspace-main-audit-2026-11-18.md)
+- [18 November point-in-time state (historical)](status/current-state-2026-11-18.md)
+- [Original ZIP-path provenance manifest](FILE_MANIFEST.json)
 
-## Boundaries and conventions
+The generic SurfaceKit and undugufcms roots are **retired**. The current six source repositories still include **uvse-surfacekit**. The separate uvse coordination repo is optional additional local clone. Its operational services, Control Center, Starlight app and MCP remain planned, not implemented.
 
-- **Canonical Markdown now lives under docs/**, not apps/docs/src/content/docs. A future Starlight app may consume/reuse these files through an explicit reviewed build or migration. These files do not start a website.
-- Keep independent Git repositories, build locks and access credentials isolated. Do not turn the parent UVSE workspace into a monorepo.
-- FastAPI owns domain IAM, wallet ledgers, consent, approvals and audit; Next.js and MCP do not override it.
-- The deprecated **undugufcms** Django repository is reference-only. Historical prose in uvse-web is not authorization to restore its runtime.
-- Source-linked states must distinguish planned, implemented, tested, verified, released and production accepted.
-- No credentials, TOTP/recovery secrets, raw financial information, private KYC or unredacted member screenshots in Git, docs, dashboards or prompts.
-- Protected documents require access controls before HTML and search artifacts are exposed; static navigation hiding is not security.
+## Documentation governance
 
-## Working with these docs
+Preserve the older dated snapshots as evidence. Cite exact repository SHAs and source files for factual claims. Distinguish source code, recorded local tests, current-device acceptance, provider sandbox results and production release. The source-owned [API NO-GO](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) controls until owners publish a newer approved decision.
 
-1. Read the [current-state record](status/current-state-2026-11-18.md) and the relevant source repository.
-2. Make focused documentation changes with a dated source/evidence reference and human review.
-3. Never turn a feature proposal into a "verified" claim without actual build, test, environment and release evidence.
-4. Scaffold applications and services independently under apps/ and services/ **only when authorized**.
-5. Keep the [roadmap](delivery/implementation-roadmap.md) synchronized after implementation gates change.
-
+Do not put secrets, KYC, personal wallets, staff credentials or private screenshots in Markdown, static sites or prompts. A future Starlight docs host must secure raw HTML, search indexes and assets, not just navigation.
