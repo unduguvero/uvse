@@ -54,7 +54,7 @@ verify-api:
 
 verify-api-pg:
 	@test -n "$$UVSE_TEST_DATABASE_URL" || { echo 'Provide guarded disposable UVSE_TEST_DATABASE_URL explicitly'; exit 2; }
-	@case "$$UVSE_TEST_DATABASE_URL" in *127.0.0.1*uvse_foundation_test*|*localhost*uvse_foundation_test*) : ;; *) echo 'Refusing non-local/non-guarded database URL'; exit 3 ;; esac
+	@python3 -c 'import os, urllib.parse; u=urllib.parse.urlsplit(os.environ["UVSE_TEST_DATABASE_URL"]); assert u.scheme.startswith("postgresql") and u.hostname in ("127.0.0.1", "localhost") and u.path == "/uvse_foundation_test", "Refusing non-local/non-guarded database URL"; print("Guarded disposable database target validated")'
 	@cd "$(ROOT)/uvse-api" && uv run pytest -q -m postgres
 
 verify-mobile:
