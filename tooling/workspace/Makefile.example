@@ -1,0 +1,85 @@
+# Undugu Vero ROOT Makefile example — DO NOT COPY OVER AN EXISTING FILE BLINDLY.
+# Source: uvse/tooling/workspace/Makefile.example
+# Codex must inspect ~/Projects/undugu-vero/Makefile and merge these patterns.
+SHELL := /usr/bin/env bash
+.DEFAULT_GOAL := help
+ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+REPOS := uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web
+REPO ?= uvse-api
+
+.PHONY: help workspace-status workspace-fetch graph-check graph-update verify-api verify-api-pg verify-mobile verify-nativekit verify-surfacekit verify-tokens verify-web verify-all-safe docs-check readiness-report
+
+help:
+	@printf '%s\n' 'UVSE workspace: non-destructive commands by default' \
+	  'workspace-status: per-repo git local status and SHAs (no fetch)' \
+	  'workspace-fetch: fetch origin refs (no pull/merge/reset)' \
+	  'graph-check: inspect code-review-graph installation' \
+	  'graph-update REPO=uvse-api: update selected repo graph (not source code)' \
+	  'verify-api: unit-only API checks; postgres cases skipped unless separately configured' \
+	  'verify-api-pg: guarded local PostgreSQL integration tests (requires explicit URL)' \
+	  'verify-mobile/nativekit/surfacekit/tokens/web: each owner repository gates' \
+	  'verify-all-safe: sequential owner checks without live providers or DB mutation' \
+	  'docs-check: require cloned uvse docs and check links via its validated script' \
+	  'readiness-report: location of evidence and audit documents'
+
+workspace-status:
+	@set -e; for repo in $(REPOS); do \
+	  printf '\n=== %s ===\n' "$$repo"; \
+	  test -d "$(ROOT)/$$repo/.git" -o -f "$(ROOT)/$$repo/.git" || { echo "MISSING GIT CHECKOUT"; continue; }; \
+	  git -C "$(ROOT)/$$repo" status -sb; \
+	  printf 'HEAD='; git -C "$(ROOT)/$$repo" rev-parse --short HEAD; \
+	  printf 'origin/main='; git -C "$(ROOT)/$$repo" rev-parse --short refs/remotes/origin/main || true; \
+	  git -C "$(ROOT)/$$repo" rev-list --left-right --count main...origin/main || true; \
+	done
+
+workspace-fetch:
+	@set -e; for repo in $(REPOS); do \
+	  test -d "$(ROOT)/$$repo/.git" -o -f "$(ROOT)/$$repo/.git" || continue; \
+	  echo "=== $$repo fetch origin ==="; git -C "$(ROOT)/$$repo" fetch --prune origin; \
+	done
+	@echo 'Fetched refs only. No branches changed.'
+
+graph-check:
+	@command -v code-review-graph >/dev/null || { echo 'code-review-graph not installed; use repo graph guidance or rg'; exit 2; }
+	@code-review-graph --help
+
+graph-update:
+	@echo 'Updating code-review-graph for selected REPO=$(REPO); ensure it is configured for this root.'
+	@test -d "$(ROOT)/$(REPO)" || { echo 'Unknown repo directory'; exit 2; }
+	@command -v code-review-graph >/dev/null || { echo 'Missing code-review-graph'; exit 2; }
+	@cd "$(ROOT)/$(REPO)" && code-review-graph update
+
+verify-api:
+	@cd "$(ROOT)/uvse-api" && uv lock --check && uv run ruff check . && uv run ruff format --check . && uv run mypy src/ && uv run pyright && uv run python scripts/check_architecture.py && env -u UVSE_TEST_DATABASE_URL uv run pytest -q
+
+verify-api-pg:
+	@test -n "$$UVSE_TEST_DATABASE_URL" || { echo 'Provide guarded disposable UVSE_TEST_DATABASE_URL explicitly'; exit 2; }
+	@case "$$UVSE_TEST_DATABASE_URL" in *127.0.0.1*uvse_foundation_test*|*localhost*uvse_foundation_test*) : ;; *) echo 'Refusing non-local/non-guarded database URL'; exit 3 ;; esac
+	@cd "$(ROOT)/uvse-api" && uv run pytest -q -m postgres
+
+verify-mobile:
+	@cd "$(ROOT)/uvse-mobile" && corepack pnpm contracts:check && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
+
+verify-nativekit:
+	@cd "$(ROOT)/uvse-nativekit" && corepack pnpm verify
+
+verify-surfacekit:
+	@cd "$(ROOT)/uvse-surfacekit" && corepack pnpm verify:ci && corepack pnpm test:astro
+
+verify-tokens:
+	@cd "$(ROOT)/uvse-design-tokens" && corepack pnpm check
+
+verify-web:
+	@cd "$(ROOT)/uvse-web" && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm build
+
+verify-all-safe: verify-api verify-tokens verify-mobile verify-nativekit verify-surfacekit verify-web
+	@echo 'Local checks completed. PG, real devices, external providers, deployment and legal approval are separate gates.'
+
+docs-check:
+	@test -d "$(ROOT)/uvse/docs" || { echo 'Clone the optional uvse docs repository first'; exit 2; }
+	@echo 'TODO: integrate an actual Markdown links/frontmatter checker; do not report this echo as passing.'
+	@exit 2
+
+readiness-report:
+	@echo 'Read $(ROOT)/uvse/docs/status/production-audit-2026-11-20.md and feature-matrix-2026-11-20.md'
+	@echo 'Produce a per-gate evidence ledger; never auto-mark production GO.'

@@ -1,0 +1,13 @@
+# UVSE coordination repository agent rules
+
+**Scope:** This repository is the independent UVSE engineering documentation/coordination hub. Do not mistake its docs for a running Control Center, Starlight site, MCP gateway or production system.
+
+- Keep six active source repositories independent; uvse itself is an optional seventh local sibling when cloned. Do not restore old generic surfacekit or deprecated Django repo to the active workspace.
+- For actual code changes, read the owning repo's AGENTS.md and current source. Preserve role/scope, data ownership and exact test evidence.
+- Treat uvse-api's documented production decision as NO-GO until owner-approved new evidence exists. Never upgrade release status based on source presence, a synthetic wallet or a screenshot.
+- On document changes, update status snapshot, feature matrix, roadmap and master implementation prompt consistently. Date the evidence, cite exact repo SHA and distinguish local tests from live provider/production acceptance.
+- Never commit credentials, full callback URLs, production ledger/KYC/member data, private images or secrets. Reference evidence through controlled locations and redact.
+- Only modify external repos or parent workspace when the user explicitly authorizes work there; never silently clone, reset, merge, deploy or modify production.
+- When cloned locally, apply the root Makefile/workspace/agent templates only after inspecting existing parent files; templates in tooling/workspace are not an automatic installer.
+
+Read docs/status/production-audit-2026-11-20.md and docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md before starting new milestones.
