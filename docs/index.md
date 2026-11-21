@@ -3,11 +3,11 @@ title: UVSE Engineering, Knowledge and Operations Hub
 description: Six-repository source audit, production readiness and secure implementation plan.
 ---
 
-> **KYC form addition:** [National ID number and KRA PIN with secure certificate upload](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) must be implemented within Mobile Client/Admin onboarding and authorized review before first release.
+> **KYC form addition:** [National ID/passport number and image/PDF evidence](readiness/kyc-national-id-passport-upload-2026-11-20.md) plus [optional paired KRA PIN/certificate review](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) are implemented on current feature branches. API passed 955 tests with zero skips on guarded disposable PostgreSQL; Mobile/Studio automated checks passed. Current Client/Admin Samsung captures cover Welcome, sign-in forms and invitation Step 1 only; KYC physical upload/review and independent security acceptance remain open. See the [production execution plan](delivery/production-execution-plan-2026-11-20.md) for verification details.
 
 # UVSE — current production completion project
 
-**As of 20 November 2026:** first-release priority is **mobile-only (Client and Admin Expo apps + FastAPI)**; UVSE production is **NO-GO**. The uvse repository is the separate documentation hub, not yet cloned locally. Full interactive Control Center and hosted Starlight remain planned.
+**As of 20 November 2026:** first-release priority is **mobile-only (Client and Admin Expo apps + FastAPI)**; UVSE production is **NO-GO**. The docs repository is checked out in a shared Codex worktree, not under `~/Projects/undugu-vero/` as a seventh sibling. Full interactive Control Center and hosted Starlight remain planned.
 
 Start with the **[mobile-only launch scope](readiness/mobile-only-launch-scope-2026-11-20.md)** and **[full onboarding, Sanity consent and avatar requirements](readiness/mobile-onboarding-consent-avatar-2026-11-20.md)**, followed by [current production audit](status/production-audit-2026-11-20.md), [role and feature matrix](status/feature-matrix-2026-11-20.md), [production execution plan](delivery/production-execution-plan-2026-11-20.md), [Codex master prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md) and [root workspace setup](workspace/local-orchestration-and-agents.md).
 

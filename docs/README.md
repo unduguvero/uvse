@@ -1,14 +1,14 @@
 # UVSE documentation hub
 
-> **New KYC requirement:** [National ID number + KRA PIN and certificate image/PDF](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md). This extends the prior ID/passport upload matrix; full KRA number and certificate remain encrypted/reviewer-only. Mobile and API implementation are pending.
+> **KYC implementation update (21 November 2026):** National ID and passport routes require their respective document number and evidence. KRA PIN and certificate are optional as a pair for either route; a supplied pair is manually verified by an authorized reviewer in the official KRA PIN Checker. API passed 955 tests with zero skips on guarded disposable PostgreSQL; Mobile and Studio checks passed. Current Samsung captures cover Welcome, sign-in forms and invitation Step 1 only, without credentials or KYC submission/review. KYC physical upload/review and independent security acceptance remain open. See the [identifier and KRA certificate specification](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md).
 
-> **Current KYC requirement:** [Secure ID/passport PDF and image intake with Sanity review integration](readiness/kyc-national-id-passport-upload-2026-11-20.md). Raw national IDs must not go to ordinary Sanity dataset assets.
+> **KYC privacy boundary:** [Secure ID/passport PDF and image intake with Sanity review integration](readiness/kyc-national-id-passport-upload-2026-11-20.md). Raw identity files must not go to ordinary Sanity dataset assets; the current branch keeps encrypted files in FastAPI and uses scoped Studio access.
 
-**Current source-based baseline:** [20 November 2026 audit](status/production-audit-2026-11-20.md). This folder contains reviewed Markdown documentation and implementation briefs, **not a deployed private documentation app**. The separate uvse repository is not yet cloned on the user's workstation.
+**Current source-based baseline:** [20 November 2026 audit](status/production-audit-2026-11-20.md). This folder contains reviewed Markdown documentation and implementation briefs, **not a deployed private documentation app**. The docs repository is checked out in a shared Codex worktree, not as a seventh sibling under `~/Projects/undugu-vero/`.
 
 **First-release priority: MOBILE-ONLY Client and Admin Expo apps backed by FastAPI. Web Admin/Client parity, Control Center, Starlight, MCP and SurfaceKit host adoption are deferred.** [Binding mobile launch scope](readiness/mobile-only-launch-scope-2026-11-20.md).
 
-**Release decision: NO-GO.** Later test evidence (885 API PostgreSQL tests reported on 20 Nov) supersedes older 212/662 skip-based checkpoints **for that local run**, but does not replace legal, provider, operations or security approvals.
+**Release decision: NO-GO.** The 21 Nov guarded-disposable-PostgreSQL API run passed 955 tests with zero skips, superseding earlier 885-test and 212/662 skipped-suite checkpoints for their respective code snapshots. Local tests do not replace legal, provider, operations, physical-device or independent-security acceptance.
 
 ## Start here
 
