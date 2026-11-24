@@ -102,5 +102,5 @@
 
 - [x] Run docs checks and the appropriate API, Mobile, NativeKit, SurfaceKit, token and Web checks sequentially.
 - [x] Audit workflows, package metadata, publishing/container/deployment configuration and GitHub permissions; record external/manual blockers without changing account settings.
-- [ ] Complete the workspace-wide stale-reference check, then perform Android device E2E last if a supported device is available and synthetic-only verification is safe.
+- [x] Complete the workspace-wide stale-reference check, then perform the final Android smoke on a no-wipe API 37 emulator; the locked physical handset remains unverified.
 - [ ] Record exact branches, SHAs, test outcomes, graph/database evidence, local-only changes and unresolved gates; synchronize authorized repository changes with `main` without force-pushing.

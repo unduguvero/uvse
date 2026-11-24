@@ -26,7 +26,7 @@ These are the source repository heads used for the full local checks before the 
 
 | Repository | Branch | Source revision | Local checks |
 | --- | --- | --- | --- |
-| `uvse` | `chore/workspace-migration-cleanup-2026-11-24` | `1753811607a97cfe5d13bae060bb186921fa7d92` | Workspace config/stale-path, docs, graph and regression checks |
+| `uvse` | `chore/workspace-migration-cleanup-2026-11-24` | `9b19ffd62e49` | Workspace config/stale-path, docs, graph and regression checks; final emulator smoke |
 | `uvse-api` | `chore/workspace-migration-cleanup-20261124` | `37da7c824845108ab7ddf534976e03bc5f631c46` | `make verify-api`: 267 passed, 759 skipped; static and architecture checks passed |
 | `uvse-web` | `chore/workspace-migration-cleanup-20261124` | `77e55b54de614c074d66df1d21dc7b8ed53d94c6` | Lint, typecheck and production build passed; ESLint reported its non-blocking React-version detection warning |
 | `uvse-mobile` | `chore/workspace-migration-cleanup-20261124` | `5856468d19a4055fecd8768d3509a85114a949a0` | Contracts, lint, typecheck, tests, Client/Admin web builds and Expo dependency checks passed |
@@ -34,7 +34,7 @@ These are the source repository heads used for the full local checks before the 
 | `uvse-surfacekit` | `chore/workspace-migration-cleanup-20261124` | `d40b546e22b3f43d127560676d2ddc532105de8c` | 212 component tests, 12 consumer tests, license/attribution checks and five Astro acceptance checks passed |
 | `uvse-design-tokens` | `chore/workspace-migration-cleanup-20261124` | `4755c296715f82180bb68f89d7d1e145be6b26f4` | Build, generated parity and four tests passed |
 
-The three UVSE task-six regression/configuration changes and documentation were also checked in the UVSE working tree after `1753811`; they will be captured in the final UVSE closeout commit. The six application/library repositories were clean at the listed tested revisions.
+The final UVSE closeout changes are included in `9b19ffd62e49`. The six application/library repositories were clean at the listed tested revisions.
 
 The API suite ran with `UVSE_TEST_DATABASE_URL` unset, so its 759 skipped database-dependent cases do not constitute acceptance of those cases. The existing `uvse_e2e` database was inspected separately and read-only. Hosted GitHub checks are recorded after branch publication below.
 
@@ -49,7 +49,7 @@ The final authorized handset smoke/E2E check is recorded here after the reposito
 ## Active configuration and external integration audit
 
 - All seven repository agent files, ten parent workspace skills and eight UVSE skills now describe the current workspace paths, repository ownership and toolchain. Mobile's managed Turborepo block was preserved. KYC guidance keeps National ID/passport number and evidence as the required identity route, while KRA PIN and certificate remain optional as a pair and require manual authorized review.
-- Active local runtime scripts and private configurations were reviewed without printing values. Six stale script paths were repaired; the Android helper and pnpm patch-state path were also corrected. The redacted stale-reference scan passed across 67 active configuration files. Dated production audits, historical migration records and preserved migration backups remain excluded from the active scan.
+- Active local runtime scripts and private configurations were reviewed without printing values. Six stale script paths were repaired; the Android helper and pnpm patch-state path were also corrected. The final redacted stale-reference scan passed across 69 active configuration files. Dated production audits, historical migration records and preserved migration backups remain excluded from the active scan.
 - A broader Mobile search leaves old workspace paths only in dated NativeKit migration records and a historical prompt; those snapshots remain unchanged. Current Mobile package, Expo, Gradle and pnpm patch-state configuration contains no old-root path.
 - Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. All seven indexes match their current branch/revision and graph updates report no pending files. A UVSE regression test now covers the previously detected untested active-reference scan path.
 
@@ -63,7 +63,9 @@ Graph size at the completed refresh:
 | `uvse-nativekit` | 1,114 | 9,170 | 237 |
 | `uvse-surfacekit` | 1,292 | 11,748 | 337 |
 | `uvse-web` | 108 | 836 | 27 |
-| `uvse` | 25 | 305 | 4 |
+| `uvse` | 27 | 349 | 4 |
+
+The final UVSE graph impact scan on `9b19ffd62e49` analyzed 12 changed files and two functions/classes, with zero affected flows, zero test gaps and risk score 0.05.
 
 - The Codex graph MCP entry points to the current API checkout. An unrelated legacy graph MCP server was retained; no VS Code MCP file was found. The workspace did not contain deployment manifests, EAS configuration or other application-hosting integration files requiring migration.
 - Five GitHub workflow files exist across API, Mobile, NativeKit, SurfaceKit and Design Tokens. Each declares `contents: read`; Mobile uses the exact pnpm action version and workflows select Node from `.nvmrc`. Web and the UVSE hub have no workflows. Package metadata, `.npmrc` settings and compose files were checked; no credential-bearing config was printed or changed.
@@ -75,10 +77,10 @@ The existing `uvse-api-e2e-postgres` container was healthy and used its original
 
 ## Final device verification
 
-_Pending until all repository, documentation and synchronization work is complete._
+The physical Samsung handset was locked and input-restricted during the attempt. No lock bypass was used; the app remained in Expo's development launcher, so physical-device acceptance is still open. A no-wipe API 37 Android emulator (`Medium_Phone_API_37.0`) was used instead. Client and Admin debug APKs were installed with `adb install -r`, preserving app data; both apps reached their welcome and empty sign-in screens through their matching local Metro servers. The API URL pointed to unused port `65534`, and the host listener check confirmed that no API service was available. No credentials, KYC, review or finance action was submitted, and no app data or E2E database was cleared or changed. Sign-in screenshots and Metro logs remain in private local QA storage.
 
 ## Repository synchronization and remaining gates
 
-_Final branch/PR/main synchronization evidence and any hosted-check blockers are recorded here at closeout._
+All seven local feature branches are current with `origin/main` and contain only their scoped migration changes. Independent reviewable pull requests and their hosted-check/merge results will be recorded here at closeout; no direct or force push to `main` is planned.
 
 This workspace report does not accept onboarding, KYC, legal consent, finance, provider, independent security, production operations or release readiness. See the [current production audit](../status/production-audit-2026-11-20.md), [feature matrix](../status/feature-matrix-2026-11-20.md) and [mobile-only launch decision](../readiness/mobile-only-launch-scope-2026-11-20.md) for product gates.
