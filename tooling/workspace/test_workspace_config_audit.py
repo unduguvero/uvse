@@ -85,6 +85,23 @@ class WorkspaceConfigAuditTests(unittest.TestCase):
             makefile.write_text('legacy_root="/home/mianni/Projects/undugu-vero"\n')
             self.assertEqual(stale_reference_matches([("Makefile", makefile)]), [])
 
+    def test_active_reference_scan_excludes_dated_production_audit(self) -> None:
+        from workspace_config_audit import active_reference_paths
+
+        with tempfile.TemporaryDirectory() as temporary:
+            hub = Path(temporary) / "uvse"
+            current = hub / "AGENTS.md"
+            historical = hub / "docs/status/production-audit-2026-11-20.md"
+            current.parent.mkdir(parents=True)
+            historical.parent.mkdir(parents=True)
+            current.write_text("Current agent guidance\n")
+            historical.write_text("Historical snapshot\n")
+
+            labels = {label for label, _ in active_reference_paths(Path(temporary))}
+
+            self.assertIn("uvse/AGENTS.md", labels)
+            self.assertNotIn("uvse/docs/status/production-audit-2026-11-20.md", labels)
+
 
 if __name__ == "__main__":
     unittest.main()
