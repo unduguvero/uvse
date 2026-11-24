@@ -3,7 +3,7 @@
 The scanner reports only filenames, line numbers, and reference categories. It
 never prints matching content, which lets it inspect private local config files
 without exposing credentials. Timestamped logs, evidence, screenshots, and
-temporary snapshots are excluded from the default scan and should be preserved.
+temporary snapshots and dated migration backups are excluded from the default scan and should be preserved.
 """
 
 from __future__ import annotations
@@ -31,7 +31,21 @@ STALE_PATTERNS = {
 }
 
 TEXT_SUFFIXES = {".conf", ".env", ".gradle", ".ini", ".json", ".md", ".properties", ".py", ".sh", ".toml", ".txt", ".yaml", ".yml"}
-EXCLUDED_LOCAL_PARTS = {".git", ".gradle", ".venv", "builds", "captures", "device-qa", "evidence", "handoff", "logs", "screenshots", "tmp", "__pycache__"}
+EXCLUDED_LOCAL_PARTS = {
+    ".git",
+    ".gradle",
+    ".venv",
+    "builds",
+    "captures",
+    "device-qa",
+    "evidence",
+    "handoff",
+    "logs",
+    "screenshots",
+    "tmp",
+    "workspace-migration-backups",
+    "__pycache__",
+}
 
 
 def template_mismatches(workspace_root: Path, template_dir: Path) -> list[str]:

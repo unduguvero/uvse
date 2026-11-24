@@ -102,6 +102,23 @@ class WorkspaceConfigAuditTests(unittest.TestCase):
             self.assertIn("uvse/AGENTS.md", labels)
             self.assertNotIn("uvse/docs/status/production-audit-2026-11-20.md", labels)
 
+    def test_active_reference_scan_excludes_preserved_migration_backups(self) -> None:
+        from workspace_config_audit import active_reference_paths
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            active = root / "_local/runtime/config.sh"
+            backup = root / "_local/runtime/workspace-migration-backups/2026-11-25/autolinking.json"
+            active.parent.mkdir(parents=True)
+            backup.parent.mkdir(parents=True)
+            active.write_text("CURRENT_CONFIG=true\n")
+            backup.write_text("pre-migration snapshot\n")
+
+            labels = {label for label, _ in active_reference_paths(root)}
+
+            self.assertIn("_local/runtime/config.sh", labels)
+            self.assertFalse(any("workspace-migration-backups" in label for label in labels))
+
 
 if __name__ == "__main__":
     unittest.main()

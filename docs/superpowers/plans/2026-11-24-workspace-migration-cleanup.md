@@ -79,19 +79,19 @@
 - Modify: active local runtime scripts in shared `_local`; preserve logs, screenshots, generated fixtures and migration backups.
 - Modify: `~/.codex/config.toml`; inspect VS Code MCP configuration without changing unrelated global servers.
 
-- [ ] Add the shared account, path and toolchain rules without removing specialized domain guidance or Turborepo-managed text.
-- [ ] Repair only active private script/config paths and report sanitized file-level findings.
-- [ ] Verify the dedicated GitHub wrapper is used by all authenticated workspace scripts and skills.
+- [x] Add the shared account, path and toolchain rules without removing specialized domain guidance or Turborepo-managed text.
+- [x] Repair only active private script/config paths and report sanitized file-level findings.
+- [x] Verify the dedicated GitHub wrapper is used by all authenticated workspace scripts and skills.
 
 ### Task 5: Graph, PostgreSQL and environment verification
 
 **Files:**
 - Modify: workspace orchestration targets and documentation as needed.
 
-- [ ] Register all seven replacement checkout paths, verify each replacement, then remove only obsolete Undugu Vero graph registrations.
-- [ ] Refresh each repository graph and verify current commit/index state and graph impact output.
-- [ ] Confirm PostgreSQL container health and inspect aggregate existing E2E data in a `READ ONLY` transaction; do not run login/refresh flows, seeds or writes.
-- [ ] Verify installed Node/pnpm/Expo/Gradle/JDK resolution using local repo pins without changing workstation defaults.
+- [x] Register all seven replacement checkout paths, verify each replacement, then remove only obsolete Undugu Vero graph registrations.
+- [x] Refresh each repository graph and verify current commit/index state and graph impact output.
+- [x] Confirm PostgreSQL container health and inspect aggregate existing E2E data in a `READ ONLY` transaction; do not run login/refresh flows, seeds or writes.
+- [x] Verify installed Node/pnpm/Expo/Gradle/JDK resolution using local repo pins without changing workstation defaults.
 
 ### Task 6: Documentation, automated checks and handoff
 
@@ -100,7 +100,7 @@
 - Modify: status snapshot, feature matrix, implementation roadmap and current master prompt.
 - Regenerate: `docs/FILE_MANIFEST.json` only if its documented generator/source is available and the manifest is derived.
 
-- [ ] Run docs checks and the appropriate API, Mobile, NativeKit, SurfaceKit, token and Web checks sequentially.
-- [ ] Audit workflows, package metadata, publishing/container/deployment configuration and GitHub permissions; record external/manual blockers without changing account settings.
+- [x] Run docs checks and the appropriate API, Mobile, NativeKit, SurfaceKit, token and Web checks sequentially.
+- [x] Audit workflows, package metadata, publishing/container/deployment configuration and GitHub permissions; record external/manual blockers without changing account settings.
 - [ ] Complete the workspace-wide stale-reference check, then perform Android device E2E last if a supported device is available and synthetic-only verification is safe.
 - [ ] Record exact branches, SHAs, test outcomes, graph/database evidence, local-only changes and unresolved gates; synchronize authorized repository changes with `main` without force-pushing.

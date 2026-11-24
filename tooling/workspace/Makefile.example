@@ -17,6 +17,7 @@ SOURCE_REPOS := uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surf
 ALL_REPOS := $(SOURCE_REPOS) uvse
 REPO ?= uvse-api
 WORKSPACE_NODE := 24.22.3
+WORKSPACE_PNPM := fnm exec --using=$(WORKSPACE_NODE) -- corepack pnpm
 ANDROID := UVSE_WORKSPACE_ROOT="$(ROOT)" bash "$(ROOT)/_local/scripts/android-device.sh"
 
 .PHONY: help doctor workspace-doctor auth-check workspace-config-check workspace-stale-check status workspace-status workspace-fetch api api-check api-test verify-api verify-api-pg web web-check verify-web client admin mobile-check verify-mobile nativekit nativekit-build nativekit-check verify-nativekit verify-surfacekit verify-tokens verify-all-safe android-doctor android-devices android-reverse android-prebuild-client android-prebuild-admin android-client android-admin android-apk-client android-apk-admin metro-client metro-admin screenshot git-status graph-register graph-check graph-update graph-impact docs-check readiness-report
@@ -226,13 +227,13 @@ api-test: verify-api-pg
 
 web:
 	cd '$(WEB_DIR)'
-	exec corepack pnpm dev
+	exec $(WORKSPACE_PNPM) dev
 
 verify-web:
 	cd '$(WEB_DIR)'
-	corepack pnpm lint
-	corepack pnpm typecheck
-	corepack pnpm build
+	$(WORKSPACE_PNPM) lint
+	$(WORKSPACE_PNPM) typecheck
+	$(WORKSPACE_PNPM) build
 
 web-check: verify-web
 
@@ -244,35 +245,35 @@ admin:
 
 verify-mobile:
 	cd '$(MOBILE_DIR)'
-	corepack pnpm contracts:check
-	corepack pnpm lint
-	corepack pnpm typecheck
-	corepack pnpm test
-	corepack pnpm build
+	$(WORKSPACE_PNPM) contracts:check
+	$(WORKSPACE_PNPM) lint
+	$(WORKSPACE_PNPM) typecheck
+	$(WORKSPACE_PNPM) test
+	$(WORKSPACE_PNPM) build
 	git diff --check
 
 mobile-check: verify-mobile
 
 verify-nativekit:
 	cd '$(NATIVEKIT_DIR)'
-	corepack pnpm verify
+	$(WORKSPACE_PNPM) verify
 
 nativekit-check: verify-nativekit
 
 nativekit-build:
 	cd '$(NATIVEKIT_DIR)'
-	corepack pnpm --filter @uvse/nativekit build
+	$(WORKSPACE_PNPM) --filter @uvse/nativekit build
 
 verify-surfacekit:
 	cd '$(SURFACEKIT_DIR)'
-	corepack pnpm verify:ci
-	corepack pnpm check:attributions
-	corepack pnpm check:production-licenses
-	corepack pnpm test:astro
+	$(WORKSPACE_PNPM) verify:ci
+	$(WORKSPACE_PNPM) check:attributions
+	$(WORKSPACE_PNPM) check:production-licenses
+	$(WORKSPACE_PNPM) test:astro
 
 verify-tokens:
 	cd '$(TOKENS_DIR)'
-	corepack pnpm check
+	$(WORKSPACE_PNPM) check
 
 verify-all-safe: verify-api verify-mobile verify-nativekit docs-check graph-check workspace-config-check workspace-stale-check
 	@echo 'Safe source checks completed. This does not prove Postgres mutation, release APK, device accessibility, provider, legal approval, restore or production readiness.'

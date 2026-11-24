@@ -19,6 +19,7 @@
 3. [Phased production execution and acceptance plan](delivery/production-execution-plan-2026-11-20.md)
 4. [Codex full implementation prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md)
 5. [Local Makefile/workspace/graph/agents/skills plan](workspace/local-orchestration-and-agents.md)
+6. [Workspace migration completion report (24–25 November)](reports/workspace-migration-completion-2026-11-24.md)
 
 ## Architecture, security and operations
 
