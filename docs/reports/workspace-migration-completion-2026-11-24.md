@@ -56,17 +56,17 @@ The final Android smoke/E2E check is recorded here after the repository, applica
 
 Graph size at the completed refresh:
 
-| Repository | Nodes | Edges | Files |
-| --- | ---: | ---: | ---: |
-| `uvse-api` | 3,069 | 60,748 | 364 |
-| `uvse-design-tokens` | 18 | 160 | 7 |
-| `uvse-mobile` | 1,809 | 33,683 | 219 |
-| `uvse-nativekit` | 1,114 | 9,170 | 237 |
-| `uvse-surfacekit` | 1,292 | 11,748 | 337 |
-| `uvse-web` | 108 | 836 | 27 |
-| `uvse` | 27 | 349 | 4 |
+| Repository | Nodes | Edges | Files | Indexed commit |
+| --- | ---: | ---: | ---: | --- |
+| `uvse-api` | 3,069 | 60,748 | 364 | `b6f6f0b704a6` |
+| `uvse-design-tokens` | 18 | 160 | 7 | `4755c296715f` |
+| `uvse-mobile` | 1,809 | 33,683 | 219 | `306e7a345bc0` |
+| `uvse-nativekit` | 1,114 | 9,170 | 237 | `ca6d8f3aa751` |
+| `uvse-surfacekit` | 1,292 | 11,748 | 337 | `d40b546e22b3` |
+| `uvse-web` | 108 | 836 | 27 | `f810b1c85255` |
+| `uvse` | 27 | 349 | 4 | `8ace8e845977` |
 
-The final UVSE graph impact scan on `9b19ffd62e49` analyzed 12 changed files and two functions/classes, with zero affected flows, zero test gaps and risk score 0.05.
+The final UVSE graph impact scan on `8ace8e845977` analyzed six changed files and zero functions/classes, with zero affected flows, zero test gaps and risk score 0.00.
 
 - The Codex graph MCP entry points to the current API checkout. An unrelated legacy graph MCP server was retained; no VS Code MCP file was found. The workspace did not contain deployment manifests, EAS configuration or other application-hosting integration files requiring migration.
 - Five GitHub workflow files exist across API, Mobile, NativeKit, SurfaceKit and Design Tokens. Each declares `contents: read`; Mobile uses the exact pnpm action version and workflows select Node from `.nvmrc`. Web and the UVSE hub have no workflows. Package metadata, `.npmrc` settings and compose files were checked; no credential-bearing config was printed or changed.

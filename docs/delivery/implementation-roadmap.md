@@ -21,7 +21,8 @@ description: Sequence hub and ecosystem work safely, recording what has actually
 - [ ] Validate clean local main and remote parity on the user's workstation; remote GitHub alone does not prove this.
 - [x] Record framework decision and explicit service boundaries.
 - [ ] Reconcile the API's finance implementation with its stale README; run guarded PostgreSQL persistence tests (latest scoped checkpoint 212 passed/662 skipped) and confirm live provider/worker evidence.
-- [ ] Audit actual deployed routes, sessions, payments and uvse-web's Django/FastAPI cutover, including contradictory documentation.
+- [x] Reconcile uvse-web's active backend ownership documentation to FastAPI and confirm Admin/Client business flows remain deferred.
+- [ ] Audit deployed Web routes, sessions and payments before any future Web launch or live routing; this is not a mobile-release blocker under the current mobile-only scope.
 - [ ] Decide private-doc audience, hosting, storage and data-retention policy.
 - [ ] Validate current role, consent, wallet and MFA requirements against tests.
 
