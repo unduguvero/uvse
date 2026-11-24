@@ -34,7 +34,7 @@ These are the source repository heads used for the full local checks before the 
 | `uvse-surfacekit` | `chore/workspace-migration-cleanup-20261124` | `d40b546e22b3f43d127560676d2ddc532105de8c` | 212 component tests, 12 consumer tests, license/attribution checks and five Astro acceptance checks passed |
 | `uvse-design-tokens` | `chore/workspace-migration-cleanup-20261124` | `4755c296715f82180bb68f89d7d1e145be6b26f4` | Build, generated parity and four tests passed |
 
-The final UVSE closeout changes are included in `9b19ffd62e49`. The six application/library repositories were clean at the listed tested revisions.
+These revisions identify the exact code heads used for full local application checks. Later changes on UVSE, API, Web and Mobile in this closeout are documentation/guidance only; the UVSE docs, workspace-template and stale-path checks were rerun after those edits. The six application/library repositories were clean at the listed tested revisions.
 
 The API suite ran with `UVSE_TEST_DATABASE_URL` unset, so its 759 skipped database-dependent cases do not constitute acceptance of those cases. The existing `uvse_e2e` database was inspected separately and read-only. Hosted GitHub checks are recorded after branch publication below.
 
@@ -44,11 +44,12 @@ The closeout documentation check passed for 29 Markdown files and nine Python un
 
 `make android-apk-client` and `make android-apk-admin` each completed `assembleDebug` successfully and copied the debug APK to private shared storage. A second Client assembly also passed after the pnpm patch-state root correction. Both generated Expo projects retained their existing native customizations. Initial Gradle output included stale manifest-path notices from relocated build metadata; Gradle also reports deprecations for legacy Android DSL/variant APIs. These did not prevent either APK build. No dependency upgrade or broad cache clean was used to suppress them.
 
-The final authorized handset smoke/E2E check is recorded here after the repository and documentation checks are complete. It does not include real credentials, KYC uploads, review actions or finance mutations.
+The final Android smoke/E2E check is recorded here after the repository, application and configuration checks. It does not include real credentials, KYC uploads, review actions or finance mutations.
 
 ## Active configuration and external integration audit
 
-- All seven repository agent files, ten parent workspace skills and eight UVSE skills now describe the current workspace paths, repository ownership and toolchain. Mobile's managed Turborepo block was preserved. KYC guidance keeps National ID/passport number and evidence as the required identity route, while KRA PIN and certificate remain optional as a pair and require manual authorized review.
+- All seven repository agent files, ten parent workspace skills and eight UVSE skills now describe the current workspace paths, repository ownership and toolchain. Mobile's managed Turborepo block was preserved. KYC guidance keeps National ID/passport number and evidence as the required identity route, while KRA PIN and certificate remain optional as a pair and require manual authorized review. Web backend guidance now names FastAPI as the designated authority while keeping Web Admin/Client business flows deferred and unaccepted.
+- The preserved E2E database guidance now consistently limits `uvse_e2e` to read-only inspection; mutating auth, session and device journeys require a separately guarded disposable target.
 - Active local runtime scripts and private configurations were reviewed without printing values. Six stale script paths were repaired; the Android helper and pnpm patch-state path were also corrected. The final redacted stale-reference scan passed across 69 active configuration files. Dated production audits, historical migration records and preserved migration backups remain excluded from the active scan.
 - A broader Mobile search leaves old workspace paths only in dated NativeKit migration records and a historical prompt; those snapshots remain unchanged. Current Mobile package, Expo, Gradle and pnpm patch-state configuration contains no old-root path.
 - Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. All seven indexes match their current branch/revision and graph updates report no pending files. A UVSE regression test now covers the previously detected untested active-reference scan path.

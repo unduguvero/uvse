@@ -37,7 +37,7 @@ help:
 	  '  make graph-register            Register current checkouts; retain unrelated graph entries' \
 	  '  make graph-update REPO=all     Update one graph or all active repos sequentially' \
 	  '  make graph-impact REPO=uvse-api Read-only changed-file risk summary from the graph' \
-	  '  make docs-check                Check current UVSE docs links and front matter' \
+	  '  make docs-check                Check local links in UVSE Markdown docs' \
 	  '  make readiness-report          Print evidence-backed mobile launch gate status' \
 	  '' \
 	  'CHECKS' \
