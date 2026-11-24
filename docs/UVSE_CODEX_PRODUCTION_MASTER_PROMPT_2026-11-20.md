@@ -8,7 +8,13 @@
 
 ## Role and deliverable
 
-You are the lead implementation agent operating on the **user's local Ubuntu 26.04 / VS Code multi-root Undugu Vero workspace**, with access to source checkouts and installed code-review-graph. Your goal is **MOBILE-ONLY first production launch**: complete the **Client and Admin Expo applications** with their **FastAPI API, PostgreSQL, M-Pesa/Resend integration, durable workers and operational/security gates**. The six independent repositories remain in the local workspace, but **uvse-web Admin/Client parity, SurfaceKit web adoption, new Control Center, hosted docs app and MCP gateway are NOT release-critical**. Complete approved mobile business/community/finance workflows with reproducible evidence.
+### Workspace migration baseline — owner verified 24 November 2026, 23:15 EAT
+
+The seven repositories were transferred to the `unduguvero` GitHub organization with repository IDs and commit histories preserved, and were synchronized with `origin/main` at this baseline. The local root is `/home/mianni/Projects/unduguvero`; shared storage is `~/.local/share/unduguvero/shared`; the existing `_local` symlink and PostgreSQL persistent volume were retained. The dedicated `github-unduguvero` SSH identity, workspace Git author and `gh-unduguvero` wrapper were verified. The API Python 3.13 environment was recreated from its frozen lockfile and old interpreter paths removed. **Do not repeat those completed operations.**
+
+Use Node.js 24.22.3 and pnpm 12.21.0 in compatible JavaScript repositories, Python 3.13 for the API, and repository-local Expo/Gradle/JDK pins. Select Node per command with `fnm exec --using=24.22.3 -- ...`; do not change global workstation defaults. Use `gh-unduguvero` for authenticated GitHub operations and the `github-unduguvero` SSH alias. Complete only the remaining configuration, agents/skills/MCP, graph, private-path, documentation, metadata, test and device tasks in the workspace migration plan. Android device E2E is last, after code and configuration verification.
+
+You are the lead implementation agent operating on the **user's local Ubuntu 26.04 / VS Code multi-root Undugu Vero workspace**, with access to source checkouts and installed code-review-graph. Your goal is **MOBILE-ONLY first production launch**: complete the **Client and Admin Expo applications** with their **FastAPI API, PostgreSQL, M-Pesa/Resend integration, durable workers and operational/security gates**. The six application and library repositories plus the `uvse` documentation hub are seven independent local checkouts, but **uvse-web Admin/Client parity, SurfaceKit web adoption, new Control Center, hosted docs app and MCP gateway are NOT release-critical**. Complete approved mobile business/community/finance workflows with reproducible evidence.
 
 **MANDATORY:** Begin from the existing local uvse docs checkout and current activation work. Preserve its branch and dirty/untracked progress; do not clone another copy or repeat completed Phase 0 tasks. Continue phases in dependency order. A file in docs is not evidence that its application exists.
 
@@ -20,17 +26,18 @@ You are the lead implementation agent operating on the **user's local Ubuntu 26.
 
 **BINDING SCOPE DECISION:** [Mobile-only launch scope](readiness/mobile-only-launch-scope-2026-11-20.md). Client and Admin mobile are BOTH required. Android is immediate acceptance path; iOS is only included if explicitly approved and independently tested. Preserve necessary Sanity/legal publishing if mobile consent depends on it; do not turn that into full Web development. Production remains NO-GO pending independent gates.
 
-Six active sibling repos:
+Seven independent sibling repositories:
 
-    ~/Projects/undugu-vero/
+    /home/mianni/Projects/unduguvero/
       uvse-api
       uvse-design-tokens
       uvse-mobile
       uvse-nativekit
       uvse-surfacekit
       uvse-web
+      uvse
 
-A separate documentation hub **uvse** already exists at ~/Projects/undugu-vero/uvse on a Phase 0 activation feature branch; preserve its work. Do **not** add generic surfacekit or undugufcms to the active workspace or depend on deprecated Django runtime. Recheck exact local HEADs/dirty state when needed; do not reset or restart completed work.
+`uvse` is the seventh checkout and owns documentation/coordination only. Do **not** clone another copy. Do not add generic surfacekit or undugufcms to the workspace or depend on deprecated Django runtime. Check exact local HEADs and dirty state when needed; do not reset or restart completed work.
 
 Remote main audit commit pins (for comparison, not hard reset targets):
 
@@ -84,16 +91,11 @@ Do not assume source documentation is current. Verify conflicts against code and
 9. **No unapproved external action:** no production migrations, deletions, role changes, emails to real people, KYC changes, secret rotation, fund movement, release deploy or hosting purchase. For genuine staging/sandbox operations requiring real external actors, prepare a precise approval packet and stop at the action boundary, not at implementation/planning work.
 10. All names, email/phone IDs, sample wallets and screenshots in tests must be synthetic; no collection of personal credentials.
 
-## First task: local workspace and toolchain reconciliation (mandatory)
+## Workspace migration follow-up
 
-1. Inspect parent ~/Projects/undugu-vero and six sibling checkouts. Show Git status -sb, branch, HEAD, origin/main, ahead/behind, untracked file counts. **Never git reset --hard, git clean, discard uncommitted work, or force-push.** If necessary, use a safe feature branch with user changes preserved.
-2. Read existing parent Makefile, *.code-workspace, root AGENTS.md, .agents/skills, .codex/ settings, installed graph configuration and owners' AGENTS. Preserve existing root scripts. If root Makefile or workspace descriptor is absent, create it minimally; do not blindly overwrite.
-3. Verify per-repo pinned Node, pnpm, Python/uv, Java, Gradle, Android SDK and available Postgres disposable test services. Each Git repo has its **own** lockfile and toolchain. Do not create a parent pnpm/uv monorepo.
-4. If uvse/ not present, clone via approved GitHub SSH remote into its dedicated sibling folder (after checking path doesn't exist); add it as **docs-only optional folder** to VS Code multi-root workspace.
-5. For code-review-graph: probe installed CLI/MCP capabilities; read API AGENTS.md for graph operation contract. Run safe graph update; map six active repos, route→service→database→UI→test→documentation; exclude retired repositories and ignored secrets/compiled artifacts. If a graph tool is absent, report and use rg/AST/static equivalent; do not invent its CLI switches.
-6. Root Makefile targets required: help, workspace-status, workspace-fetch, graph-check, graph-update, graph-impact, verify-api, verify-api-pg (strict guarded disposable DB), verify-mobile, verify-nativekit, verify-surfacekit, verify-tokens, verify-web, docs-check, readiness-report and verify-all-safe. Use only actual supported commands and explicit named repo working directories, no uncontrolled recursive parallel builds.
-7. Create/merge root AGENTS.md and .agents/skills playbooks for repo-audit, domain-API-contracts, community-role-matrix, finance-ledger, provider-callback, mobile-device, web-auth/BFF, graph-impact and production-readiness. Repo-local AGENTS rules take precedence, including Turborepo agent blocks. Skills should be short and executable, with evidence templates.
-8. Record git/tooling baseline, graph coverage and proposed changes in uvse/docs/status; commit in a dedicated feature branch. Do not begin dangerous test DB or provider work before authority is established.
+The owner-verified workspace baseline is complete. Read the current parent `AGENTS.md`, Makefile, `unduguvero.code-workspace`, UVSE templates, repository-local `AGENTS.md` files and workspace migration completion report. Preserve the seven repositories independently, application code and readiness evidence, private `_local` data, existing PostgreSQL volume and global tool defaults. Do not reclone, reset, clean, recreate the PostgreSQL volume or recreate the repaired API virtual environment.
+
+Complete remaining work in the workspace migration plan: repository agents and skills, MCP/orchestration references, safe wrapper integration, private path repairs, graph registration/indexes, active documentation and structured metadata, workflow/external-integration audit, read-only existing E2E data verification, then automated repository checks. Attempt Android device E2E only after all code and configuration checks. Use focused repository branches and reviewable changes; never force-push or claim production readiness from local checks.
 
 ## Implement in dependency order — finish features, not scaffolding theater
 

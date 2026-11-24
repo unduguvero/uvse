@@ -48,7 +48,8 @@
 **Files:**
 - Modify: `uvse-web/package.json`, `uvse-web/.nvmrc`
 - Modify: `uvse-mobile/package.json`, `uvse-mobile/.nvmrc`
-- Modify: `uvse-nativekit/package.json`, `uvse-nativekit/.nvmrc`, `uvse-nativekit/.github/workflows/verify.yml`
+- Modify: `uvse-mobile/.github/workflows/mobile-ci.yml`
+- Modify: `uvse-nativekit/package.json`, `uvse-nativekit/.nvmrc`, `uvse-nativekit/.github/workflows/verify.yml`, `uvse-nativekit/scripts/verify-packed-consumer.mjs`
 - Modify: `uvse-surfacekit/.nvmrc`, `uvse-surfacekit/.github/workflows/verify.yml`
 - Modify: `uvse-design-tokens/package.json`, `uvse-design-tokens/.nvmrc`
 
@@ -65,9 +66,9 @@
 - Modify: `uvse-nativekit/packages/nativekit/src/theme/uvse-brand.ts`
 - Modify: `uvse-design-tokens/scripts/create-github-repo.sh`
 
-- [ ] Point active links, target repository fields, scripts and source references at the transferred `unduguvero` repositories and current SSH alias.
-- [ ] Preserve retired Django/generic SurfaceKit references and dated migration/evidence records where they describe historical state.
-- [ ] Keep published package names and contracts unchanged; validate structured JSON and shell syntax.
+- [x] Point active links, target repository fields, scripts and source references at the transferred `unduguvero` repositories and current SSH alias.
+- [x] Preserve retired Django/generic SurfaceKit references and dated migration/evidence records where they describe historical state.
+- [x] Keep published package names and contracts unchanged; validate structured JSON and shell syntax.
 
 ### Task 4: Agents, skills, MCP and local private configuration
 
