@@ -364,8 +364,8 @@ graph-impact:
 
 docs-check:
 	@test -f '$(HUB_DIR)/tooling/workspace/check_docs.py' || { echo 'Missing uvse workspace documentation checker'; exit 2; }
-	python3 '$(HUB_DIR)/tooling/workspace/check_docs.py'
-	python3 -m unittest discover -s '$(HUB_DIR)/tooling/workspace' -p 'test_*.py' -v
+	PYTHONDONTWRITEBYTECODE=1 python3 '$(HUB_DIR)/tooling/workspace/check_docs.py'
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s '$(HUB_DIR)/tooling/workspace' -p 'test_*.py' -v
 
 readiness-report:
 	@test -f '$(HUB_DIR)/tooling/workspace/readiness_report.py' || { echo 'Missing UVSE readiness report renderer'; exit 2; }

@@ -65,10 +65,11 @@
 - Modify: `uvse-api/docs/architecture/planned-domains.json`
 - Modify: `uvse-nativekit/packages/nativekit/src/theme/uvse-brand.ts`
 - Modify: `uvse-design-tokens/scripts/create-github-repo.sh`
+- Add: `tooling/workspace/check_docs.py` and `test_check_docs.py` to restore the existing docs-check gate
 
 - [x] Point active links, target repository fields, scripts and source references at the transferred `unduguvero` repositories and current SSH alias.
 - [x] Preserve retired Django/generic SurfaceKit references and dated migration/evidence records where they describe historical state.
-- [x] Keep published package names and contracts unchanged; validate structured JSON and shell syntax.
+- [x] Keep published package names and contracts unchanged; validate structured JSON and shell syntax, and pass `make docs-check`.
 
 ### Task 4: Agents, skills, MCP and local private configuration
 
