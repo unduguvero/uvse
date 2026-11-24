@@ -52,11 +52,11 @@ The final Android smoke/E2E check is recorded here after the repository, applica
 - The preserved E2E database guidance now consistently limits `uvse_e2e` to read-only inspection; mutating auth, session and device journeys require a separately guarded disposable target.
 - Active local runtime scripts and private configurations were reviewed without printing values. Six stale script paths were repaired; the Android helper and pnpm patch-state path were also corrected. The final redacted stale-reference scan passed across 69 active configuration files. Dated production audits, historical migration records and preserved migration backups remain excluded from the active scan.
 - A broader Mobile search leaves old workspace paths only in dated NativeKit migration records and a historical prompt; those snapshots remain unchanged. Current Mobile package, Expo, Gradle and pnpm patch-state configuration contains no old-root path.
-- Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. All seven indexes match their current branch/revision and graph updates report no pending files. A UVSE regression test now covers the previously detected untested active-reference scan path.
+- Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. At the completed feature-branch refresh, all seven indexes matched the commits in the table and reported no pending files. Subsequent API/Web/Mobile/UVSE review commits contain documentation only; indexes will be refreshed against the final `main` heads after PR integration. A UVSE regression test now covers the previously detected untested active-reference scan path.
 
 Graph size at the completed refresh:
 
-| Repository | Nodes | Edges | Files | Indexed commit |
+| Repository | Nodes | Edges | Files | Indexed commit at feature-branch refresh |
 | --- | ---: | ---: | ---: | --- |
 | `uvse-api` | 3,069 | 60,748 | 364 | `b6f6f0b704a6` |
 | `uvse-design-tokens` | 18 | 160 | 7 | `4755c296715f` |
