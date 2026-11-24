@@ -77,6 +77,14 @@ class WorkspaceConfigAuditTests(unittest.TestCase):
             self.assertIn("private.env:1 [old_workspace]", result.stdout)
             self.assertNotIn("PRIVATE_SENTINEL_DO_NOT_PRINT", result.stdout + result.stderr)
 
+    def test_graph_cleanup_legacy_root_is_an_intentional_exception(self) -> None:
+        from workspace_config_audit import stale_reference_matches
+
+        with tempfile.TemporaryDirectory() as temporary:
+            makefile = Path(temporary) / "Makefile"
+            makefile.write_text('legacy_root="/home/mianni/Projects/undugu-vero"\n')
+            self.assertEqual(stale_reference_matches([("Makefile", makefile)]), [])
+
 
 if __name__ == "__main__":
     unittest.main()

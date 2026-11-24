@@ -17,3 +17,11 @@
 - When cloned locally, apply the root Makefile/workspace/agent templates only after inspecting existing parent files; templates in tooling/workspace are not an automatic installer.
 
 Read docs/status/production-audit-2026-11-20.md and docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md before starting new milestones.
+
+## Local workspace execution
+
+- This coordination hub is one of seven independent checkouts under `/home/mianni/Projects/unduguvero`; source ownership remains in each owning repository. Shared local runtime storage is the ignored `_local` symlink.
+- Use `gh-unduguvero` for authenticated GitHub CLI operations and verify the `unduguvero` account; Git remotes use SSH identity `github-unduguvero`. Never use bare `gh` for workspace operations.
+- JavaScript repositories pin Node.js 24.22.3 and pnpm 12.21.0 unless their manifests document an exception. Use `fnm exec --using=24.22.3 -- corepack pnpm ...`; preserve global workstation defaults. The API uses Python 3.13 and `uv`.
+- Never reset or reseed reusable `uvse_e2e`; inspect it only through read-only queries. Use the guarded disposable database for persistence tests. Keep credentials and `_local` runtime/evidence out of Git and command output.
+- Run configuration, code, package, and automated verification before Android device E2E. Keep the launch mobile-only and production NO-GO until owner-approved release evidence supports a decision.

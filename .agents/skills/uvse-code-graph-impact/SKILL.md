@@ -8,3 +8,10 @@ Use before making cross-layer or cross-repository changes and after code moves.
 - Trace route → service → policy → model/migration → OpenAPI → Mobile/Web consumers → tests → documentation. Check every suggested impact in actual source.
 - Use code graph for discovery and report only, never arbitrary auto-refactor on a privileged or production system.
 - Report graph freshness, repo SHA, impacted flows, missing edges, identified tests and false positives before implementing.
+
+## Workspace execution baseline
+
+- Current independent checkouts are under `/home/mianni/Projects/unduguvero`. Use `gh-unduguvero` for authenticated GitHub CLI calls and verify the `unduguvero` account; use the configured `github-unduguvero` SSH identity for Git remotes.
+- Use Node.js 24.22.3 and pnpm 12.21.0 through `fnm exec --using=24.22.3 -- corepack pnpm ...`; keep the API on Python 3.13 with `uv`. Do not change global defaults.
+- Never reset or reseed reusable `uvse_e2e`; database checks there are read-only, and mutation tests use only the guarded disposable target. Keep private `_local` data out of Git and output.
+- Preserve mobile-only launch scope and NO-GO readiness until owner-approved evidence changes the decision.

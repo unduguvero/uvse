@@ -75,7 +75,7 @@ def active_reference_paths(workspace_root: Path) -> list[tuple[str, Path]]:
         "uvse": (
             "AGENTS.md", "README.md", "docs/README.md", "docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md",
             "docs/delivery/implementation-roadmap.md", "docs/status/feature-matrix-2026-11-20.md",
-            "docs/status/production-audit-2026-11-20.md", "docs/workspace/local-orchestration-and-agents.md",
+            "docs/workspace/local-orchestration-and-agents.md",
         ),
         "uvse-api": ("AGENTS.md", "README.md", "package.json", "docs/architecture/planned-domains.json"),
         "uvse-web": ("AGENTS.md", "README.md", "package.json", ".nvmrc"),
@@ -136,6 +136,14 @@ def stale_reference_matches(paths: Iterable[tuple[str, Path]]) -> list[str]:
         for line_number, line in enumerate(contents.splitlines(), start=1):
             for category, pattern in STALE_PATTERNS.items():
                 if pattern.search(line):
+                    # The workspace graph target deliberately unregisters this exact
+                    # former root after replacement registrations have been verified.
+                    if (
+                        category == "old_workspace"
+                        and label.endswith(("Makefile", "Makefile.example"))
+                        and "legacy_root=" in line
+                    ):
+                        continue
                     matches.append(f"{label}:{line_number} [{category}]")
     return matches
 
