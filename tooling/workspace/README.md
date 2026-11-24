@@ -1,12 +1,19 @@
-# Root tooling templates for Codex
+# Parent workspace configuration
 
-These are **examples**, not installed configuration. The actual parent workspace at ~/Projects/undugu-vero is outside the independent uvse Git repository and cannot be modified via this GitHub connector.
+These tracked templates are the canonical configuration for the local parent workspace at `/home/mianni/Projects/unduguvero`. The parent directory is not a Git repository; its installed files are synchronized from these examples and checked by `workspace_config_audit.py`.
 
-1. Read existing root Makefile, undugu-vero.code-workspace, AGENTS.md, .agents/skills and code-review-graph files first.
-2. Merge compatible targets from [Makefile.example](Makefile.example); do not overwrite a working Makefile. Note docs-check is a deliberate failing placeholder until a real checker is installed.
-3. Merge [VS Code workspace template](undugu-vero.code-workspace.example) with actual folder names and user settings. Add uvse only after cloning.
-4. Merge [root agent rules](AGENTS.example.md) while keeping owner-repo AGENTS.md authoritative.
-5. Reuse the uvse/.agents/skills guidance selectively in the parent after reviewing existing skills.
-6. Do not run verify-api-pg without the exact authorized guarded disposable PostgreSQL target. The parent orchestrator must not invoke production services or real provider actions.
+- [Makefile](Makefile.example) — seven-repository commands, pinned Node/pnpm execution, account verification and guarded test targets.
+- [VS Code workspace](unduguvero.code-workspace.example) — the seven local repository folders, preserved editor settings and safe tasks.
+- [Parent AGENTS.md](AGENTS.example.md) — repository ownership, KYC/privacy boundaries, toolchain pins and local verification rules.
 
-For full requirements, see [workspace orchestration contract](../../docs/workspace/local-orchestration-and-agents.md) and [Codex master prompt](../../docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md). The template pins are examples and must be reconciled against each package.json, .nvmrc and Python lock.
+## Synchronization
+
+1. Inspect the existing parent files and workspace status before editing; preserve user settings and local data.
+2. Update the tracked canonical examples first, then copy them into the parent workspace.
+3. Run `make workspace-config-check` and `make workspace-stale-check` from the parent root.
+4. Use `make auth-check` for authenticated GitHub checks; all CLI calls go through `gh-unduguvero`.
+5. Use `fnm exec --using=24.22.3 -- corepack pnpm ...` for JavaScript commands. Do not alter global Node or pnpm defaults.
+
+The root Makefile's `workspace-fetch` fetches refs only. `verify-api-pg` accepts only the explicitly confirmed disposable PostgreSQL target; the reusable `uvse_e2e` database remains read-only. No workspace target performs a merge, reset, provider action or deployment.
+
+See [the workspace orchestration contract](../../docs/workspace/local-orchestration-and-agents.md) and [the mobile-only implementation prompt](../../docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md). Historical paths and run logs are retained as evidence and are not active configuration.

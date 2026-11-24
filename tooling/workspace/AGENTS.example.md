@@ -1,23 +1,43 @@
-# Undugu Vero parent-workspace agent contract — template
+# Undugu Vero workspace agent contract
 
-**Copy/merge into ~/Projects/undugu-vero/AGENTS.md only after inspecting the existing file.** These rules do not override repository-specific AGENTS.md.
+**Workspace:** `/home/mianni/Projects/unduguvero`. These rules coordinate seven independent Git repositories; repository-local `AGENTS.md` files supply the technical details and take precedence within their repository.
 
-## Active roots
-uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit and uvse-web are independent Git repositories. Optional uvse is the documentation/coordination repository; do not assume it is already cloned. Removed generic surfacekit and undugufcms are historical references only.
+## Repositories and ownership
 
-## Safety rules
-- Preserve main, existing dirty work, secrets and ignored local evidence. Never reset/clean/force push or start a migration on an unapproved database.
-- Ownership: uvse-api owns IAM, consent, finance, community, permissions, ledger, KYC, audit, notifications and approvals. uvse-mobile owns Expo workflows; uvse-web owns Next.js host/BFF; NativeKit is native UI; SurfaceKit is web DOM UI; design-tokens are neutral primitives.
-- Never claim a UI card authorizes a domain action. Enforce identity, role, tenant, state, revision and idempotency server-side.
-- Reject leaked secrets, raw KYC, wallet PINs, TOTP/recovery data or private screenshots in Git, MCP, chat or logs.
-- No real provider payouts, production deploy, migration, secret rotation or customer emails without explicit operator approval. Use guarded disposable PostgreSQL; never reuse uvse_e2e for destructive pytest.
-- Work feature-by-feature on separate branches, with negative tests, evidence and README/release status updates.
-- Do not reintroduce old Django runtime, parallel business ledgers or obsolete UI-kit packages.
-- Keep current host UI functional and accessible using NativeKit and SurfaceKit; cosmetic parity is not a product blocker.
-- Never claim tests passed until executed for the reported exact SHA.
+- `uvse-api`: FastAPI authority for identity, consent, KYC, roles/scopes, community, finance, ledger, approvals, notifications and audit.
+- `uvse-mobile`: Expo Client/Admin applications, API clients, generated contracts and route orchestration.
+- `uvse-web`: Next.js applications and Sanity Studio; general web parity is deferred from the first production launch. Keep only essential legal publishing dependencies in scope.
+- `uvse-nativekit`: reusable React Native UI components and accessibility; no UVSE domain authority.
+- `uvse-surfacekit`: reusable browser UI components; downstream adoption is deferred from the first mobile launch.
+- `uvse-design-tokens`: independent neutral and semantic token package.
+- `uvse`: independent documentation and engineering coordination hub; its documents are not a deployed Control Center, Starlight site, MCP gateway or production system.
 
-## Required discovery
-Read each target repo's AGENTS.md, current contract docs, pinned toolchain, test scripts, OpenAPI and source route ownership. Detect installed code-review-graph commands and update graph only after validated source changes. Preserve Turborepo-managed agent blocks.
+Do not restore the retired generic `surfacekit` root or deprecated `undugufcms` runtime. Keep all repositories independent with their own remotes, histories, dependency manifests and lockfiles.
 
-## Evidence and release
-Every change report includes repo/branch/SHA, test commands, DB name/environment (no connection secrets), passed/failed counts, role-scope/negative checks, provider/worker/device status and blockers. Production remains NO-GO until independently approved safety, legal, operational and financial gates pass.
+## Product and data safety
+
+- The first production launch is **mobile-only**: Client and Admin Expo apps, FastAPI, PostgreSQL, approved providers, workers and security/operations. Web parity, SurfaceKit host adoption, Control Center, Starlight and MCP remain deferred unless a concrete essential legal/backend dependency is demonstrated.
+- Launch-critical onboarding is invitation → current Sanity-approved Privacy/Terms publication into FastAPI → separate PostgreSQL consent evidence → optional private own-profile avatar → optional KYC → TOTP/recovery/Wallet PIN → explicit final activation. PostgreSQL is authoritative for user consent. Do not duplicate authoritative consent in Sanity.
+- Require a National ID number with National ID evidence or a passport number with passport evidence. KRA PIN and certificate are optional as a pair for either route: accept neither; require both when either is supplied; require an authorized reviewer to check the official KRA PIN Checker manually. Never call KRA programmatically. Do not make optional KYC a mandatory account-activation rule.
+- Encrypt sensitive identifiers and files; enforce owner and authorized reviewer scope; redact personal identifiers from logs, analytics, graph indexes and reports. Never upload raw ID/passport/KRA files to ordinary Sanity dataset assets. Use verified private Media Library visibility or encrypted FastAPI storage with authorized Studio access and denial/audit tests.
+- FastAPI owns identity, role, tenant, consent, finance, audit, KYC and provider decisions. UI visibility is never authorization. Preserve revision checks, idempotency, audience separation, immutable audit and exact ledger behavior.
+- Use synthetic fixtures. Never expose credentials, tokens, Wallet PINs, TOTP/recovery values, private KYC/avatar files, personal financial data or private screenshots in Git, MCP, chat or build logs.
+
+## Workspace toolchain and GitHub identity
+
+- Standardize compatible JavaScript repositories on Node.js **24.22.3** and pnpm **12.21.0**, pinned per repository. Run project commands with the repository pin, for example `fnm exec --using=24.22.3 -- corepack pnpm <command>`. Do not change global Node or pnpm defaults.
+- Python is pinned to 3.13; use the repository's `uv.lock` and documented frozen `uv sync` command. Do not recreate the already-repaired API environment as part of routine migration checks.
+- Use `gh-unduguvero` for every authenticated GitHub CLI operation. Do not use plain `gh`, switch accounts, store tokens in files or disrupt Mianni/Naneware GitHub accounts. Git remotes use `git@github-unduguvero:unduguvero/<repo>.git` and the dedicated SSH identity.
+- Use a scoped feature branch and reviewable PR for tracked changes. Never reset/clean user work, rewrite history, force-push, merge, publish or deploy without explicit authorization. Do not create additional worktrees for this migration.
+
+## Local data and verification
+
+- The parent `_local` symlink points to `~/.local/share/unduguvero/shared`. Preserve `uvse-api/_local`, `uvse-mobile/_local`, `_references`, migration backups, private fixtures and historical evidence. Read private configs only as needed; report filenames and sanitized findings, never secret values.
+- The reusable E2E PostgreSQL database is the existing `uvse_e2e` fixture on loopback port 5546 and its persistent Docker volume. Verify it read-only. Never reset, recreate, reseed, migrate, truncate or remove it. Run mutations only against an explicitly guarded disposable test database.
+- Preserve existing workspace Make targets and safety guards. `workspace-fetch` fetches refs only. `verify-api-pg` requires the exact loopback disposable database and explicit confirmation. `verify-all-safe` is sequential and must not trigger providers, database writes, native builds, merges or deployments.
+- Run checks in the owning repository with its pinned toolchain. Use Code Review Graph for discovery and impact, then verify findings in source. Do not index secrets, generated private data or retired repositories.
+- On documentation changes, update the status snapshot, feature matrix, roadmap and master implementation prompt consistently. Date new evidence, cite exact repository SHAs, distinguish local automated tests from live provider/production/device acceptance, and preserve the production **NO-GO** decision until owner-approved evidence closes every gate.
+
+## Canonical workspace configuration
+
+The templates under `uvse/tooling/workspace/` are the canonical parent-workspace source. Inspect existing local files before applying a template, preserve user settings and verify exact template parity after synchronization. Do not initialize a Git repository at the workspace root.
