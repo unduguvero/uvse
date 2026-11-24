@@ -23,7 +23,7 @@
 ## Review Focus
 
 - Historical path references in reports/logs must remain distinguishable from active configuration; verify active configuration and an explicit historical allowlist.
-- Changing package-manager pins must not modify dependency resolutions; verify lockfiles remain unchanged after frozen installs.
+- Changing package-manager pins may refresh the lockfile's dedicated pnpm metadata and integrity; verify application catalogs/importers/snapshots remain unchanged and a second frozen install leaves each lockfile unchanged.
 - KYC, consent, finance and onboarding boundaries must remain unchanged; review all source diffs for behavior changes.
 - Reusable E2E data must remain byte-for-byte unchanged; restrict inspection to read-only SQL and aggregate counts.
 - GitHub access must stay on the Undugu Vero account; verify the wrapper account and repository access before authenticated operations.
@@ -38,10 +38,10 @@
 - Rename and modify: `tooling/workspace/undugu-vero.code-workspace.example` → `tooling/workspace/unduguvero.code-workspace.example`
 - Modify: `~/.codex/config.toml` workspace project and graph-server paths
 
-- [ ] Update active workspace paths, seven-repository ownership, Node/pnpm pins, GitHub account isolation and existing safe commands in the parent configuration.
-- [ ] Synchronize the parent files with the reviewed canonical templates and validate JSON/TOML syntax plus template parity.
-- [ ] Add explicit `workspace-doctor`, `auth-check` and active stale-reference checks while preserving existing Make targets and database guards.
-- [ ] Keep VS Code build/dev tasks inside the selected repo Node pin and keep API pytest unset from the reusable E2E database.
+- [x] Update active workspace paths, seven-repository ownership, Node/pnpm pins, GitHub account isolation and existing safe commands in the parent configuration.
+- [x] Synchronize the parent files with the reviewed canonical templates and validate JSON/TOML syntax plus template parity.
+- [x] Add explicit `workspace-doctor`, `auth-check` and active stale-reference checks while preserving existing Make targets and database guards.
+- [x] Keep VS Code build/dev tasks inside the selected repo Node pin and keep API pytest unset from the reusable E2E database.
 
 ### Task 2: JavaScript toolchain and CI alignment
 
@@ -52,9 +52,9 @@
 - Modify: `uvse-surfacekit/.nvmrc`, `uvse-surfacekit/.github/workflows/verify.yml`
 - Modify: `uvse-design-tokens/package.json`, `uvse-design-tokens/.nvmrc`
 
-- [ ] Pin supported repositories to Node 24.22.3 and pnpm 12.21.0; keep compatible engine ranges and dependencies unchanged.
-- [ ] Make CI select the exact Node file pin where a workflow currently selects only Node 24.
-- [ ] Run frozen installs and repository verification without changing lockfiles or global Node defaults.
+- [x] Pin supported repositories to Node 24.22.3 and pnpm 12.21.0; keep compatible engine ranges and application dependencies unchanged.
+- [x] Make CI select the exact Node file pin where a workflow currently selects only Node 24.
+- [x] Run frozen installs; retain only pnpm's package-manager metadata/integrity refresh and verify a subsequent frozen install is lockfile-stable.
 
 ### Task 3: Repository URLs and active source configuration
 
