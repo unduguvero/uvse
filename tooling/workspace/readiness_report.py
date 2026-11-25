@@ -85,6 +85,19 @@ def _check_evidence_refs(refs: Any, evidence_ids: set[str], label: str) -> list[
     return normalized
 
 
+def _check_owner_repositories(owners: Any, repository_names: set[str], label: str) -> list[str]:
+    values = _list(owners, label)
+    if not values:
+        raise ReadinessDataError(f"{label} must contain at least one repository")
+    normalized = [_nonempty_string(value, f"{label}[]") for value in values]
+    if len(normalized) != len(set(normalized)):
+        raise ReadinessDataError(f"{label} contains duplicate repositories")
+    unknown = sorted(set(normalized) - repository_names)
+    if unknown:
+        raise ReadinessDataError(f"{label} references unknown repositories: {', '.join(unknown)}")
+    return normalized
+
+
 def _validate_document_path(document: Any, repo_root: Path, label: str) -> str:
     value = _nonempty_string(document, label)
     relative = PurePosixPath(value)
@@ -161,6 +174,9 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
     for index, item in enumerate(gates):
         gate = _mapping(item, f"gates[{index}]")
         _nonempty_string(gate.get("name"), f"gates[{index}].name")
+        _check_owner_repositories(
+            gate.get("owner_repositories"), repository_names, f"gates[{index}].owner_repositories"
+        )
         if not isinstance(gate.get("launch_gate"), bool):
             raise ReadinessDataError(f"gates[{index}].launch_gate must be a boolean")
         implementation = gate.get("implementation_status")
@@ -191,6 +207,9 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
     for index, item in enumerate(deferred):
         record = _mapping(item, f"deferred_work[{index}]")
         _nonempty_string(record.get("name"), f"deferred_work[{index}].name")
+        _check_owner_repositories(
+            record.get("owner_repositories"), repository_names, f"deferred_work[{index}].owner_repositories"
+        )
         if record.get("status") != "deferred":
             raise ReadinessDataError(f"deferred_work[{index}].status must be deferred")
         _nonempty_string(record.get("summary"), f"deferred_work[{index}].summary")
@@ -305,6 +324,7 @@ def _render_text(data: dict[str, Any]) -> str:
             [
                 f"[{gate['acceptance_status'].upper()}] {gate['name']}",
                 f"  implementation: {gate['implementation_status']}; acceptance: {gate['acceptance_status']}",
+                f"  owners: {', '.join(gate['owner_repositories'])}",
                 f"  {gate['summary']}",
             ]
         )
@@ -321,6 +341,7 @@ def _render_text(data: dict[str, Any]) -> str:
     lines.append("DEFERRED WORK — Not counted as a mobile launch blocker")
     for item in data["deferred_work"]:
         lines.append(f"[DEFERRED] {item['name']}: {item['summary']}")
+        lines.append(f"  owners: {', '.join(item['owner_repositories'])}")
         lines.append(f"  evidence IDs: {_evidence_ref_summary(item['evidence'])}")
     lines.extend(
         [
@@ -359,12 +380,12 @@ def _render_markdown(data: dict[str, Any]) -> str:
         "",
         f"{len(launch_gates)} required gates; {counts.get('production_released', 0)} production-released; {len(launch_gates) - counts.get('production_released', 0)} remain open.",
         "",
-        "| Gate | Implementation | Acceptance | Evidence IDs |",
-        "| --- | --- | --- | --- |",
+        "| Gate | Implementation | Acceptance | Owner repositories | Evidence IDs |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for gate in launch_gates:
         lines.append(
-            f"| {gate['name']} | {gate['implementation_status']} | **{gate['acceptance_status']}** | {', '.join(gate['evidence'])} |"
+            f"| {gate['name']} | {gate['implementation_status']} | **{gate['acceptance_status']}** | {', '.join(gate['owner_repositories'])} | {', '.join(gate['evidence'])} |"
         )
     for gate in launch_gates:
         lines.extend(["", f"### {gate['name']}", "", gate["summary"], ""])
@@ -379,7 +400,16 @@ def _render_markdown(data: dict[str, Any]) -> str:
 
     lines.extend(["", "## Deferred work", "", "Not counted as a mobile launch blocker.", ""])
     for item in data["deferred_work"]:
-        lines.extend([f"### {item['name']} — DEFERRED", "", item["summary"], ""])
+        lines.extend(
+            [
+                f"### {item['name']} — DEFERRED",
+                "",
+                item["summary"],
+                "",
+                f"**Owner repositories:** {', '.join(item['owner_repositories'])}",
+                "",
+            ]
+        )
         lines.extend([f"Evidence IDs: {_evidence_ref_summary(item['evidence'])}", ""])
 
     baseline = data["workspace_baseline"]

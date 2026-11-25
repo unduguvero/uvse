@@ -8,13 +8,48 @@
     "approval": null
   },
   "source_repositories": [
-    {"name": "uvse-api", "branch": "main", "sha": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6", "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"},
-    {"name": "uvse-design-tokens", "branch": "main", "sha": "73090fdf40c083d13efdca1b2abbfd9515c0fb4b", "role": "Neutral design-token package; web-only adoption is deferred"},
-    {"name": "uvse-mobile", "branch": "main", "sha": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8", "role": "Client and Admin Expo apps and API clients"},
-    {"name": "uvse-nativekit", "branch": "main", "sha": "ba533080b7482b5952ef817fe8b109faf816a50a", "role": "React Native UI library used by mobile apps"},
-    {"name": "uvse-surfacekit", "branch": "main", "sha": "be446cd87919ec983e69f5d5713353e8c0648418", "role": "Browser UI library; first-launch host adoption is deferred"},
-    {"name": "uvse-web", "branch": "main", "sha": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af", "role": "Sanity Studio legal/KYC support; general Web business parity is deferred"},
-    {"name": "uvse", "branch": "main", "sha": "031e7db17112514309a2a369f4c5e8610d3c4a5a", "role": "Documentation and engineering coordination hub"}
+    {
+      "name": "uvse-api",
+      "branch": "main",
+      "sha": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+      "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"
+    },
+    {
+      "name": "uvse-design-tokens",
+      "branch": "main",
+      "sha": "73090fdf40c083d13efdca1b2abbfd9515c0fb4b",
+      "role": "Neutral design-token package; web-only adoption is deferred"
+    },
+    {
+      "name": "uvse-mobile",
+      "branch": "main",
+      "sha": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8",
+      "role": "Client and Admin Expo apps and API clients"
+    },
+    {
+      "name": "uvse-nativekit",
+      "branch": "main",
+      "sha": "ba533080b7482b5952ef817fe8b109faf816a50a",
+      "role": "React Native UI library used by mobile apps"
+    },
+    {
+      "name": "uvse-surfacekit",
+      "branch": "main",
+      "sha": "be446cd87919ec983e69f5d5713353e8c0648418",
+      "role": "Browser UI library; first-launch host adoption is deferred"
+    },
+    {
+      "name": "uvse-web",
+      "branch": "main",
+      "sha": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af",
+      "role": "Sanity Studio legal/KYC support; general Web business parity is deferred"
+    },
+    {
+      "name": "uvse",
+      "branch": "main",
+      "sha": "031e7db17112514309a2a369f4c5e8610d3c4a5a",
+      "role": "Documentation and engineering coordination hub"
+    }
   ],
   "evidence": [
     {
@@ -41,7 +76,9 @@
       "title": "API hosted disposable PostgreSQL verification",
       "document": "docs/reports/workspace-migration-completion-2026-11-24.md",
       "summary": "The merged uvse-api main workflow passed its verify job with 1,026 tests on the workflow's disposable PostgreSQL database; this is not production or reusable uvse_e2e acceptance.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6"
+      }
     },
     {
       "id": "postmerge-safe-suite",
@@ -79,7 +116,9 @@
       "title": "Client and Admin debug APK builds",
       "document": "docs/reports/workspace-migration-completion-2026-11-24.md",
       "summary": "Both debug APKs completed assembleDebug and were copied to private shared storage. They are not signed release artifacts or production acceptance.",
-      "repository_shas": {"uvse-mobile": "5856468d19a4055fecd8768d3509a85114a949a0"}
+      "repository_shas": {
+        "uvse-mobile": "5856468d19a4055fecd8768d3509a85114a949a0"
+      }
     },
     {
       "id": "android-emulator-smoke",
@@ -88,7 +127,9 @@
       "title": "No-wipe Android emulator smoke",
       "document": "docs/reports/workspace-migration-completion-2026-11-24.md",
       "summary": "Client and Admin reached welcome and empty sign-in screens while the configured API port was unused. No credentials, onboarding, KYC, reviewer or finance action was submitted; physical-device acceptance remains open.",
-      "repository_shas": {"uvse-mobile": "5856468d19a4055fecd8768d3509a85114a949a0"}
+      "repository_shas": {
+        "uvse-mobile": "5856468d19a4055fecd8768d3509a85114a949a0"
+      }
     },
     {
       "id": "e2e-read-only-preservation",
@@ -97,7 +138,9 @@
       "title": "Reusable E2E database preservation evidence",
       "document": "docs/reports/workspace-migration-completion-2026-11-24.md",
       "summary": "The report records the existing uvse_e2e container and original Docker volume, a REPEATABLE READ READ ONLY transaction with transaction_read_only=on, aggregate counts only, rollback, and no record values, migration, reset, seed or write.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6"
+      }
     },
     {
       "id": "production-audit",
@@ -141,7 +184,10 @@
       "title": "Client/Admin onboarding, consent and avatar requirements",
       "document": "docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md",
       "summary": "Requires full invited onboarding, approved legal publication, separate PostgreSQL consent, optional private avatar and KYC, security setup and explicit final activation; device acceptance remains open.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6", "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+        "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8"
+      }
     },
     {
       "id": "kyc-identity-requirements",
@@ -150,7 +196,11 @@
       "title": "KYC identity-number and manual KRA review requirements",
       "document": "docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md",
       "summary": "National ID or passport number and evidence are required for a submitted KYC case; KRA PIN and matching certificate are optional as a pair and require an authorized manual official-checker review.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6", "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8", "uvse-web": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+        "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8",
+        "uvse-web": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af"
+      }
     },
     {
       "id": "kyc-upload-requirements",
@@ -159,7 +209,11 @@
       "title": "KYC image/PDF private storage and review requirements",
       "document": "docs/readiness/kyc-national-id-passport-upload-2026-11-20.md",
       "summary": "Defines the identity-image/PDF matrix and forbids ordinary Sanity dataset asset storage; physical upload/review, independent security, revocation and audit acceptance remain open.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6", "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8", "uvse-web": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+        "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8",
+        "uvse-web": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af"
+      }
     },
     {
       "id": "production-execution-plan",
@@ -168,7 +222,10 @@
       "title": "Mobile production execution plan",
       "document": "docs/delivery/production-execution-plan-2026-11-20.md",
       "summary": "Sequences remaining onboarding, business, finance, provider, worker, device, operations, security and release acceptance without authorizing production actions.",
-      "repository_shas": {"uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6", "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8"}
+      "repository_shas": {
+        "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+        "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8"
+      }
     }
   ],
   "gates": [
@@ -179,8 +236,20 @@
       "implementation_status": "partial",
       "acceptance_status": "blocked",
       "summary": "The publication bridge and PostgreSQL consent path are implemented, but no owner-approved effective legal publication and complete consent journey are evidenced in the migration report.",
-      "remaining_proof": ["Obtain legal approval for current Privacy and Terms content.", "Prove deterministic Sanity-to-FastAPI publication, source/content hash provenance, stale-version denial and immutable PostgreSQL consent for both audiences."],
-      "evidence": ["onboarding-requirements", "feature-matrix", "production-audit"]
+      "remaining_proof": [
+        "Obtain legal approval for current Privacy and Terms content.",
+        "Prove deterministic Sanity-to-FastAPI publication, source/content hash provenance, stale-version denial and immutable PostgreSQL consent for both audiences."
+      ],
+      "evidence": [
+        "onboarding-requirements",
+        "feature-matrix",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-web",
+        "uvse"
+      ]
     },
     {
       "id": "invited-onboarding-activation",
@@ -189,8 +258,21 @@
       "implementation_status": "partial",
       "acceptance_status": "pending",
       "summary": "Many API and mobile stages are implemented and tested separately; the complete invite-to-activation journey has not been accepted on device with persisted evidence.",
-      "remaining_proof": ["Complete both audience journeys through profile, legal consent, MFA/recovery/PIN, summary and explicit atomic activation.", "Verify expiry, replay, audience/scope denial, resume and persisted consent/audit state on a guarded disposable database and supported device."],
-      "evidence": ["onboarding-requirements", "feature-matrix", "android-emulator-smoke", "postmerge-safe-suite"]
+      "remaining_proof": [
+        "Complete both audience journeys through profile, legal consent, MFA/recovery/PIN, summary and explicit atomic activation.",
+        "Verify expiry, replay, audience/scope denial, resume and persisted consent/audit state on a guarded disposable database and supported device."
+      ],
+      "evidence": [
+        "onboarding-requirements",
+        "feature-matrix",
+        "android-emulator-smoke",
+        "postmerge-safe-suite"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile",
+        "uvse-web"
+      ]
     },
     {
       "id": "private-avatar",
@@ -200,8 +282,19 @@
       "acceptance_status": "pending",
       "summary": "Private own-profile endpoints and mobile integration are reported implemented; end-to-end upload, change, remove and cross-user denial are not device accepted.",
       "activation_rule": "The user may skip avatar selection; a missing avatar must not block activation.",
-      "remaining_proof": ["Verify private upload/change/remove in both apps, metadata stripping, revision behavior, retries, cache clearing and cross-user denial.", "Keep avatar storage separate from KYC and do not use public Sanity assets."],
-      "evidence": ["onboarding-requirements", "feature-matrix", "production-audit"]
+      "remaining_proof": [
+        "Verify private upload/change/remove in both apps, metadata stripping, revision behavior, retries, cache clearing and cross-user denial.",
+        "Keep avatar storage separate from KYC and do not use public Sanity assets."
+      ],
+      "evidence": [
+        "onboarding-requirements",
+        "feature-matrix",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "optional-kyc",
@@ -211,8 +304,21 @@
       "acceptance_status": "pending",
       "summary": "FastAPI, Mobile and the scoped Studio proxy are reported implemented and automated checks passed; physical upload/review, full denial/revocation/audit evidence and independent security acceptance remain open.",
       "activation_rule": "KYC remains optional during account activation. KRA PIN and matching certificate are optional as a pair for either identity route; if provided, an authorized reviewer manually checks the official KRA PIN Checker.",
-      "remaining_proof": ["Exercise the National ID and passport image/PDF matrix, correction and review with synthetic fixtures on supported devices.", "Verify owner/reviewer scope, revocation, audit, encryption, redaction and no ordinary Sanity dataset asset storage; obtain independent security acceptance."],
-      "evidence": ["kyc-identity-requirements", "kyc-upload-requirements", "feature-matrix", "production-audit"]
+      "remaining_proof": [
+        "Exercise the National ID and passport image/PDF matrix, correction and review with synthetic fixtures on supported devices.",
+        "Verify owner/reviewer scope, revocation, audit, encryption, redaction and no ordinary Sanity dataset asset storage; obtain independent security acceptance."
+      ],
+      "evidence": [
+        "kyc-identity-requirements",
+        "kyc-upload-requirements",
+        "feature-matrix",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile",
+        "uvse-web"
+      ]
     },
     {
       "id": "identity-session-security",
@@ -221,8 +327,20 @@
       "implementation_status": "implemented",
       "acceptance_status": "unverified",
       "summary": "Source services, routes and mobile forms exist; the migration emulator did not submit credentials and no full authenticated session journey was performed.",
-      "remaining_proof": ["Verify both audiences, MFA, recovery, PIN setup, refresh/revocation, rate limits, replay and non-enumeration against a guarded disposable database and supported device.", "Confirm secret and personal-data redaction in logs and analytics."],
-      "evidence": ["feature-matrix", "postmerge-safe-suite", "android-emulator-smoke", "production-audit"]
+      "remaining_proof": [
+        "Verify both audiences, MFA, recovery, PIN setup, refresh/revocation, rate limits, replay and non-enumeration against a guarded disposable database and supported device.",
+        "Confirm secret and personal-data redaction in logs and analytics."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "postmerge-safe-suite",
+        "android-emulator-smoke",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "identifiers-recipient-lookup",
@@ -231,8 +349,20 @@
       "implementation_status": "implemented",
       "acceptance_status": "local_tests_reported",
       "summary": "The API and Client/Branch Admin lookup paths are reported implemented with guarded PostgreSQL and focused automated coverage; the lookup and transfer flow was not exercised on device.",
-      "remaining_proof": ["Complete the populated-database migration rehearsal and verify account details, selected-wallet revalidation, wrong-role denial, revocation and transfer on device.", "Record journal, audit, recipient scope and idempotency evidence without a production transaction."],
-      "evidence": ["feature-matrix", "production-execution-plan", "api-hosted-postgres", "postmerge-safe-suite"]
+      "remaining_proof": [
+        "Complete the populated-database migration rehearsal and verify account details, selected-wallet revalidation, wrong-role denial, revocation and transfer on device.",
+        "Record journal, audit, recipient scope and idempotency evidence without a production transaction."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "production-execution-plan",
+        "api-hosted-postgres",
+        "postmerge-safe-suite"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "community-membership",
@@ -241,8 +371,19 @@
       "implementation_status": "partial",
       "acceptance_status": "unverified",
       "summary": "API routes and mobile community surfaces exist, but the full lifecycle and role-by-role persisted action matrix is not accepted.",
-      "remaining_proof": ["Complete Foundation/Branch/CBO/Group lifecycle, invitation, membership, appointment, archive/restore and revocation scenarios supported by current policy.", "Verify authorized and denied roles, tenant boundaries, last-admin protections, audit and persisted state."],
-      "evidence": ["feature-matrix", "production-audit", "production-execution-plan"]
+      "remaining_proof": [
+        "Complete Foundation/Branch/CBO/Group lifecycle, invitation, membership, appointment, archive/restore and revocation scenarios supported by current policy.",
+        "Verify authorized and denied roles, tenant boundaries, last-admin protections, audit and persisted state."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "production-audit",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "finance-ledger-approvals",
@@ -251,8 +392,19 @@
       "implementation_status": "partial",
       "acceptance_status": "unverified",
       "summary": "Finance and ledger services and mobile entry flows exist, but end-to-end mutations and reconciliation are not evidenced; the dedicated Admin approvals route is unavailable in the feature matrix.",
-      "remaining_proof": ["Complete supported quote-to-confirm, approval, journal, receipt, hold and reconciliation paths against guarded disposable PostgreSQL.", "Verify fee and balance invariants, idempotency, callback/reversal behavior, role separation, wrong-scope denial and durable audit/inbox effects."],
-      "evidence": ["feature-matrix", "production-audit", "production-execution-plan"]
+      "remaining_proof": [
+        "Complete supported quote-to-confirm, approval, journal, receipt, hold and reconciliation paths against guarded disposable PostgreSQL.",
+        "Verify fee and balance invariants, idempotency, callback/reversal behavior, role separation, wrong-scope denial and durable audit/inbox effects."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "production-audit",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "providers-workers-notifications",
@@ -261,8 +413,19 @@
       "implementation_status": "partial",
       "acceptance_status": "pending",
       "summary": "Provider and outbox source paths exist; no bounded provider-sandbox delivery, settlement/reconciliation or operational worker acceptance is recorded.",
-      "remaining_proof": ["Run only separately approved bounded M-Pesa and Resend sandbox journeys with idempotent callback/status/reversal evidence.", "Prove scheduler/worker retries, suppression, dead-letter alerting, recipient audit, duplicate handling and support ownership."],
-      "evidence": ["production-audit", "production-execution-plan", "mobile-only-scope"]
+      "remaining_proof": [
+        "Run only separately approved bounded M-Pesa and Resend sandbox journeys with idempotent callback/status/reversal evidence.",
+        "Prove scheduler/worker retries, suppression, dead-letter alerting, recipient audit, duplicate handling and support ownership."
+      ],
+      "evidence": [
+        "production-audit",
+        "production-execution-plan",
+        "mobile-only-scope"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "grow-programs",
@@ -271,8 +434,19 @@
       "implementation_status": "partial",
       "acceptance_status": "unverified",
       "summary": "Contribution and MGR source paths and mobile surfaces exist, but full persisted lifecycle, approvals, settlement and device acceptance are not demonstrated.",
-      "remaining_proof": ["Verify enrollment, partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.", "Keep unsupported savings, loans and investments disabled and clearly unavailable."],
-      "evidence": ["feature-matrix", "production-audit", "production-execution-plan"]
+      "remaining_proof": [
+        "Verify enrollment, partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.",
+        "Keep unsupported savings, loans and investments disabled and clearly unavailable."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "production-audit",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "support-audit-reporting",
@@ -281,8 +455,19 @@
       "implementation_status": "partial",
       "acceptance_status": "pending",
       "summary": "Audit and notification code exists, but an actionable support/dispute path or approved staffed alternative, complete recipient coverage and operational reporting are not accepted.",
-      "remaining_proof": ["Implement or approve a staffed support/recovery procedure with clear ownership and safe escalations.", "Verify privacy-redacted audit, inbox/outbox recipient mapping, role-scoped reporting, pagination and incident records."],
-      "evidence": ["feature-matrix", "production-audit", "production-execution-plan"]
+      "remaining_proof": [
+        "Implement or approve a staffed support/recovery procedure with clear ownership and safe escalations.",
+        "Verify privacy-redacted audit, inbox/outbox recipient mapping, role-scoped reporting, pagination and incident records."
+      ],
+      "evidence": [
+        "feature-matrix",
+        "production-audit",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     },
     {
       "id": "independent-legal-security-review",
@@ -291,8 +476,21 @@
       "implementation_status": "partial",
       "acceptance_status": "blocked",
       "summary": "Code and policy documents exist, but no independent security acceptance or accountable legal/custody/privacy sign-off is recorded.",
-      "remaining_proof": ["Obtain independent security review and resolve findings with verified evidence.", "Record named owner decisions for Kenyan legal, custody, escrow, consent, KYC retention and supported product scope."],
-      "evidence": ["production-audit", "mobile-only-scope", "onboarding-requirements", "kyc-upload-requirements"]
+      "remaining_proof": [
+        "Obtain independent security review and resolve findings with verified evidence.",
+        "Record named owner decisions for Kenyan legal, custody, escrow, consent, KYC retention and supported product scope."
+      ],
+      "evidence": [
+        "production-audit",
+        "mobile-only-scope",
+        "onboarding-requirements",
+        "kyc-upload-requirements"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-web",
+        "uvse"
+      ]
     },
     {
       "id": "production-operations-recovery",
@@ -301,8 +499,19 @@
       "implementation_status": "partial",
       "acceptance_status": "unverified",
       "summary": "Workspace verification confirms local toolchain and configuration only; there is no production deployment, backup/PITR restore drill, incident/on-call or monitored-worker evidence.",
-      "remaining_proof": ["Prove production-like deployment, least-privilege runtime and migration DB identities, secret handling, TLS and webhook controls.", "Complete an independently evidenced backup/restore drill, monitoring/SLO alert, incident exercise and staffed on-call/support process."],
-      "evidence": ["production-audit", "workspace-migration", "production-execution-plan"]
+      "remaining_proof": [
+        "Prove production-like deployment, least-privilege runtime and migration DB identities, secret handling, TLS and webhook controls.",
+        "Complete an independently evidenced backup/restore drill, monitoring/SLO alert, incident exercise and staffed on-call/support process."
+      ],
+      "evidence": [
+        "production-audit",
+        "workspace-migration",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse"
+      ]
     },
     {
       "id": "signed-release-device-acceptance",
@@ -311,8 +520,19 @@
       "implementation_status": "partial",
       "acceptance_status": "device_tested_partial",
       "summary": "Both debug APKs built and a no-wipe emulator reached empty sign-in screens with the API unavailable; there are no signed release artifact digests or authenticated physical-device journeys.",
-      "remaining_proof": ["Build and install signed Client/Admin release artifacts with embedded JavaScript; capture exact SHAs and artifact digests.", "Complete supported physical-device role journeys, accessibility/error states, rollback and distribution acceptance. Keep iOS separate unless included by owner decision."],
-      "evidence": ["android-debug-builds", "android-emulator-smoke", "mobile-only-scope"]
+      "remaining_proof": [
+        "Build and install signed Client/Admin release artifacts with embedded JavaScript; capture exact SHAs and artifact digests.",
+        "Complete supported physical-device role journeys, accessibility/error states, rollback and distribution acceptance. Keep iOS separate unless included by owner decision."
+      ],
+      "evidence": [
+        "android-debug-builds",
+        "android-emulator-smoke",
+        "mobile-only-scope"
+      ],
+      "owner_repositories": [
+        "uvse-mobile",
+        "uvse-nativekit"
+      ]
     },
     {
       "id": "ios-scope-decision",
@@ -321,8 +541,17 @@
       "implementation_status": "unknown",
       "acceptance_status": "blocked",
       "summary": "The current scope requires a named owner decision to include and accept iOS or explicitly exclude it for an Android-only launch.",
-      "remaining_proof": ["Record the release owner's channel decision; if iOS is included, complete signed iOS build and device acceptance, otherwise record an approved Android-only exclusion."],
-      "evidence": ["mobile-only-scope", "production-execution-plan"]
+      "remaining_proof": [
+        "Record the release owner's channel decision; if iOS is included, complete signed iOS build and device acceptance, otherwise record an approved Android-only exclusion."
+      ],
+      "evidence": [
+        "mobile-only-scope",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse-mobile",
+        "uvse"
+      ]
     },
     {
       "id": "release-owner-decision",
@@ -331,8 +560,18 @@
       "implementation_status": "planned",
       "acceptance_status": "pending",
       "summary": "Production remains NO-GO until every required gate is closed with exact evidence and approved by the release owner and independent reviewer.",
-      "remaining_proof": ["Collect exact release SHAs/digests, deployment and rollback target, supported roles/channels, signed legal/security/operations approvals and independent review.", "Update this ledger only after the release owner authorizes a decision based on matching evidence."],
-      "evidence": ["production-audit", "mobile-only-scope", "production-execution-plan"]
+      "remaining_proof": [
+        "Collect exact release SHAs/digests, deployment and rollback target, supported roles/channels, signed legal/security/operations approvals and independent review.",
+        "Update this ledger only after the release owner authorizes a decision based on matching evidence."
+      ],
+      "evidence": [
+        "production-audit",
+        "mobile-only-scope",
+        "production-execution-plan"
+      ],
+      "owner_repositories": [
+        "uvse"
+      ]
     }
   ],
   "workspace_baseline": {
@@ -340,7 +579,14 @@
     "status": "completed for workspace preparation",
     "summary": "The migration report records seven clean local main checkouts synchronized with origin/main; pinned toolchain checks; workspace, documentation, graph and stale-path checks; app/library verification; two debug APK builds; and a limited no-wipe emulator smoke. This is a reported November baseline, not a fresh re-run by this renderer.",
     "database_preservation": "The existing uvse_e2e container and original volume were inspected through a rolled-back REPEATABLE READ READ ONLY transaction with transaction_read_only=on. Only aggregate counts were read; no record values, migration, reset, seed or write occurred. Mutating journeys remain restricted to the guarded disposable database.",
-    "evidence": ["workspace-migration", "postmerge-safe-suite", "application-library-checks", "android-debug-builds", "android-emulator-smoke", "e2e-read-only-preservation"]
+    "evidence": [
+      "workspace-migration",
+      "postmerge-safe-suite",
+      "application-library-checks",
+      "android-debug-builds",
+      "android-emulator-smoke",
+      "e2e-read-only-preservation"
+    ]
   },
   "deferred_work": [
     {
@@ -348,28 +594,56 @@
       "name": "Web Admin and Client business-flow parity",
       "status": "deferred",
       "summary": "Deferred from the first mobile-only release; retain only demonstrated essential legal/editorial dependencies.",
-      "evidence": ["mobile-only-scope", "production-audit"]
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-web"
+      ]
     },
     {
       "id": "hub-console-mcp",
       "name": "Control Center, hosted Starlight site and MCP operations gateway",
       "status": "deferred",
       "summary": "These are separate future workstreams and are not deployed by the coordination repository.",
-      "evidence": ["mobile-only-scope", "production-audit"]
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse"
+      ]
     },
     {
       "id": "web-library-adoption",
       "name": "SurfaceKit host adoption and design-token refresh for Web",
       "status": "deferred",
       "summary": "No first-launch blocker unless a specific mobile runtime dependency is demonstrated.",
-      "evidence": ["mobile-only-scope", "production-audit", "workspace-migration"]
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit",
+        "workspace-migration"
+      ],
+      "owner_repositories": [
+        "uvse-web",
+        "uvse-surfacekit",
+        "uvse-design-tokens"
+      ]
     },
     {
       "id": "unsupported-products",
       "name": "Unsupported savings, loans, investments and other unapproved modules",
       "status": "deferred",
       "summary": "Keep unavailable unless separately approved; do not imply successful or production-ready workflows.",
-      "evidence": ["mobile-only-scope", "feature-matrix"]
+      "evidence": [
+        "mobile-only-scope",
+        "feature-matrix"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
     }
   ],
   "invariants": [

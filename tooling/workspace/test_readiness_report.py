@@ -53,6 +53,7 @@ def minimal_ledger(root: Path) -> dict[str, object]:
                 "id": "onboarding",
                 "name": "Client/Admin onboarding",
                 "launch_gate": True,
+                "owner_repositories": ["uvse"],
                 "implementation_status": "partial",
                 "acceptance_status": "pending",
                 "summary": "The complete journey is not accepted.",
@@ -72,6 +73,7 @@ def minimal_ledger(root: Path) -> dict[str, object]:
                 "id": "web-parity",
                 "name": "Web parity",
                 "status": "deferred",
+                "owner_repositories": ["uvse"],
                 "summary": "Outside mobile scope.",
                 "evidence": ["baseline"],
             }
@@ -140,6 +142,10 @@ class ReadinessReportTests(unittest.TestCase):
         report = render_report(data, "text")
         self.assertIn("2315ea58dc5dbc41caeea64e4bb89eedf16972b6", report)
 
+    def test_text_report_includes_gate_owner_repositories(self) -> None:
+        data = load_readiness_data(DEFAULT_DATA, REPO_ROOT)
+        self.assertIn("owners: uvse-api, uvse-mobile", render_report(data, "text"))
+
     def test_markdown_report_renders_gate_table_and_evidence_links(self) -> None:
         data = load_readiness_data(DEFAULT_DATA, REPO_ROOT)
         report = render_report(data, "markdown")
@@ -167,6 +173,22 @@ class ReadinessReportTests(unittest.TestCase):
             root = Path(temporary)
             data = minimal_ledger(root)
             data["gates"][0]["evidence"] = ["missing"]  # type: ignore[index]
+            with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
+    def test_gate_requires_owner_repositories(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = minimal_ledger(root)
+            del data["gates"][0]["owner_repositories"]  # type: ignore[index]
+            with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
+    def test_gate_rejects_unknown_owner_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = minimal_ledger(root)
+            data["gates"][0]["owner_repositories"] = ["not-a-repository"]  # type: ignore[index]
             with self.assertRaises(ReadinessDataError):
                 validate_readiness_data(data, root)
 

@@ -9,6 +9,16 @@ Use for readiness reports, CI, deployments, provider sandbox, signing, backup an
 - Never invoke real production migration, payout, role bootstrap, secret rotation, delete or announcement without explicit approval.
 - If any mandatory gate lacks an approved owner/evidence, output NO-GO and the concrete missing proof. The agent cannot sign off its own independent review.
 
+## Structured readiness report
+
+- Maintain `uvse/docs/status/readiness-evidence-2026-11-25.json` as the structured evidence ledger and render it with the parent workspace's `make readiness-report` command. The Python renderer validates evidence paths, status values and full repository SHAs; it supports text by default and `--format markdown` for a Markdown report.
+- Track implementation and acceptance separately. Use `pending`, `blocked`, `deferred` and `unverified` explicitly; a source implementation or reported automated test does not imply device, provider, operational or production acceptance.
+- Assign one or more owning repositories to every launch and deferred-work entry. Repository ownership tracks the code/docs backlog; it is not a named release-owner approval or independent review.
+- Update the ledger only when dated, exact-SHA evidence changes. Include the test environment and skipped/unrun cases. Keep the workspace migration and read-only `uvse_e2e` inspection in its separate environment-baseline section; neither closes product gates.
+- A successful `make readiness-report` only means the ledger validated and rendered. It cannot promote NO-GO. The renderer rejects GO unless every required gate is implemented and production-released, every gate has production-release evidence, and distinct release-owner and independent-review approvals cite evidence.
+- Keep National ID/passport evidence and the optional KRA PIN/certificate pair accurate, private, and reviewer-scoped. KYC remains optional during account activation; never call KRA programmatically or use ordinary Sanity dataset assets for identity files.
+- Keep Web Admin/Client parity, Control Center, Starlight, MCP and SurfaceKit Web adoption explicitly deferred unless an actual essential launch dependency is demonstrated.
+
 ## Workspace execution baseline
 
 - Current independent checkouts are under `/home/mianni/Projects/unduguvero`. Use `gh-unduguvero` for authenticated GitHub CLI calls and verify the `unduguvero` account; use the configured `github-unduguvero` SSH identity for Git remotes.
