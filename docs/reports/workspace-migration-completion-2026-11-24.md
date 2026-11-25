@@ -38,7 +38,9 @@ These revisions identify the exact code heads used for full local application ch
 
 The API suite ran with `UVSE_TEST_DATABASE_URL` unset, so its 759 skipped database-dependent cases do not constitute acceptance of those cases. The existing `uvse_e2e` database was inspected separately and read-only. Hosted GitHub checks are recorded after branch publication below.
 
-The closeout documentation check passed for 29 Markdown files and nine Python unit tests. Workspace template parity, the redacted stale-path scan and the seven-repository workspace doctor also passed. The Expo Client/Admin dependency checks and Android build-prerequisite check passed. After PR integration, the final safe workspace verification suite was rerun on local `main`; its exact result is recorded below.
+The post-merge safe verification was run on local `main` at UVSE commit `d1da87f5d4e31a7264c9eea03e8cc2f5d39ecd7e`. `make verify-all-safe` passed: API lint/format/mypy/pyright/architecture checks and 267 tests passed, with 759 database-dependent tests skipped because `UVSE_TEST_DATABASE_URL` was unset; Mobile contract, lint, typecheck, test and build tasks passed; NativeKit verification passed; the 29-file Markdown link check and nine workspace unit tests passed; graph, template parity and stale-path checks passed. This is not database-backed acceptance for the skipped API tests.
+
+The additional `make verify-web verify-surfacekit verify-tokens` checks passed. Web lint, typecheck and Admin/Client/Studio production builds passed, with the existing non-blocking React-version detection warning. SurfaceKit passed 212 component tests, 12 consumer tests, distribution validation, attribution and production-license checks for 89 locked packages, and Astro acceptance. Design Tokens passed generated-file parity/build and four tests. The Expo Client/Admin dependency checks and Android build-prerequisite check passed.
 
 ### Android build results
 
@@ -52,11 +54,11 @@ The final Android device smoke is recorded here after the repository, applicatio
 - The preserved E2E database guidance now consistently limits `uvse_e2e` to read-only inspection; mutating auth, session and device journeys require a separately guarded disposable target.
 - Active local runtime scripts and private configurations were reviewed without printing values. Six stale script paths were repaired; the Android helper and pnpm patch-state path were also corrected. The final redacted stale-reference scan passed across 69 active configuration files. Dated production audits, historical migration records and preserved migration backups remain excluded from the active scan.
 - A broader Mobile search leaves old workspace paths only in dated NativeKit migration records and a historical prompt; those snapshots remain unchanged. Current Mobile package, Expo, Gradle and pnpm patch-state configuration contains no old-root path.
-- Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. After migration PRs were merged, `make graph-update REPO=all` refreshed the indexes for all seven `main` checkouts and `make graph-check` reported each index at its repository's current `main` commit. A UVSE regression test covers the previously detected untested active-reference scan path. The final report-only follow-up does not alter application source; graph freshness was checked again after its merge.
+- Code-review-graph 2.3.9 registers all seven current checkouts. The obsolete Undugu Vero root registrations were removed only after replacement paths were verified; unrelated personal graph entries were retained. After migration PRs were merged, `make graph-update REPO=all` refreshed the indexes for all seven `main` checkouts and `make graph-check` reported each index at its repository's current `main` commit. A UVSE regression test covers the previously detected untested active-reference scan path. Graph update/check was repeated after the closeout report PRs; the Markdown-only deltas add no indexed source nodes.
 
 Graph size at the completed refresh:
 
-| Repository | Nodes | Edges | Files | Indexed `main` commit |
+| Repository | Nodes | Edges | Files | Indexed commit at first post-migration refresh |
 | --- | ---: | ---: | ---: | --- |
 | `uvse-api` | 3,069 | 60,748 | 364 | `2315ea58dc5d` |
 | `uvse-design-tokens` | 18 | 160 | 7 | `73090fdf40c0` |
@@ -66,7 +68,7 @@ Graph size at the completed refresh:
 | `uvse-web` | 108 | 836 | 27 | `e81dc3a4270c` |
 | `uvse` | 27 | 349 | 4 | `3d569f043918` |
 
-The final UVSE graph impact scan was run against the synchronized `main` checkout after documentation closeout; it reported no application impact. The `uvse` graph currently indexes Python only, so Markdown-only changes do not add graph nodes.
+The UVSE graph impact scan after the first closeout report update analyzed five changed files and zero functions/classes, with zero affected flows, zero test gaps and risk score 0.00. The `uvse` graph currently indexes Python only, so Markdown-only changes do not add graph nodes.
 
 - The Codex graph MCP entry points to the current API checkout. An unrelated legacy graph MCP server was retained; no VS Code MCP file was found. The workspace did not contain deployment manifests, EAS configuration or other application-hosting integration files requiring migration.
 - Five GitHub workflow files exist across API, Mobile, NativeKit, SurfaceKit and Design Tokens. Each declares `contents: read`; Mobile uses the exact pnpm action version and workflows select Node from `.nvmrc`. Web and the UVSE hub have no workflows. Package metadata, `.npmrc` settings and compose files were checked; no credential-bearing config was printed or changed.
@@ -87,6 +89,7 @@ All seven local repositories were fast-forwarded to `origin/main` after the migr
 | Repository | PR | Merged head SHA | Merge commit SHA | Hosted checks |
 | --- | ---: | --- | --- | --- |
 | `uvse` | [#1](https://github.com/unduguvero/uvse/pull/1) | `9c4f2e9c09d8f19cd0eb8cb9244b1efe4c569c35` | `3d569f043918821c7115e258a3a9c52364111c20` | None configured |
+| `uvse` | [#2](https://github.com/unduguvero/uvse/pull/2) | `27d7452b7460c857237d6b8ab0db0ff27c74b638` | `d1da87f5d4e31a7264c9eea03e8cc2f5d39ecd7e` | None configured; final documentation amendment |
 | `uvse-api` | [#2](https://github.com/unduguvero/uvse-api/pull/2) | `b6f6f0b704a6c17f8915bda12596e18f63bcf37f` | `2315ea58dc5dbc41caeea64e4bb89eedf16972b6` | `verify` passed; 1,026 tests passed on the workflow's disposable PostgreSQL database |
 | `uvse-web` | [#2](https://github.com/unduguvero/uvse-web/pull/2) | `178d492f4ccbcf8e635efe369f125998bd17aed9` | `e81dc3a4270c6b3c1a06700bca46c16cfdbb46af` | No hosted workflow configured |
 | `uvse-mobile` | [#1](https://github.com/unduguvero/uvse-mobile/pull/1) | `f7c44ff6462e0eb7b2fc38a0e514866efc2bbbab` | `d7dff71e51c9bf7e3492706bd300aa1aa3b298a8` | `quality`, Client Android and Admin Android passed |
