@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_archive": "UVSE_Engineering_Operations_Documentation_Pack(1).zip",
-  "updated_on": "2026-11-21",
-  "published_in": "miannilisso/uvse",
+  "updated_on": "2026-11-25",
+  "published_in": "unduguvero/uvse",
   "canonical_directory": "docs/",
   "notice": "These Markdown files were revised, moved, and expanded to distinguish verified work from proposed services. The original ZIP's byte counts and SHA-256 hashes do not describe these edited files; no replacement content hashes are asserted. A GitHub-main audit was added; source ZIP checksums do not apply to edited files.",
   "original_to_current": [

@@ -5,7 +5,9 @@ description: Sequence hub and ecosystem work safely, recording what has actually
 
 > **Binding current scope (20 November 2026): MOBILE-ONLY Client/Admin + FastAPI first production release.** See [mobile-only launch decision](../readiness/mobile-only-launch-scope-2026-11-20.md) and [updated execution plan](production-execution-plan-2026-11-20.md). This older roadmap is historical; its Web parity and Control Center milestones are **deferred**, not required for mobile GO/NO-GO. Backend/provider, security, legal, signed device and recoverability gates remain mandatory.
 
-> **New authoritative execution sequence (20 November 2026):** [Phases 0–8 for production completion](production-execution-plan-2026-11-20.md). This older milestone checklist remains for historical traceability. The current six-repo project prioritizes API-backed functional community/finance flows, secure web/mobile, operational workers, actual provider/device acceptance and legal release gates—not HTML visual parity. Production decision **NO-GO**.
+> **New authoritative execution sequence (20 November 2026):** [Phases 0–8 for production completion](production-execution-plan-2026-11-20.md). This older milestone checklist remains for historical traceability. The six application/library repositories plus the `uvse` coordination hub remain independent; the first production release prioritizes API-backed mobile community/finance flows, operational workers, actual provider/device acceptance and legal release gates—not web parity or HTML visual parity. Production decision **NO-GO**.
+
+> **25 November workspace closeout:** The seven-repository migration configuration, agent/skill and GitHub wrapper updates, graph registration, read-only E2E database inspection, toolchain checks, full local verification and Client/Admin debug APK builds are recorded in the [workspace migration report](../reports/workspace-migration-completion-2026-11-24.md). Web backend documentation now names FastAPI as authority while Web Admin/Client flows remain deferred; the preserved E2E database is read-only. This closes workspace preparation only; it does not close a product milestone or change mobile-only scope or production **NO-GO**.
 
 > **21 November 2026 progress:** The current KYC slice has typed National ID/passport values, encrypted image/PDF document sets, an optional paired KRA PIN/certificate with manual official-checker review, and an authorized Sanity Studio proxy. The guarded-disposable-PostgreSQL API suite passed 955 tests with zero skips; Mobile's 12 Turbo tasks cover Zod runtime validation across auth/onboarding, profiles, KYC and finance; Studio proxy/lint/typecheck/build checks passed. Current Samsung captures verify Welcome, sign-in forms and invitation Step 1 for Client/Admin, with no credentials, KYC submission or reviewer decision. KYC owner upload/reviewer decisions and remaining physical onboarding acceptance stay open. See the [current execution evidence](production-execution-plan-2026-11-20.md). The roadmap does not mark onboarding or production complete.
 
@@ -19,7 +21,8 @@ description: Sequence hub and ecosystem work safely, recording what has actually
 - [ ] Validate clean local main and remote parity on the user's workstation; remote GitHub alone does not prove this.
 - [x] Record framework decision and explicit service boundaries.
 - [ ] Reconcile the API's finance implementation with its stale README; run guarded PostgreSQL persistence tests (latest scoped checkpoint 212 passed/662 skipped) and confirm live provider/worker evidence.
-- [ ] Audit actual deployed routes, sessions, payments and uvse-web's Django/FastAPI cutover, including contradictory documentation.
+- [x] Reconcile uvse-web's active backend ownership documentation to FastAPI and confirm Admin/Client business flows remain deferred.
+- [ ] Audit deployed Web routes, sessions and payments before any future Web launch or live routing; this is not a mobile-release blocker under the current mobile-only scope.
 - [ ] Decide private-doc audience, hosting, storage and data-retention policy.
 - [ ] Validate current role, consent, wallet and MFA requirements against tests.
 

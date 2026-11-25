@@ -5,7 +5,7 @@ description: Role of Next.js, Astro/Starlight, FastAPI, SurfaceKit and NativeKit
 
 > **Launch priority updated on 20 November:** the [mobile-only release decision](../readiness/mobile-only-launch-scope-2026-11-20.md) makes Expo Client/Admin + FastAPI critical; Next.js Control Center, Astro docs, Web Admin/Client parity and SurfaceKit host integration are **post-mobile** workstreams. Architectural recommendations below remain future design, not first-release blockers.
 
-> **20 November audit:** [Current architecture and six-repo ownership](../status/production-audit-2026-11-20.md). The uvse hub remains a separate documentation repository not yet cloned locally. FastAPI owns domain authority; Mobile consumes NativeKit alpha.8; Web currently has only shells and a health bridge. Reuse existing UI systems, prioritize function and security. The Control Center/Starlight/MCP remain planned and must not displace completing business operations.
+> **20 November source audit:** [Architecture and six-source-repository ownership](../status/production-audit-2026-11-20.md) is a dated product snapshot. At the 24 November migration baseline, the separate `uvse` coordination repository was the seventh sibling checkout under `/home/mianni/Projects/unduguvero`. FastAPI owns domain authority; Mobile consumes NativeKit alpha.8; Web's broader parity remains deferred. Reuse existing UI systems and prioritize function and security. The Control Center/Starlight/MCP remain planned and must not displace completing business operations.
 
 # Platform and framework architecture
 
@@ -13,7 +13,7 @@ description: Role of Next.js, Astro/Starlight, FastAPI, SurfaceKit and NativeKit
 
 The hub architecture remains **proposed**, while the reusable **UVSE SurfaceKit implementation is verified on its own main branch**. Use **Next.js App Router + React + TypeScript** for a heavily interactive, authenticated Control Center; **Astro + Starlight** for searchable versioned documents and training; **FastAPI** for authoritative domain operations; **SurfaceKit** for browser React UI; and **NativeKit** for Expo/React Native. These are **independent repositories**, not a unified Git monorepo.
 
-The SurfaceKit release-candidate acceptance lineage merged at [82f3ee2](https://github.com/miannilisso/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); latest GitHub main at the [18 November cross-repo audit](../status/workspace-main-audit-2026-11-18.md) is **f13b024** after more commits. The earlier clean Next/Vite and Astro/Starlight fixtures passed locally; affected latest-head tests, immutable package publication, uvse-web/Control Center adoption and a hosted Starlight site are unverified. UVSE production remains **NO-GO**.
+The SurfaceKit release-candidate acceptance lineage merged at [82f3ee2](https://github.com/unduguvero/uvse-surfacekit/commit/82f3ee2e75019e0969ac6ffa92da9cca422dc51e); latest GitHub main at the [18 November cross-repo audit](../status/workspace-main-audit-2026-11-18.md) is **f13b024** after more commits. The earlier clean Next/Vite and Astro/Starlight fixtures passed locally; affected latest-head tests, immutable package publication, uvse-web/Control Center adoption and a hosted Starlight site are unverified. UVSE production remains **NO-GO**.
 
 ## Framework responsibilities
 

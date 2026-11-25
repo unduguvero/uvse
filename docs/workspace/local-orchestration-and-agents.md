@@ -1,14 +1,14 @@
 # Undugu Vero local workspace orchestration — design contract
 
-**Local path assumed only after Codex verifies it:** ~/Projects/undugu-vero. There is no Git repository for the parent directory implied by these docs. The six active sibling code repositories are **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web**. Optional **uvse/** is the separate documentation/coordination repository, **not yet cloned locally** at the time of this document. Retired generic surfacekit and undugufcms are not workspace roots.
+**Current workspace root:** `/home/mianni/Projects/unduguvero`. The parent is not a Git repository. Seven sibling Git repositories are active: **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, and uvse**. The `uvse` repository is the documentation/coordination hub, not a deployed system. Retired generic surfacekit and undugufcms are not workspace roots.
 
-**Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all six repos available for review; prioritize verify-api, verify-api-pg, verify-mobile and verify-nativekit. Web, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
+**Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all seven repos available for review; prioritize verify-api, guarded verify-api-pg, verify-mobile and verify-nativekit. Web, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
 
 ## Parent directory proposal
 
-    undugu-vero/
+    unduguvero/
       Makefile                        # inspect and extend existing, never overwrite blindly
-      undugu-vero.code-workspace      # inspect existing name/content before editing
+      unduguvero.code-workspace       # existing multi-root workspace
       AGENTS.md                       # root cross-repo ownership and safety
       .agents/skills/                 # workspace-specific review/QA playbooks
       .code-review-graph/             # only if actual installed tool requires this; do not invent config
@@ -18,7 +18,7 @@
       uvse-nativekit/                 # independent Git repo, Node/pnpm
       uvse-surfacekit/                # independent Git repo, Node/pnpm
       uvse-web/                       # independent Git repo, Node/pnpm
-      uvse/                           # clone from GitHub if absent; docs and future hub
+      uvse/                           # documentation/coordination repository
 
 ## Verification before any root edit
 
@@ -64,8 +64,8 @@ Code-review-graph:
 
 ## Local-main confirmation (safe)
 
-    cd ~/Projects/undugu-vero
-    for repo in uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web; do
+    cd /home/mianni/Projects/unduguvero
+    for repo in uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web uvse; do
       printf '\n=== %s ===\n' "$repo"
       git -C "$repo" status -sb
       git -C "$repo" rev-parse --abbrev-ref HEAD
@@ -74,7 +74,7 @@ Code-review-graph:
       git -C "$repo" rev-list --left-right --count main...origin/main
     done
 
-A clean output and 0 0 divergence **after explicit fetch** establish parity. If a repo is ahead/behind, investigate; never reset or force-push. If uvse is absent, clone only after checking the destination path.
+A clean output and 0 0 divergence **after explicit fetch** establish parity. If a repo is ahead/behind, investigate; never reset or force-push. All seven repositories already have local checkouts; do not clone another copy.
 
 ## Safety and secrets
 

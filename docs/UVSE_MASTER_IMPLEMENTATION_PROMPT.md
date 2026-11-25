@@ -4,7 +4,7 @@
 
 > **Superseded as a Codex starting prompt on 20 November 2026.** Use the [six-repository production Codex prompt](UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md), [updated audit](status/production-audit-2026-11-20.md) and [production execution plan](delivery/production-execution-plan-2026-11-20.md). This original briefing is retained for historical Control Center/MCP design; it predates NativeKit alpha.8 and the newest 885-test PostgreSQL checkpoint.
 
-**Target:** miannilisso/uvse (not the discontinued uvse-docs repository)  
+**Target:** unduguvero/uvse (not the discontinued uvse-docs repository)
 **As of:** 18 November 2026  
 **Nature:** implementation brief for remaining work; not proof of deployed services. **Status as of the [eight-repository main audit](status/workspace-main-audit-2026-11-18.md): documentation-only checkpoint; NO-GO for UVSE production; no milestone scaffolding started.**
 
@@ -15,7 +15,7 @@ Build the **UVSE Engineering, Knowledge & Operations Hub**: a secure, platform-a
 ## Established baseline — do not redo
 
 1. The canonical coordination documentation now belongs under **uvse/docs/**; no Astro website is implied by Markdown alone.
-2. UVSE SurfaceKit is **already implemented** in miannilisso/uvse-surfacekit. PR #1 imported the reusable web component foundation; PR #2 added independent Astro/Starlight acceptance, dependency/legal review and tests. Accepted verification-lineage commit **82f3ee2e75019e0969ac6ffa92da9cca422dc51e**; current GitHub main is **f13b0243a6ded1871bb30a49f1ce987e7c0f28a6**, with additional post-merge test changes not rerun as part of this hub audit.
+2. UVSE SurfaceKit is **already implemented** in unduguvero/uvse-surfacekit. PR #1 imported the reusable web component foundation; PR #2 added independent Astro/Starlight acceptance, dependency/legal review and tests. Accepted verification-lineage commit **82f3ee2e75019e0969ac6ffa92da9cca422dc51e**; current GitHub main is **f13b0243a6ded1871bb30a49f1ce987e7c0f28a6**, with additional post-merge test changes not rerun as part of this hub audit.
 3. Its verified local results include 61 components, 12 patterns, 73 Storybook stories, 212 unit tests, 12 installed Next/Vite tests, 306 Storybook browser/accessibility tests, five Astro/Starlight checks, frozen-lockfile install, 89 production-license approvals and regenerated third-party notices. The user reported these results on 18 November 2026. GitHub Actions was not an acceptance gate because of account-level startup failures.
 4. **Not yet completed:** immutable release artifact with digest, actual uvse-web and Control Center host integration, remote CI, Control Center, Starlight documentation app, evidence/health services, MCP gateway, production signoff.
 5. The independent FastAPI `uvse-api` has IAM/onboarding, finance/ledger, audit/notifications code but its latest recorded release decision is **NO-GO** and latest scoped test result is **212 passed / 662 skipped** when the guarded Postgres URL is unset. `uvse-mobile` has completed NativeKit alpha.6 source cutover (58 routes, 2 app modules, 16 runtime modules, zero legacy visual imports) and 18 November local test, web-export and selected Samsung current-source QA, **not** production finance/provider/device acceptance. The `uvse-web` README still asserts older Django ownership; reconcile actual runtime before host integration. Read the [full main audit](status/workspace-main-audit-2026-11-18.md). **undugufcms is deprecated historical reference only**.

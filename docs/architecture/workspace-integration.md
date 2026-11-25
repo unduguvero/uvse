@@ -3,13 +3,13 @@ title: Multi-Repository Workspace Integration
 description: Integrate docs, control center, workspace Make targets and code-review-graph without forming a monorepo.
 ---
 
-> **Current six-repo local topology (20 November):** [Local workspace orchestration and agents](../workspace/local-orchestration-and-agents.md). Retain **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web**. Remove generic surfacekit and undugufcms from active VS Code roots. **uvse is a separate docs repo to clone** before adding it as an optional seventh local root. The illustrative older tree below is historical and must be reconciled, not copied verbatim.
+> **Current seven-repository topology (owner verified 24 November):** [Local workspace orchestration and agents](../workspace/local-orchestration-and-agents.md). Keep **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, and uvse** as independent sibling repositories under `/home/mianni/Projects/unduguvero`. Generic surfacekit and undugufcms are retired and must not be active roots. The planned apps and services shown below are not deployed systems.
 
 # Workspace integration, Makefile and code-review-graph
 
 ## Actual and planned workspace layout
 
-    ~/Projects/undugu-vero/
+    /home/mianni/Projects/unduguvero/
       uvse/                    # Docs baseline in docs/; apps/services are future
         docs/                  # Current canonical architecture and operations Markdown
         apps/control-center/   # PLANNED Next.js console
@@ -22,10 +22,9 @@ description: Integrate docs, control center, workspace Make targets and code-rev
       uvse-nativekit/          # Independent React Native UI package
       uvse-surfacekit/         # React web library, latest GitHub main f13b024 (earlier accepted 82f3ee2)
       uvse-design-tokens/      # Independent token foundation
-      undugufcms/              # Deprecated historical reference only
-      undugu-vero.code-workspace  # Local multi-root file, verify actual contents
+      unduguvero.code-workspace  # Local multi-root file
 
-Keep separate Git histories, locks, package managers, secrets and release pipelines. Do not run recursive cross-repository Git mutations without review. See the [18 November GitHub main audit and safe local parity commands](../status/workspace-main-audit-2026-11-18.md). The user reports all local repositories on main, but their local HEADs and cleanliness were not inspected; do not infer `main...origin/main` parity.
+Keep separate Git histories, locks, package managers, secrets and release pipelines. Do not run recursive cross-repository Git mutations without review. The owner verified all seven repositories were synchronized with `origin/main` at the 24 November migration baseline. Current local feature branches may contain later migration work; inspect exact HEADs and branch status before any integration.
 
 ## Sources of truth
 

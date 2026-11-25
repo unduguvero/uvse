@@ -36,7 +36,7 @@ Search, compare, annotate and audit actual screenshots, recordings, Playwright t
     id: ev_uuid
     kind: screenshot                   # or recording, log, ci_artifact, api_result
     capture_type: physical_device      # or browser_automated, manual, reference
-    repository: miannilisso/uvse-mobile
+    repository: unduguvero/uvse-mobile
     application: client
     screen_id: wallet-summary
     role: member

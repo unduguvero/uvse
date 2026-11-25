@@ -9,7 +9,7 @@ description: Define auditable gates and decisions across the independent UVSE re
 
 # Production Readiness Control Center
 
-**Status:** specification only; no Control Center application or readiness database has been deployed. **Authoritative UVSE production decision: NO-GO** ([uvse-api, 17 November](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md)). The [18 November multi-repo audit](../status/workspace-main-audit-2026-11-18.md) reconfirms unresolved P0 gates; it is not a new release approval.
+**Status:** specification only; no Control Center application or readiness database has been deployed. **Authoritative UVSE production decision: NO-GO** ([uvse-api, 17 November](https://github.com/unduguvero/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md)). The [18 November multi-repo audit](../status/workspace-main-audit-2026-11-18.md) reconfirms unresolved P0 gates; it is not a new release approval.
 
 ## Objective
 
@@ -58,7 +58,7 @@ CBO/Group wallets in KES. Eligible internal wallet transfers have 0 KES fee. Wit
     gate_id: finance-wallet-reconciliation
     workstream: finance
     owner: TBD
-    repository: miannilisso/uvse-api
+    repository: unduguvero/uvse-api
     environment: staging
     release_candidate: TBD
     status: unknown

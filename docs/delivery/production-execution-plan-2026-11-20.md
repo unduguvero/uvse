@@ -1,5 +1,7 @@
 # UVSE production completion — execution and acceptance plan
 
+> **Workspace migration update (25 November):** The owner-verified 24 November baseline has seven independent repositories under `/home/mianni/Projects/unduguvero`; repository transfer, ID/history preservation, dedicated GitHub identity and baseline synchronization are complete. Workspace setup steps below are superseded; do not reclone, reset, recreate persistent PostgreSQL data or rebuild the repaired API environment. This note does not change the mobile-only scope, product feature backlog or production NO-GO decision.
+
 > **Phase 1/6 KYC update (21 Nov):** Continue the existing [typed identity and optional KRA evidence milestone](../readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md). National ID/passport number and required identity evidence are submitted together. KRA PIN and certificate are optional as a pair for either route; if supplied, require the matching certificate and manual review in the official KRA PIN Checker. The merged API (`4746f4c`), Client/Admin mobile (`c8ce07c`) and scoped Studio review (`86cff35`) implementations include migration/contracts, private image/PDF intake, onboarding UI and FastAPI-backed private storage. Do not call KRA programmatically. See the dated verification update below for checks; full security and device acceptance remain before marking the milestone complete.
 
 > **Onboarding security extension:** The merged implementation provides [ID/passport image and PDF KYC with private Sanity review](../readiness/kyc-national-id-passport-upload-2026-11-20.md) under Phase 1/6. Verify PDF scanning/canonicalization, tenant/role denial, revocation and manual KRA review; never expose ID assets through ordinary Sanity CDN.
@@ -10,8 +12,8 @@
 
 ## Nonnegotiable execution rules
 
-- Six source repos remain independent: uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web. The separate uvse docs hub is checked out in a shared Codex worktree, not as a seventh sibling under `~/Projects/undugu-vero/`; preserve its branch and dirty/untracked work. Never include old generic surfacekit or undugufcms as active workspace roots.
-- Every checkout is reported on main. Codex must read actual local status and compare local/remote SHAs before changing anything. Preserve dirty/untracked work; use a **fresh short-lived feature branch per repo/task**, not commits directly to main or cross-repo speculative mega-merges.
+- The six application/library repositories and the uvse documentation hub are seven independent repositories. The hub is the seventh sibling checkout, not a running product service. Never include old generic surfacekit or undugufcms as active workspace roots.
+- The migration baseline was synchronized with origin/main. Current cleanup changes use focused feature branches; inspect exact local status and compare SHAs before integrating. Preserve dirty/untracked work; use reviewable repo-scoped changes, not cross-repo speculative mega-merges.
 - Audit all endpoints/SQL migrations/OpenAPI/UI journeys before implementing. Prefer completing existing partial flows over creating parallel modules. Do not introduce Django runtime.
 - No production provider transfers/payouts, credential changes, KYC uploads, deletes, destructive DB changes, admin bootstrap or migrations on unapproved targets. Disposable Postgres and fake providers are permitted with exact guardrails; live sandbox provider sessions need explicit operator/scope approval.
 - Real authority belongs to FastAPI and server-owned state; React/Next.js/Expo presentation must remain capability-gated and never authorize based only on visibility or local tokens.
@@ -35,11 +37,11 @@ The reusable E2E database remains intact at migration `0049`. Its local saved-ac
 
 ## Phase 0 — local topology and tooling baseline (required first)
 
-**Outcome:** six independent source roots and the existing separately versioned uvse docs hub, reproducible per-repo commands and evidence collection without touching business state. The current source baseline is recorded in the [20 November production audit](../status/production-audit-2026-11-20.md); continue from it and repair only demonstrably stale evidence without recloning or restarting the phase.
+**Outcome:** seven independent repositories, reproducible per-repo commands and evidence collection without touching business state. The [20 November production audit](../status/production-audit-2026-11-20.md) remains a dated product snapshot; the workspace migration baseline is newer. Continue from existing checkouts without recloning or restarting setup.
 
 1. Inspect sibling folders, Git status, upstream tracking, branch/main divergence, ignored local files, package pin, AGENTS, existing skills, root Makefile, VS Code multi-root workspace and code-review-graph install/index. Record SHA/status for each root; never reset.
-2. The uvse docs hub is already cloned as a sibling. Preserve its existing activation branch, edits and untracked implementation; do not clone another copy.
-3. Update parent **undugu-vero.code-workspace** to include six active repos and optional uvse; retain user launch settings and extensions. Do not add retired repos.
+2. The uvse docs hub is already the seventh sibling repository. Preserve its current work; do not clone another copy.
+3. The parent **unduguvero.code-workspace** includes all seven repos and retains user launch settings and extensions. Do not add retired repos.
 4. Update or introduce parent Makefile as **orchestrator only** (status, plan, graph, lint/typecheck/tests targeted per repo); never share one pnpm lock or uv environment across repos. Discover existing targets before appending. Add dry-run/help and explicit environment guards for dangerous commands.
 5. Update root AGENTS.md with ownership/secret/redaction/database/approval rules and skill pointers. Preserve repo AGENTS.md, including auto-generated Turborepo blocks. Add small focused skills for source-auditing, finance safety, API-contract compatibility, native-device acceptance, web-BFF security and release readiness.
 6. Integrate **code-review-graph** using detected installed commands, initially graph update and read-only impact analysis. Validate graph sources/edges, mark stale graph states, and avoid hook-driven repository mutations until proven safe.

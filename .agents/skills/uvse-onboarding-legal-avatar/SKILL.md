@@ -1,6 +1,6 @@
 # UVSE mobile onboarding + Sanity consent + profile avatar skill
 
-> **KYC number-and-certificate extension:** Read uvse/docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md. Validate National ID number with two-side evidence, individual KRA PIN as 11 characters with A prefix and one matching certificate PDF/image, passport number and policy-based KRA applicability. Model sensitive encrypted identifiers, document-set completeness, signed private reviewer access, PostgreSQL tests and Mobile two-audience QA; no unapproved KYC activation change.
+> **KYC number-and-certificate extension:** Read uvse/docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md and `kyc-national-id-passport-upload-2026-11-20.md`. Require a National ID number with National ID evidence, or a passport number with passport evidence. KRA PIN and certificate are optional as a pair for either route: accept neither, require both when either is supplied, and require an authorized reviewer to manually check the official KRA PIN Checker. Never call KRA programmatically. Encrypt identifiers/files, restrict owner/reviewer access, test negative access and audit behavior, and never make optional KYC a hidden activation condition.
 
 > **KYC-specific extension:** Read uvse/docs/readiness/kyc-national-id-passport-upload-2026-11-20.md. Enforce ID both-sides photo or one/two PDF rules, single passport photo/PDF, malformed-PDF security tests and secure backend-only or private Sanity Media Library reviewer workflow. KYC assets are not avatars; ordinary Sanity dataset CDN assets are never private by URL.
 
@@ -37,3 +37,10 @@ Use whenever touching invitation-based Client/Admin registration, legal document
 ## Exit evidence
 
 Record exact Sanity version/approval/source digest + FastAPI publication digest, actor/reason/effective time, API/migration/mobile SHA, consent evidence and audit, two mobile audiences, complete onboarding final state, photo upload/replace/remove, wrong-user/expired-session/size/EXIF cases, physical-device build metadata and remaining release blockers. Production remains NO-GO pending wider approvals.
+
+## Workspace execution baseline
+
+- Current independent checkouts are under `/home/mianni/Projects/unduguvero`. Use `gh-unduguvero` for authenticated GitHub CLI calls and verify the `unduguvero` account; use the configured `github-unduguvero` SSH identity for Git remotes.
+- Use Node.js 24.22.3 and pnpm 12.21.0 through `fnm exec --using=24.22.3 -- corepack pnpm ...`; keep the API on Python 3.13 with `uv`. Do not change global defaults.
+- Never reset or reseed reusable `uvse_e2e`; database checks there are read-only, and mutation tests use only the guarded disposable target. Keep private `_local` data out of Git and output.
+- Preserve mobile-only launch scope and NO-GO readiness until owner-approved evidence changes the decision.

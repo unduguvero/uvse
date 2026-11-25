@@ -4,19 +4,19 @@
 
 > **Historical snapshot (18 November 2026).** Superseded for current repo heads and API/Mobile tests by the [20 November six-repository production audit](production-audit-2026-11-20.md). Do not reuse older alpha.6 or 212-pass/662-skipped as current-state evidence; the 20 November Mobile record reports NativeKit alpha.8 and 885 API PostgreSQL tests passing in its separate local run. Overall production remains **NO-GO**.
 
-**Source of truth for this checkpoint:** [full eight-repository main-branch audit](workspace-main-audit-2026-11-18.md). **Production release decision: NO-GO** per [uvse-api](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) (recorded 17 November). This is a remote source-and-documentation review, not a new local test run or live deployment audit.
+**Source of truth for this checkpoint:** [full eight-repository main-branch audit](workspace-main-audit-2026-11-18.md). **Production release decision: NO-GO** per [uvse-api](https://github.com/unduguvero/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) (recorded 17 November). This is a remote source-and-documentation review, not a new local test run or live deployment audit.
 
 ## Repositories on GitHub main
 
 | Repository | Latest remote main SHA | Scope and release boundary |
 | --- | --- | --- |
-| [uvse](https://github.com/miannilisso/uvse) | b2e33ef0c8246b1f328141ca42a727d35e001c5e **before these documentation updates** | Only README/docs; Control Center, Starlight host, MCP, evidence DB, telemetry not created |
-| [uvse-api](https://github.com/miannilisso/uvse-api) | 01531377f6c0026e1cbd8316b28b764d859f9189 | FastAPI IAM/onboarding, finance/audit/notifications implementation; **production NO-GO** |
-| [uvse-web](https://github.com/miannilisso/uvse-web) | 204114a6d9f9d3bedbe1578041f7ecdff419fac6 | Next.js Admin/Client/Studio shells and diagnostic FastAPI health bridge; stale Django ownership prose |
-| [uvse-mobile](https://github.com/miannilisso/uvse-mobile) | f3e8829b227ddf90b589733f7d515ecfaa6788e6 | Expo Admin/Client; NativeKit source cutover complete; 18 November source/UI/device smoke, production QA still open |
-| [uvse-nativekit](https://github.com/miannilisso/uvse-nativekit) | 3d180730f6fdd3c8235bb984e901206502cbb515 | NativeKit 0.2.0-alpha.6 consumer verified; still pre-release |
-| [uvse-surfacekit](https://github.com/miannilisso/uvse-surfacekit) | f13b0243a6ded1871bb30a49f1ce987e7c0f28a6 | Browser UI library verified at earlier accepted commit; subsequent test adjustments, no immutable distribution or host acceptance |
-| [uvse-design-tokens](https://github.com/miannilisso/uvse-design-tokens) | 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee | Internal token foundation; consumer convergence still needs review |
+| [uvse](https://github.com/unduguvero/uvse) | b2e33ef0c8246b1f328141ca42a727d35e001c5e **before these documentation updates** | Only README/docs; Control Center, Starlight host, MCP, evidence DB, telemetry not created |
+| [uvse-api](https://github.com/unduguvero/uvse-api) | 01531377f6c0026e1cbd8316b28b764d859f9189 | FastAPI IAM/onboarding, finance/audit/notifications implementation; **production NO-GO** |
+| [uvse-web](https://github.com/unduguvero/uvse-web) | 204114a6d9f9d3bedbe1578041f7ecdff419fac6 | Next.js Admin/Client/Studio shells and diagnostic FastAPI health bridge; stale Django ownership prose |
+| [uvse-mobile](https://github.com/unduguvero/uvse-mobile) | f3e8829b227ddf90b589733f7d515ecfaa6788e6 | Expo Admin/Client; NativeKit source cutover complete; 18 November source/UI/device smoke, production QA still open |
+| [uvse-nativekit](https://github.com/unduguvero/uvse-nativekit) | 3d180730f6fdd3c8235bb984e901206502cbb515 | NativeKit 0.2.0-alpha.6 consumer verified; still pre-release |
+| [uvse-surfacekit](https://github.com/unduguvero/uvse-surfacekit) | f13b0243a6ded1871bb30a49f1ce987e7c0f28a6 | Browser UI library verified at earlier accepted commit; subsequent test adjustments, no immutable distribution or host acceptance |
+| [uvse-design-tokens](https://github.com/unduguvero/uvse-design-tokens) | 34bc989be190ee19b5ecb4434fa9f0d6a5c767ee | Internal token foundation; consumer convergence still needs review |
 | [undugufcms](https://github.com/miannilisso/undugufcms) | f7a75894be4cee5af13aa905bd059ba791878ff3 | Deprecated Django reference only |
 
 All eight GitHub default branches are `main`. The user reports their local checkouts are on `main`; local branches, worktree cleanliness and local-vs-remote equality were **not** inspected. See the report for commands to verify without discarding changes.
@@ -33,7 +33,7 @@ All eight GitHub default branches are `main`. The user reports their local check
 
 ## Release blockers and sequencing
 
-The current [API production no-go](https://github.com/miannilisso/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) blocks: Kenyan legal/privacy/custody review; hosting/TLS/secret manager; PostgreSQL backup/PITR and tested restore; Daraja/Resend sandbox operations; monitored workers, incident and support ownership; independent security review; dynamic audit/recipient coverage; scoped organization/role routes; guarded Postgres persistence verification; and mobile release-device signing/accessibility/role/provider validation.
+The current [API production no-go](https://github.com/unduguvero/uvse-api/blob/main/docs/implementation/uvse-production-go-no-go.md) blocks: Kenyan legal/privacy/custody review; hosting/TLS/secret manager; PostgreSQL backup/PITR and tested restore; Daraja/Resend sandbox operations; monitored workers, incident and support ownership; independent security review; dynamic audit/recipient coverage; scoped organization/role routes; guarded Postgres persistence verification; and mobile release-device signing/accessibility/role/provider validation.
 
 **Next step is documentation and local-main parity confirmation, not a new software milestone.** The full audit provides exact SHAs, local-safe commands, source links and required reconciliations. Keep the Starlight app, Control Center, health/evidence stores and MCP gateway as **planned**.
 
