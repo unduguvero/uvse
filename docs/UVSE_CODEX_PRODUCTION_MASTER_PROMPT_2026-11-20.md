@@ -65,6 +65,8 @@ After local clone or GitHub reading, inspect:
 - uvse/docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md **(mandatory Client/Admin onboarding, Sanity consent, profile avatar)**
 - uvse/docs/status/production-audit-2026-11-20.md
 - uvse/docs/status/feature-matrix-2026-11-20.md
+- uvse/docs/status/readiness-evidence-2026-11-25.json (structured status and evidence source)
+- uvse/tooling/workspace/readiness_report.py (validated text/Markdown renderer)
 - uvse/docs/delivery/production-execution-plan-2026-11-20.md
 - uvse/docs/workspace/local-orchestration-and-agents.md
 - uvse/docs/readiness/control-center.md
@@ -98,6 +100,12 @@ Do not assume source documentation is current. Verify conflicts against code and
 The owner-verified workspace baseline and completed seven-repository migration closeout are recorded in the [25 November migration report](reports/workspace-migration-completion-2026-11-24.md). Preserve all seven repositories independently, application code and readiness evidence, private `_local` data, the existing PostgreSQL volume and global tool defaults. Do not repeat the completed transfer, relocation, database restore, API virtual-environment recreation, graph registration or repository audits. Do not reclone, reset, clean, recreate the PostgreSQL volume or recreate the repaired API virtual environment.
 
 The report records merged migration PRs, final local-main synchronization, Node.js 24.22.3/pnpm 12.21.0 alignment where compatible, active configuration and source metadata updates, read-only E2E data inspection, local and hosted checks, both Android debug builds and no-wipe emulator smoke evidence. These results establish workspace readiness only. They do not accept onboarding, consent, avatars, optional KYC, finance, providers, security, operations or production release. Keep Client/Admin mobile-only as the first-launch scope and production **NO-GO** until their separate evidence and approvals are complete. Never force-push or infer product readiness from local builds.
+
+## Readiness reporting baseline — 25 November 2026
+
+Use the [structured readiness evidence ledger](status/readiness-evidence-2026-11-25.json) and `make readiness-report` as the permanent backlog/status mechanism. The initial ledger cites exact repository SHAs, migration application checks, the limited emulator smoke and read-only `uvse_e2e` preservation evidence. It separates implementation from acceptance, records 16 required mobile launch gates with zero production-released gates, and leaves pending, blocked, deferred and unverified work explicit. Web parity remains deferred. A rendered report is not an executed test or a GO decision.
+
+When evidence changes, update the ledger and consistently reconcile the production audit, feature matrix, implementation roadmap and this prompt. Record exact source SHA, test environment, skips, result and evidence reference. Keep optional KYC/avatar behavior and privacy rules intact. The renderer accepts GO only with complete production-release evidence for every required gate and distinct owner and independent-review approvals; the release owner still owns the decision.
 
 ## Implement in dependency order — finish features, not scaffolding theater
 
