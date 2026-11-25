@@ -124,7 +124,7 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
 
     decision = _mapping(ledger.get("decision"), "decision")
     decision_status = decision.get("status")
-    if decision_status not in {"GO", "NO-GO"}:
+    if not isinstance(decision_status, str) or decision_status not in {"GO", "NO-GO"}:
         raise ReadinessDataError("decision.status must be GO or NO-GO")
     _nonempty_string(decision.get("reason"), "decision.reason")
 
@@ -196,11 +196,11 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
         if not isinstance(gate.get("launch_gate"), bool):
             raise ReadinessDataError(f"gates[{index}].launch_gate must be a boolean")
         implementation = gate.get("implementation_status")
-        if implementation not in IMPLEMENTATION_STATUSES:
+        if not isinstance(implementation, str) or implementation not in IMPLEMENTATION_STATUSES:
             allowed = ", ".join(sorted(IMPLEMENTATION_STATUSES))
             raise ReadinessDataError(f"gates[{index}].implementation_status must be one of: {allowed}")
         acceptance = gate.get("acceptance_status")
-        if acceptance not in ACCEPTANCE_STATUSES:
+        if not isinstance(acceptance, str) or acceptance not in ACCEPTANCE_STATUSES:
             allowed = ", ".join(sorted(ACCEPTANCE_STATUSES))
             raise ReadinessDataError(f"gates[{index}].acceptance_status must be one of: {allowed}")
         _nonempty_string(gate.get("summary"), f"gates[{index}].summary")

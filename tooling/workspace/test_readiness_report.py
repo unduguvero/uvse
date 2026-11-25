@@ -142,6 +142,14 @@ class ReadinessReportTests(unittest.TestCase):
         data = load_readiness_data(DEFAULT_DATA, REPO_ROOT)
         self.assertEqual(data["decision"]["status"], "NO-GO")
 
+    def test_non_string_decision_status_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = minimal_ledger(root)
+            data["decision"]["status"] = []  # type: ignore[index]
+            with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
     def test_evidence_dated_after_snapshot_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -218,6 +226,22 @@ class ReadinessReportTests(unittest.TestCase):
             root = Path(temporary)
             data = minimal_ledger(root)
             data["gates"][0]["implementation_status"] = "done-ish"  # type: ignore[index]
+            with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
+    def test_non_string_implementation_status_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = minimal_ledger(root)
+            data["gates"][0]["implementation_status"] = {}  # type: ignore[index]
+            with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
+    def test_non_string_acceptance_status_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = minimal_ledger(root)
+            data["gates"][0]["acceptance_status"] = []  # type: ignore[index]
             with self.assertRaises(ReadinessDataError):
                 validate_readiness_data(data, root)
 
