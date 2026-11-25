@@ -16,6 +16,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA = REPO_ROOT / "docs/status/readiness-evidence-2026-11-25.json"
 SHA_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+ARTIFACT_DIGEST_PATTERN = re.compile(r"^sha256:[0-9a-f]{64}$")
 IMPLEMENTATION_STATUSES = {"planned", "partial", "implemented", "unknown", "deferred"}
 ACCEPTANCE_STATUSES = {
     "pending",
@@ -54,7 +55,7 @@ def _nonempty_string(value: Any, label: str) -> str:
     return value.strip()
 
 
-def _valid_date(value: Any, label: str) -> None:
+def _valid_date(value: Any, label: str) -> date:
     text = _nonempty_string(value, label)
     try:
         parsed = date.fromisoformat(text)
@@ -62,6 +63,7 @@ def _valid_date(value: Any, label: str) -> None:
         raise ReadinessDataError(f"{label} must use YYYY-MM-DD") from error
     if parsed.isoformat() != text:
         raise ReadinessDataError(f"{label} must use YYYY-MM-DD")
+    return parsed
 
 
 def _unique_ids(items: list[Any], label: str) -> set[str]:
@@ -117,7 +119,7 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
     ledger = _mapping(data, "readiness ledger")
     if ledger.get("schema_version") != 1:
         raise ReadinessDataError("schema_version must be 1")
-    _valid_date(ledger.get("as_of"), "as_of")
+    as_of = _valid_date(ledger.get("as_of"), "as_of")
     _nonempty_string(ledger.get("scope"), "scope")
 
     decision = _mapping(ledger.get("decision"), "decision")
@@ -151,7 +153,9 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
         record = _mapping(item, f"evidence[{index}]")
         evidence_id = _nonempty_string(record.get("id"), f"evidence[{index}].id")
         evidence_by_id[evidence_id] = record
-        _valid_date(record.get("date"), f"evidence[{index}].date")
+        evidence_date = _valid_date(record.get("date"), f"evidence[{index}].date")
+        if evidence_date > as_of:
+            raise ReadinessDataError(f"evidence[{index}].date must not follow readiness as_of")
         _nonempty_string(record.get("kind"), f"evidence[{index}].kind")
         _validate_document_path(record.get("document"), root, f"evidence[{index}].document")
         _nonempty_string(record.get("title"), f"evidence[{index}].title")
@@ -166,7 +170,19 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
                 raise ReadinessDataError(
                     f"evidence[{index}].repository_shas[{repository_name}] must be a full 40-character SHA"
                 )
-
+        if record.get("kind") == "production_release":
+            _nonempty_string(record.get("release_id"), f"evidence[{index}].release_id")
+            if not repository_shas:
+                raise ReadinessDataError(f"evidence[{index}].repository_shas must identify the released source")
+            artifact_digests = _mapping(record.get("artifact_digests"), f"evidence[{index}].artifact_digests")
+            if not artifact_digests:
+                raise ReadinessDataError(f"evidence[{index}].artifact_digests must not be empty")
+            for artifact_name, digest in artifact_digests.items():
+                _nonempty_string(artifact_name, f"evidence[{index}].artifact_digests key")
+                if not isinstance(digest, str) or not ARTIFACT_DIGEST_PATTERN.fullmatch(digest):
+                    raise ReadinessDataError(
+                        f"evidence[{index}].artifact_digests[{artifact_name}] must be a full sha256 digest"
+                    )
     gates = _list(ledger.get("gates"), "gates")
     if not gates:
         raise ReadinessDataError("gates must not be empty")
@@ -222,11 +238,14 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
         _nonempty_string(invariant, "invariants[]")
 
     if decision_status == "GO":
-        _validate_go_decision(decision, gates, evidence_by_id)
+        _validate_go_decision(decision, gates, evidence_by_id, as_of)
 
 
 def _validate_go_decision(
-    decision: dict[str, Any], gates: list[Any], evidence_by_id: dict[str, dict[str, Any]]
+    decision: dict[str, Any],
+    gates: list[Any],
+    evidence_by_id: dict[str, dict[str, Any]],
+    as_of: date,
 ) -> None:
     approval = _mapping(decision.get("approval"), "decision.approval")
     owner = _nonempty_string(approval.get("owner"), "decision.approval.owner")
@@ -235,14 +254,31 @@ def _validate_go_decision(
     )
     if owner.casefold() == reviewer.casefold():
         raise ReadinessDataError("GO requires an independent reviewer distinct from the release owner")
-    _valid_date(approval.get("approved_at"), "decision.approval.approved_at")
-    _valid_date(approval.get("reviewed_at"), "decision.approval.reviewed_at")
+    approved_at = _valid_date(approval.get("approved_at"), "decision.approval.approved_at")
+    reviewed_at = _valid_date(approval.get("reviewed_at"), "decision.approval.reviewed_at")
+    if approved_at > as_of or reviewed_at > as_of:
+        raise ReadinessDataError("GO approval dates must not follow readiness as_of")
+    release_id = _nonempty_string(approval.get("release_id"), "decision.approval.release_id")
     owner_evidence_id = _nonempty_string(approval.get("owner_evidence"), "decision.approval.owner_evidence")
     review_evidence_id = _nonempty_string(approval.get("review_evidence"), "decision.approval.review_evidence")
-    if evidence_by_id.get(owner_evidence_id, {}).get("kind") != "owner_approval":
+    owner_evidence = evidence_by_id.get(owner_evidence_id, {})
+    review_evidence = evidence_by_id.get(review_evidence_id, {})
+    if owner_evidence.get("kind") != "owner_approval":
         raise ReadinessDataError("GO requires evidence of kind owner_approval")
-    if evidence_by_id.get(review_evidence_id, {}).get("kind") != "independent_review":
+    if review_evidence.get("kind") != "independent_review":
         raise ReadinessDataError("GO requires evidence of kind independent_review")
+    approved_by = _nonempty_string(owner_evidence.get("approved_by"), "owner approval evidence approved_by")
+    reviewed_by = _nonempty_string(review_evidence.get("reviewed_by"), "independent review evidence reviewed_by")
+    if approved_by.casefold() != owner.casefold():
+        raise ReadinessDataError("GO owner approval evidence must name the release owner")
+    if reviewed_by.casefold() != reviewer.casefold():
+        raise ReadinessDataError("GO independent review evidence must name the independent reviewer")
+    if owner_evidence.get("release_id") != release_id or review_evidence.get("release_id") != release_id:
+        raise ReadinessDataError("GO owner approval and independent review must bind to the approved release_id")
+    if date.fromisoformat(owner_evidence["date"]) > approved_at:
+        raise ReadinessDataError("GO owner approval evidence date must not follow approved_at")
+    if date.fromisoformat(review_evidence["date"]) > reviewed_at:
+        raise ReadinessDataError("GO independent review evidence date must not follow reviewed_at")
 
     required_gates = [gate for gate in gates if gate["launch_gate"]]
     if not required_gates:
@@ -253,8 +289,18 @@ def _validate_go_decision(
         if gate["remaining_proof"]:
             raise ReadinessDataError(f"GO requires no remaining proof for launch gate: {gate['id']}")
         gate_evidence = [evidence_by_id[evidence_id] for evidence_id in gate["evidence"]]
-        if not any(item.get("kind") == "production_release" for item in gate_evidence):
+        release_evidence = [item for item in gate_evidence if item.get("kind") == "production_release"]
+        if not release_evidence:
             raise ReadinessDataError(f"GO requires production_release evidence for launch gate: {gate['id']}")
+        required_repositories = set(gate["owner_repositories"])
+        if not any(
+            item.get("release_id") == release_id
+            and required_repositories.issubset(item["repository_shas"])
+            for item in release_evidence
+        ):
+            raise ReadinessDataError(
+                f"GO requires release_id {release_id} with exact source SHAs for every owner repository: {gate['id']}"
+            )
 
 
 def load_readiness_data(path: Path, repo_root: Path) -> dict[str, Any]:
@@ -269,29 +315,37 @@ def load_readiness_data(path: Path, repo_root: Path) -> dict[str, Any]:
     return data
 
 
-def _relative_document_link(document: str) -> str:
-    """Link from the conventional generated location under docs/status/."""
-    return posixpath.relpath(document, "docs/status")
+def _relative_document_link(document: str, report_directory: str) -> str:
+    """Link to evidence from the generated report's repository-relative directory."""
+    return posixpath.relpath(document, report_directory)
 
 
 def _repository_sha_lines(repositories: list[dict[str, Any]]) -> list[str]:
     return [f"- {item['name']} ({item['branch']}): `{item['sha']}` — {item['role']}" for item in repositories]
 
 
-def _evidence_lines(data: dict[str, Any], refs: list[str], markdown: bool) -> list[str]:
+def _evidence_lines(
+    data: dict[str, Any], refs: list[str], markdown: bool, report_directory: str = "docs/status"
+) -> list[str]:
     evidence_by_id = {item["id"]: item for item in data["evidence"]}
     lines: list[str] = []
     for evidence_id in refs:
         item = evidence_by_id[evidence_id]
         document = item["document"]
         if markdown:
-            target = _relative_document_link(document)
+            target = _relative_document_link(document, report_directory)
             lines.append(f"- [{item['title']}]({target}) ({item['date']}): {item['summary']}")
         else:
             lines.append(f"- {item['title']} ({item['date']}): {item['summary']}")
             lines.append(f"  source: {document}")
         for repository, sha in item["repository_shas"].items():
             lines.append(f"  {repository} SHA: `{sha}`" if markdown else f"  {repository} SHA: {sha}")
+        if item.get("kind") == "production_release":
+            release_id = item["release_id"]
+            lines.append(f"  release ID: `{release_id}`" if markdown else f"  release ID: {release_id}")
+            for artifact, digest in item["artifact_digests"].items():
+                value = f"{artifact}: {digest}"
+                lines.append(f"  artifact SHA-256: `{value}`" if markdown else f"  artifact SHA-256: {value}")
     return lines
 
 
@@ -308,6 +362,16 @@ def _render_text(data: dict[str, Any]) -> str:
         "Report generation is not production acceptance.",
         "",
     ]
+    if data["decision"]["status"] == "GO":
+        approval = data["decision"]["approval"]
+        lines.extend(
+            [
+                f"Approved release ID: {approval['release_id']}",
+                f"Release owner approval: {approval['owner']} on {approval['approved_at']} (evidence {approval['owner_evidence']})",
+                f"Independent review: {approval['independent_reviewer']} on {approval['reviewed_at']} (evidence {approval['review_evidence']})",
+                "",
+            ]
+        )
     launch_gates = [gate for gate in data["gates"] if gate["launch_gate"]]
     counts = Counter(gate["acceptance_status"] for gate in launch_gates)
     released = counts.get("production_released", 0)
@@ -364,7 +428,7 @@ def _render_text(data: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _render_markdown(data: dict[str, Any]) -> str:
+def _render_markdown(data: dict[str, Any], report_directory: str) -> str:
     launch_gates = [gate for gate in data["gates"] if gate["launch_gate"]]
     counts = Counter(gate["acceptance_status"] for gate in launch_gates)
     lines = [
@@ -376,13 +440,27 @@ def _render_markdown(data: dict[str, Any]) -> str:
         "",
         "> Report generation is not production acceptance. This report repeats cited evidence; it does not execute acceptance tests or grant release approval.",
         "",
-        "## Required mobile launch gates",
-        "",
-        f"{len(launch_gates)} required gates; {counts.get('production_released', 0)} production-released; {len(launch_gates) - counts.get('production_released', 0)} remain open.",
-        "",
-        "| Gate | Implementation | Acceptance | Owner repositories | Evidence IDs |",
-        "| --- | --- | --- | --- | --- |",
     ]
+    if data["decision"]["status"] == "GO":
+        approval = data["decision"]["approval"]
+        lines.extend(
+            [
+                f"**Approved release ID:** `{approval['release_id']}`  ",
+                f"**Release owner approval:** {approval['owner']} on {approval['approved_at']} (evidence `{approval['owner_evidence']}`)  ",
+                f"**Independent review:** {approval['independent_reviewer']} on {approval['reviewed_at']} (evidence `{approval['review_evidence']}`)",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "## Required mobile launch gates",
+            "",
+            f"{len(launch_gates)} required gates; {counts.get('production_released', 0)} production-released; {len(launch_gates) - counts.get('production_released', 0)} remain open.",
+            "",
+            "| Gate | Implementation | Acceptance | Owner repositories | Evidence IDs |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+    )
     for gate in launch_gates:
         lines.append(
             f"| {gate['name']} | {gate['implementation_status']} | **{gate['acceptance_status']}** | {', '.join(gate['owner_repositories'])} | {', '.join(gate['evidence'])} |"
@@ -432,7 +510,14 @@ def _render_markdown(data: dict[str, Any]) -> str:
             "",
         ]
     )
-    lines.extend(_evidence_lines(data, [item["id"] for item in data["evidence"]], markdown=True))
+    lines.extend(
+        _evidence_lines(
+            data,
+            [item["id"] for item in data["evidence"]],
+            markdown=True,
+            report_directory=report_directory,
+        )
+    )
     lines.extend(["", "## Policy invariants", ""])
     lines.extend(f"- {item}" for item in data["invariants"])
     lines.extend(["", "## Source repository baseline", ""])
@@ -440,12 +525,28 @@ def _render_markdown(data: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_report(data: dict[str, Any], output_format: str) -> str:
+def render_report(
+    data: dict[str, Any],
+    output_format: str,
+    repo_root: Path = REPO_ROOT,
+    output_path: Path | None = None,
+) -> str:
     """Render the validated ledger as plain text or Markdown."""
     if output_format == "text":
         return _render_text(data)
     if output_format == "markdown":
-        return _render_markdown(data)
+        if output_path is None:
+            report_directory = "docs/status"
+        else:
+            resolved_root = repo_root.resolve()
+            resolved_parent = output_path.resolve(strict=False).parent
+            try:
+                report_directory = resolved_parent.relative_to(resolved_root).as_posix() or "."
+            except ValueError as error:
+                raise ReadinessDataError(
+                    "Markdown output must stay inside --repo-root so evidence links resolve"
+                ) from error
+        return _render_markdown(data, report_directory)
     raise ReadinessDataError("format must be text or markdown")
 
 
@@ -454,11 +555,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="JSON evidence ledger")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT, help="root for evidence document paths")
     parser.add_argument("--format", choices=("text", "markdown"), default="text")
-    parser.add_argument("--output", type=Path, help="write report to a file instead of stdout")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="write report to a file instead of stdout (Markdown output must stay inside --repo-root)",
+    )
     args = parser.parse_args(argv)
     try:
         data = load_readiness_data(args.data, args.repo_root)
-        report = render_report(data, args.format)
+        report = render_report(data, args.format, args.repo_root, args.output)
     except ReadinessDataError as error:
         print(f"readiness report error: {error}", file=sys.stderr)
         return 2

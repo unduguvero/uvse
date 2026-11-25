@@ -39,6 +39,7 @@ Do not restore the retired generic `surfacekit` root or deprecated `undugufcms` 
 - On documentation changes, update the status snapshot, feature matrix, roadmap and master implementation prompt consistently. Date new evidence, cite exact repository SHAs, distinguish local automated tests from live provider/production/device acceptance, and preserve the production **NO-GO** decision until owner-approved evidence closes every gate.
 - Maintain `uvse/docs/status/readiness-evidence-2026-11-25.json` as the structured readiness ledger and use the root `make readiness-report` command to render it. Assign owning repositories to each gate; keep implementation and acceptance status separate; retain pending, blocked, deferred and unverified states, exact evidence dates/SHAs and skipped-test notes.
 - A valid readiness report only confirms that the ledger rendered. Do not treat source presence, test reports, workspace migration checks, debug builds or screenshots as product or production acceptance. Keep migration and read-only `uvse_e2e` evidence outside product gates; keep Web parity deferred and KYC optional during activation.
+- For any future GO, require a shared release ID, SHA-256 artifact digest(s), and exact full SHAs for every gate's owner repositories; owner and independent-review records must name distinct people and bind to that same release ID. Evidence and approval dates must be no later than the ledger's `as_of`.
 
 ## Canonical workspace configuration
 

@@ -29,11 +29,11 @@
 
 ## Review focus
 
-- GO must fail closed without complete release evidence, a named owner, and independent review.
-- Missing/invalid evidence references and stale/malformed repository SHAs must not be silently accepted.
+- GO must fail closed without a shared release ID, SHA-256 artifact digest(s), full source SHAs for all gate owners, named owner and independent-review evidence bound to the same release ID, and dates no later than `as_of`.
+- Missing/invalid evidence references, future-dated evidence, and stale/malformed repository SHAs must not be silently accepted.
 - `pending`, `blocked`, `deferred`, and `unverified` must remain explicit in both outputs.
 - Optional KYC and optional avatar selection must not become mandatory activation requirements.
-- Deferred Web/hub work and migration/environment checks must not affect the mobile product gate count.
+- Markdown links must resolve from the actual output path; deferred Web/hub work and migration/environment checks must not affect the mobile product gate count.
 
 ## Tasks
 
@@ -49,7 +49,7 @@ Write tests first for loading the default ledger, rendering both formats, status
 
 **Files:** Create `tooling/workspace/readiness_report.py` and `docs/status/readiness-evidence-2026-11-25.json`.
 
-Implement only the contract pinned by Task 1. Validate required fields, allowed statuses, duplicate/missing IDs, known owning repositories, local evidence documents, 40-character repository SHAs, and the GO owner/independent-review/all-gates rule. Render the ledger decision without upgrading it. Support `--format text|markdown`, `--data`, and optional `--output`; default invocation prints text to stdout. Run focused tests after implementation.
+Implement only the contract pinned by Task 1. Validate required fields, allowed statuses, duplicate/missing IDs, known owning repositories, local evidence documents, 40-character repository SHAs, snapshot dates, and the GO release/artifact/owner/reviewer bindings. Render the ledger decision without upgrading it. Support `--format text|markdown`, `--data`, and optional `--output`; default invocation prints text to stdout. Markdown output must remain in the repository for links to resolve; stdout Markdown uses `docs/status/`. Run focused tests after implementation.
 
 ### Task 3: Readiness baseline accuracy
 

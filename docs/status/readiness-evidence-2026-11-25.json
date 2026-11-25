@@ -498,14 +498,13 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Workspace verification confirms local toolchain and configuration only; there is no production deployment, backup/PITR restore drill, incident/on-call or monitored-worker evidence.",
+      "summary": "Current launch evidence does not establish production deployment, a backup/PITR restore drill, incident/on-call support or monitored-worker operations.",
       "remaining_proof": [
         "Prove production-like deployment, least-privilege runtime and migration DB identities, secret handling, TLS and webhook controls.",
         "Complete an independently evidenced backup/restore drill, monitoring/SLO alert, incident exercise and staffed on-call/support process."
       ],
       "evidence": [
         "production-audit",
-        "workspace-migration",
         "production-execution-plan"
       ],
       "owner_repositories": [
