@@ -1,8 +1,23 @@
 # Undugu Vero local workspace orchestration — design contract
 
-**Current workspace root:** `/home/mianni/Projects/unduguvero`. The parent is not a Git repository. Seven sibling Git repositories are active: **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, and uvse**. The `uvse` repository is the documentation/coordination hub, not a deployed system. Retired generic surfacekit and undugufcms are not workspace roots.
+**Product workspace parent:** The parent is not a Git repository. Its seven independent repositories are **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, and uvse**. The separate eighth repository, `unduguvero-workspace`, is its sibling and owns parent configuration, orchestration, bootstrap and repository governance. The `uvse` repository is the documentation/coordination hub, not a deployed system. Retired generic surfacekit and undugufcms are not workspace roots.
 
 **Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all seven repos available for review; prioritize verify-api, guarded verify-api-pg, verify-mobile and verify-nativekit. Web, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
+
+## Canonical workspace management
+
+The sibling [`unduguvero-workspace`](https://github.com/unduguvero/unduguvero-workspace)
+repository is the sole canonical source for parent `AGENTS.md`, Makefile, VS Code
+workspace, shareable workspace skills, configuration manifest and restoration.
+Its `root-files/` directory is the source; `config/root-files-manifest.json` is
+the single allowlist used by parity and recovery commands. Parent Make targets
+delegate product documentation and readiness commands to this UVSE repository.
+
+UVSE retains `check_docs.py`, `test_check_docs.py`, `readiness_report.py`,
+`test_readiness_report.py`, the structured readiness ledger and all product
+readiness evidence. The readiness renderer still reports production NO-GO;
+workspace migration evidence is not product acceptance. Historical migration
+reports are retained as originally recorded.
 
 ## Parent directory proposal
 
@@ -20,6 +35,10 @@
       uvse-web/                       # independent Git repo, Node/pnpm
       uvse/                           # documentation/coordination repository
 
+Sibling to this directory:
+
+    unduguvero-workspace/              # independent management/configuration repository
+
 ## Verification before any root edit
 
 - Read the actual parent Makefile, VS Code workspace file, AGENTS.md, any CLAUDE.md/CODEX.md, .agents/skills, current scripts, Git status of all children and any hidden code-review-graph configuration. If missing, create the smallest documented replacement. Preserve all existing user logic and settings.
@@ -34,6 +53,11 @@
 | help | List available targets, purpose and side effects | Default target; no writes |
 | workspace-status | Print per-repo branch, dirty/untracked status, local and tracking SHA, ahead/behind, toolchain versions | Read-only, no implicit fetch if offline |
 | workspace-fetch | Fetch origin metadata per repo with user confirmation for network operations | Never auto pull/merge/reset |
+| workspace-config-check | Compare every manifest-approved parent file against management `root-files/` | Report paths only; no writes |
+| workspace-restore-check / apply | Check parity or restore missing allowlisted files | Apply never overwrites conflicts or enters product repositories |
+| workspace-audit-offline / fetch | Audit all eight repositories locally or with explicit ref fetch and live GitHub governance queries | Unavailable remote checks remain unknown; reports are private and sanitized |
+| workspace-isolation-check | Check all eight identities/remotes, `_local`, Compose/Docker resources, configuration-derived ports, graph registration/index SHAs, ADB and Gradle state | No database queries, service startup, process termination, device cleanup or Docker cleanup |
+| workspace-sync-check | Preflight clean main branches for fast-forward | No branch switches, reset, stash or merge of features |
 | graph-check | Probe code-review-graph install, index location and freshness | Fail with useful guidance if missing |
 | graph-update | Update code graph after source changes in selected repo/workspace | Never run automatic source edits |
 | graph-impact | Show changed files, callers, contracts and tests using graph tools (or documented grep fallback) | Read-only |
@@ -53,7 +77,7 @@ Each command must use the owning repo's pinned versions via corepack/uv, and mus
 
 Root AGENTS.md should establish: exact repo ownership, FastAPI as domain authority, NativeKit vs SurfaceKit boundary, private KYC/finance redaction, no production secrets, no unapproved customer-fund movement, disposable DB-only mutations, evidence provenance, small PRs, deprecation rules and no silent branch resets. **Repo-specific AGENTS.md wins for local technical details.** Do not delete auto-generated Turborepo agent rule blocks.
 
-Create focused skill playbooks for: workspace-audit, api-domain-contracts, finance-ledger-reconciliation, community-role-matrix, provider-callbacks, native-device-qa, web-session-security, code-review-graph-impact, production-release-gates. Each skill must define when to apply, prerequisites, owner, verification commands, output evidence and forbidden operations; do not install third-party skills blindly.
+The ten shareable root skills are sourced from management `root-files/.agents/skills/`; UVSE-specific skills remain under `.agents/skills/`. Keep these ownership boundaries and do not duplicate or install third-party skills blindly.
 
 Code-review-graph:
 1. Determine installed binary/MCP versions and supported repo inputs; inventory existing graph config.
@@ -64,7 +88,7 @@ Code-review-graph:
 
 ## Local-main confirmation (safe)
 
-    cd /home/mianni/Projects/unduguvero
+    cd <product-workspace-root>
     for repo in uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web uvse; do
       printf '\n=== %s ===\n' "$repo"
       git -C "$repo" status -sb
