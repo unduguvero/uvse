@@ -89,5 +89,6 @@ are historical and are superseded by the publication follow-up below.
   [UVSE PR #5](https://github.com/unduguvero/uvse/pull/5). GitHub reported no
   hosted checks when inspected; the local documentation checks passed.
 - Both PRs target `main` and remain open. No merge was performed. The remote
-  management default branch remains `feature/workspace-management-repository`;
-  it was left unchanged as a separate configuration decision.
+  management default branch was changed to `main` after owner authorization and
+  verified through the repository API; local `origin/HEAD` now points to
+  `origin/main`.
