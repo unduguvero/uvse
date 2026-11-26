@@ -1,7 +1,27 @@
 name: UVSE documentation CI
 
 on:
+  pull_request:
+    branches:
+      - develop
+      - staging
+      - main
+      - 'release/**'
+      - 'release-candidate/**'
+      - 'hotfix/**'
   push:
+    branches:
+      - develop
+      - staging
+      - main
+      - 'feat/**'
+      - 'feature/**'
+      - 'chore/**'
+      - 'fix/**'
+      - 'ci/**'
+      - 'release/**'
+      - 'release-candidate/**'
+      - 'hotfix/**'
   workflow_dispatch:
 
 permissions:
@@ -9,7 +29,7 @@ permissions:
 
 concurrency:
   group: uvse-docs-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: true
 
 jobs:
   docs-check-and-readiness-contracts:
