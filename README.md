@@ -4,13 +4,13 @@
 
 > **KYC evidence boundary:** [National ID and passport camera/gallery/PDF requirements](docs/readiness/kyc-national-id-passport-upload-2026-11-20.md). National ID accepts two side images, one PDF with both sides or two side-labeled PDFs; passport accepts one image/PDF. The current implementation uses encrypted FastAPI storage and a scoped Sanity Studio proxy; ordinary Sanity assets are not used. Verify denied access, revocation and audit behavior before acceptance.
 
-**Launch priority (20 November 2026): MOBILE-ONLY Client and Admin apps. Production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. The seven independent repositories are checked out as siblings under `/home/mianni/Projects/unduguvero`. The objective is to complete **approved Client/Admin mobile business, community, finance, security and operational workflows** backed by FastAPI; use existing NativeKit, and defer web Admin/Client parity, SurfaceKit host adoption, new Control Center and Starlight until after the mobile launch unless strictly required for backend/legal operations.
+**Launch priority (20 November 2026): MOBILE-ONLY Client and Admin apps. Production NO-GO.** This repository is the **documentation and engineering coordination hub**, not a deployed Control Center, Starlight site or MCP gateway. The seven product repositories remain independent checkouts under the product workspace. The objective is to complete **approved Client/Admin mobile business, community, finance, security and operational workflows** backed by FastAPI; use existing NativeKit, and defer web Admin/Client parity, SurfaceKit host adoption, new Control Center and Starlight until after the mobile launch unless strictly required for backend/legal operations.
 
 **Onboarding is launch-critical:** both Client/Admin require full invitation → Sanity-approved Privacy/Terms via FastAPI → explicit PostgreSQL consent → profile with **optional avatar upload** → optional KYC → TOTP/recovery/PIN → summary confirmation → activated session. See [Sanity consent + avatar specification](docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md). This integration is **not yet accepted end-to-end**.
 
 **Binding launch scope:** [Mobile-only Client/Admin release definition](docs/readiness/mobile-only-launch-scope-2026-11-20.md). Android is the immediate acceptance path; iOS must be accepted on-device if included, or explicitly excluded by release owner. Sanity/legal publishing may remain a narrow operational dependency; the web app is not a launch deliverable.
 
-## The seven independent repositories
+## The seven product-workspace repositories
 
 | Repository | Reference SHA | Responsibility and status |
 | --- | --- | --- |
@@ -23,6 +23,8 @@
 | [uvse](https://github.com/unduguvero/uvse) | [6965c56](https://github.com/unduguvero/uvse/commit/6965c56b33cc925733330c4af2f25f112d7f85a1) | 24 November migration base for the independent documentation and engineering coordination hub; not a deployed application or service. |
 
 The six application and library rows retain their 20 November audit SHAs for historical context. The `uvse` row records its 24 November migration base. Retired generic `surfacekit` and deprecated `undugufcms` are not workspace roots.
+
+The separate eighth repository, [`unduguvero-workspace`](https://github.com/unduguvero/unduguvero-workspace), owns the parent workspace configuration, orchestration, restoration, audit, synchronization and graph governance. It is a sibling of the product workspace, not a product folder or monorepo. Product documentation, implementation planning and release readiness remain owned here.
 
 ## Fresh evidence vs release status
 
@@ -42,16 +44,17 @@ The six application and library rows retain their 20 November audit SHAs for his
 | [Production execution plan](docs/delivery/production-execution-plan-2026-11-20.md) | Ordered phases 0–8, safe acceptance gates and release ownership |
 | [Codex master implementation prompt](docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md) | Copy/use locally in Codex to start with actual workspace/graph/tooling audit and implement vertical features |
 | [Root workspace tooling guidance](docs/workspace/local-orchestration-and-agents.md) | Makefile, VS Code workspace, code-review-graph, AGENTS and skill design |
-| [Workspace templates](tooling/workspace/README.md) | Safe Makefile example, VS Code multi-root and root AGENTS starter |
-| [Agent skills](.agents/skills/) | Workspace audit, financial safety and production gate playbooks |
+| [Workspace management](https://github.com/unduguvero/unduguvero-workspace) | Canonical parent files, workspace commands, restoration and repository governance |
+| [Workspace tooling ownership](docs/workspace/workspace-management-ownership-2026-11-26.md) | Ownership boundaries and preserved UVSE documentation/readiness responsibilities |
+| [UVSE agent skills](.agents/skills/) | Product-domain, financial safety and production gate playbooks; shareable workspace skills are owned by the management repository |
 | [Readiness Control Center requirements](docs/readiness/control-center.md) | Designed dashboard/release evidence, not currently deployed |
 | [Original docs index](docs/README.md) | Architecture, MCP, training, knowledge, evidence and historical snapshots |
 
 ## Workspace location
 
-The current workspace root is `/home/mianni/Projects/unduguvero`. It contains seven separate Git repositories and the existing shared `_local` symlink. Migration and toolchain cleanup operate on these checkouts; do not clone, reset or recreate them.
+The product workspace parent contains seven separate Git repositories and the existing shared `_local` symlink. The management checkout is its sibling. Migration and toolchain cleanup operate on these checkouts; do not clone, reset or recreate them.
 
-Run `make workspace-doctor`, `make auth-check`, and `make workspace-config-check` from the workspace root to verify local pins, the dedicated GitHub identity, and parent/template parity. The canonical parent configuration templates are under `tooling/workspace/`.
+Run `make workspace-doctor`, `make auth-check`, and `make workspace-config-check` from the workspace root to verify local pins, the dedicated GitHub identity, and parent/config-manifest parity. Canonical parent files and their single allowlist live in the sibling `unduguvero-workspace` repository. The `docs-check` and `readiness-report` implementations and evidence remain in this repository.
 
 ## Engineering and safety boundaries
 

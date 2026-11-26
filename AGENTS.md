@@ -6,7 +6,7 @@
 
 **Scope:** This repository is the independent UVSE engineering documentation/coordination hub. Do not mistake its docs for a running Control Center, Starlight site, MCP gateway or production system.
 
-- Keep six active source repositories independent; uvse itself is an optional seventh local sibling when cloned. Do not restore old generic surfacekit or deprecated Django repo to the active workspace.
+- Keep six active source repositories independent; `uvse` is the seventh product-workspace repository. `unduguvero-workspace` is the separate eighth management repository and canonical authority for parent configuration, orchestration, bootstrap and repository governance. Do not restore old generic surfacekit or deprecated Django repo to the active product workspace.
 - For actual code changes, read the owning repo's AGENTS.md and current source. Preserve role/scope, data ownership and exact test evidence.
 - **Launch-critical first feature:** full invited Client/Admin onboarding, current **Sanity-approved** Privacy/Terms publication into FastAPI, separate PostgreSQL consent evidence, optional private own-profile avatar in onboarding and Settings, TOTP/recovery/PIN and explicit final activation. See docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md. Do not use public Sanity for user avatars or duplicate authoritative consent.
 - The **first production launch is MOBILE-ONLY**: Client and Admin Expo apps, FastAPI, database, providers, workers and security/operations. See docs/readiness/mobile-only-launch-scope-2026-11-20.md. Web feature parity, SurfaceKit host adoption, Control Center, Starlight and MCP are deferred; never mark them blocking unless an actual essential legal/backend dependency is demonstrated.
@@ -17,13 +17,13 @@
 - For any future GO, require a shared release ID, SHA-256 artifact digest(s), and exact full SHAs for every gate's owner repositories; owner and independent-review records must name distinct people and bind to that same release ID. Evidence and approval dates must be no later than the ledger's `as_of`.
 - Never commit credentials, full callback URLs, production ledger/KYC/member data, private images or secrets. Reference evidence through controlled locations and redact.
 - Only modify external repos or parent workspace when the user explicitly authorizes work there; never silently clone, reset, merge, deploy or modify production.
-- When cloned locally, apply the root Makefile/workspace/agent templates only after inspecting existing parent files; templates in tooling/workspace are not an automatic installer.
+- Parent `AGENTS.md`, Makefile, VS Code workspace, shareable workspace skills and restoration manifest are maintained only in the sibling `unduguvero-workspace` repository under `root-files/`. Inspect local files before synchronization; do not recreate canonical parent templates in UVSE. Workspace management does not own product documentation, production planning or readiness evidence.
 
 Read docs/status/production-audit-2026-11-20.md and docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md before starting new milestones.
 
 ## Local workspace execution
 
-- This coordination hub is one of seven independent checkouts under `/home/mianni/Projects/unduguvero`; source ownership remains in each owning repository. Shared local runtime storage is the ignored `_local` symlink.
+- This coordination hub is one of seven independent checkouts under the product workspace; source ownership remains in each owning repository. Shared local runtime storage is the ignored `_local` symlink.
 - Use `gh-unduguvero` for authenticated GitHub CLI operations and verify the `unduguvero` account; Git remotes use SSH identity `github-unduguvero`. Never use bare `gh` for workspace operations.
 - JavaScript repositories pin Node.js 24.22.3 and pnpm 12.21.0 unless their manifests document an exception. Use `fnm exec --using=24.22.3 -- corepack pnpm ...`; preserve global workstation defaults. The API uses Python 3.13 and `uv`.
 - Never reset or reseed reusable `uvse_e2e`; inspect it only through read-only queries. Use the guarded disposable database for persistence tests. Keep credentials and `_local` runtime/evidence out of Git and command output.
