@@ -60,8 +60,9 @@ Verified on 26 November 2026:
   feature branches and reported the other six repositories ready; it changed
   no branch or file.
 
-The online audit wrote private text and JSON reports with mode `0600` under
-`~/.local/state/unduguvero` (UTC report stamp `20261125T235320Z`): 82 passed,
+The pre-publication online audit wrote private text and JSON reports with mode
+`0600` under `~/.local/state/unduguvero` (UTC report stamp
+`20261125T235320Z`): 82 passed,
 3 failed, 20 unknown and 0 skipped. The failures are the expected dirty UVSE
 and management worktrees plus the management GitHub repository's current
 default branch (`feature/workspace-management-repository`, where the audit
@@ -70,11 +71,23 @@ exact-main workflow results for three repositories, remain unknown; the audit
 does not count unavailable data as a pass. The management repository also has
 no local `main` branch. No remote settings were changed.
 
-At verification, UVSE was on `chore/workspace-management-ownership` at
+At the pre-publication audit snapshot, UVSE was on
+`chore/workspace-management-ownership` at
 `b032394158b71bfe899b567c54d418719c7c4f43`; management was on
 `feature/workspace-management-repository` at
-`102cb1387ce12f3cc5deaf84b01f264192263a3c`. Changes remain local and
-uncommitted. Management PR #1 is open against `main`; it does not contain these
-new local edits yet. Its published `validate` check passed, while the review
-decision is unknown; these local edits have no hosted CI result. UVSE has no
-open PR for this transition. No changes were published or merged.
+`102cb1387ce12f3cc5deaf84b01f264192263a3c`. Those working-tree and PR findings
+are historical and are superseded by the publication follow-up below.
+
+## Publication follow-up (26 November 2026)
+
+- Management commit `a6fcb408c02ee2c9451b663a7ea131852ca52ed8` was pushed to
+  the existing feature branch and is included in
+  [management PR #1](https://github.com/unduguvero/unduguvero-workspace/pull/1).
+  Its `validate` check passed for this implementation commit.
+- UVSE commit `da23969411fe49de047ec24b35ea1c6ab27c89c8` was pushed to
+  `chore/workspace-management-ownership` and is included in
+  [UVSE PR #5](https://github.com/unduguvero/uvse/pull/5). GitHub reported no
+  hosted checks when inspected; the local documentation checks passed.
+- Both PRs target `main` and remain open. No merge was performed. The remote
+  management default branch remains `feature/workspace-management-repository`;
+  it was left unchanged as a separate configuration decision.
