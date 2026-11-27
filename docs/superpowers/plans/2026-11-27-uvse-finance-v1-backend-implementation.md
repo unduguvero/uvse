@@ -77,14 +77,28 @@ Add a versioned immutable Branch policy record for the independent optional KYC 
 
 **Task 5 findings:** API commit `191a871e26719af9db7d73f5b8fe2bff2265731d` adds a migration-free, read-only aggregate query grouped by validated job type, including pending/due/retrying/dead-letter counts, active/expired lease counts, overdue enabled schedules and oldest due/heartbeat/expired-lease/schedule ages. The legacy monitor emits JSON aggregates and labels its health scope as contribution/email workers; durable metrics do not affect health status. TDD produced the expected initial import failure, then `tests/test_worker_monitoring.py` plus the existing read-only monitor integration passed **3 PostgreSQL tests** on the disposable database. Ruff, format (427 files), mypy (228 source files), pyright (0 diagnostics), architecture and diff checks passed. No alert thresholds, operator controls, deployed workers, product handlers or migration were added.
 
-## Task 6: P2 wallet and provider flows
+## Task 6: P1 fenced durable handler execution
+
+**Authority:** `docs/finance/operations/DURABLE_WORKERS.md`, the P1 backlog, existing transactional audit/ledger/outbox services and durable lease contract.
+
+1. Write PostgreSQL tests first for a stale lease being rejected before the handler, a lease expiring during a handler, and handler exception rollback.
+2. Execute only after locking and validating the current lease generation/owner/token; recheck lease validity after the handler and before completion.
+3. Require the handler to run with the caller-owned transaction, return only an optional typed result reference, and use existing audit, ledger and outbox helpers in that same transaction. Isolate handler changes in a savepoint so failures cannot be caught and committed with partial financial effects.
+4. Keep external network calls out of the transaction; provider intent/dispatch/reconciliation stays in separate jobs and outbox stages. This task does not register product handlers or deploy workers.
+5. Test journal, audit, outbox and job completion rollback/commit together on disposable PostgreSQL; rerun durable-job concurrency tests and API static/architecture checks.
+
+**Expected:** stale or expiring generations produce no domain effect; successful handlers persist effect/audit/outbox/result/completion atomically; handler exceptions leave the job leased and all handler writes rolled back even if the caller handles the exception.
+
+**Task 6 findings:** API commit `29590e6f55c1cecb416d537ba733b384d55944ef` adds `execute_job`. It locks and checks the lease generation/owner/token before handler invocation, rechecks the database clock before completion and wraps handler writes in a savepoint. The test deliberately catches a simulated handler crash inside the caller's outer transaction and verifies no journal, audit or outbox records escape. A second test advances the injected clock past the lease during the handler and verifies every effect is rolled back. `tests/test_durable_job_execution.py`, `tests/test_durable_jobs.py`, `tests/test_worker_monitoring.py` and existing monitor integration passed **22 PostgreSQL tests**; static/architecture checks passed. Handlers must remain database-only; product registration, actual event triggers and deployed workers are out of scope.
+
+## Task 7: P2 wallet and provider flows
 
 Implement approved baseline wallet policies, verified destinations, restriction and limit checks, request holds, dispute/reversal and external statement reconciliation; keep unapproved values and live provider behavior disabled. Use focused unit tests before API/PostgreSQL concurrency tests. Do not start until Task 1 and P1 verification pass.
 
-## Tasks 7–13: P3–P9 backend domains
+## Tasks 8–14: P3–P9 backend domains
 
 Execute the corresponding P3–P9 sections in `docs/finance/implementation/UVSE_FINANCE_IMPLEMENTATION_BACKLOG.md` in dependency order. Each phase is a separate task with tests-first implementation, migration/rollback and PostgreSQL verification where applicable, matrix/readiness update and explicit exit evidence. Do not begin P10 until P9 is accepted.
 
 ## Current checkpoint
 
-P0 source audit is complete at local `uvse-api` main `a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4`; all 97 IDs are traced. P1 reference-job and schedule foundation is locally committed as `1a60f44` and `0689420`; Foundation general-wallet support is committed as `582a375d22caea227a8e24687cc8d0289cee6624`; Branch-scoped eligibility policy foundation is committed as `188eeb353bd2a0ca95329fba73d0b593d7e45e48`; read-only durable queue/schedule monitoring is committed as `191a871e26719af9db7d73f5b8fe2bff2265731d`. The combined finance eligibility, ledger, migration, ownership and registry checks passed 57 PostgreSQL tests; the new monitor slice passed 3 focused PostgreSQL tests and current static/architecture checks. Notice delivery, Branch Admin API authorization, member snapshots, enforcement, product integration, durable worker deployment/alert policy and product-account taxonomy remain open. P2–P9 implementation and acceptance remain open; production is NO-GO.
+P0 source audit is complete at local `uvse-api` main `a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4`; all 97 IDs are traced. P1 reference-job and schedule foundation is locally committed as `1a60f44` and `0689420`; Foundation general-wallet support is committed as `582a375d22caea227a8e24687cc8d0289cee6624`; Branch-scoped eligibility policy foundation is committed as `188eeb353bd2a0ca95329fba73d0b593d7e45e48`; read-only durable queue/schedule monitoring is committed as `191a871e26719af9db7d73f5b8fe2bff2265731d`; fenced transactional job execution is committed as `29590e6f55c1cecb416d537ba733b384d55944ef`. The combined finance eligibility, ledger, migration, ownership and registry checks passed 57 PostgreSQL tests; the new durable-job/effect/monitoring tests passed 22 PostgreSQL tests and current static/architecture checks pass. Product handler registration, notice delivery, Branch Admin API authorization, member snapshots, enforcement, durable worker deployment/alert policy and product-account taxonomy remain open. P2–P9 implementation and acceptance remain open; production is NO-GO.
