@@ -13,7 +13,6 @@ Every task below keeps the linked 97-decision IDs in [DECISION_TRACEABILITY_MATR
 - [x] Update structured readiness evidence, renderer output, and finance production gates without changing NO-GO.
 - [x] Verify disposable PostgreSQL availability/guard before persistence tests; never target reusable `uvse_e2e`.
 - [x] Resolve the repository-worktree bootstrap prerequisite: root `/.worktrees/` rules verified on all 17 audited repositories' fetched `develop`, `main` and `staging` refs; P0/lifecycle PRs are merged; `git check-ignore` accepted both SurfaceKit `develop` bases and temporary verification worktrees were removed.
-- [x] Resolve the repository-worktree bootstrap prerequisite: root `/.worktrees/` rules verified on all 17 audited repositories' fetched `develop`, `main` and `staging` refs; P0/lifecycle PRs are merged; `git check-ignore` accepted both SurfaceKit `develop` bases and temporary verification worktrees were removed.
 
 ## P1 — foundations
 
