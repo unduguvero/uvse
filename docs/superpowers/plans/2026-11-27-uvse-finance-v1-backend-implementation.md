@@ -61,14 +61,30 @@ Implement the approved Foundation operational wallet using the existing organiza
 
 Add a versioned immutable Branch policy record for the independent optional KYC and activation-fee requirements, with no enabled production default and no hard-coded grace duration. Record the notified effective date and derive the enforcement effective date from the configured duration. Add scoped policy service tests for all toggle combinations, scheduled effectiveness, branch isolation, audit evidence and immutability. Do not enforce restrictions or create the activation-fee workflow in this slice; those require the P3 operation matrix, notices, membership snapshots and obligation integration.
 
-## Task 5: P2 wallet and provider flows
+## Task 5: P1 durable-worker operational snapshot
+
+**Authority:** `docs/finance/operations/DURABLE_WORKERS.md`, the P1 backlog, API job ownership and read-only monitoring contract.
+
+1. Write PostgreSQL tests first for pending/due/retrying/dead-letter queue counts by job type, active and expired leases, oldest due age, expired-lease age, enabled overdue schedules and oldest schedule lag.
+2. Ensure the snapshot excludes subject IDs, dedupe keys, correlation IDs, result references, worker identifiers, payloads and error details; only validated job-type labels and aggregate metrics may be returned.
+3. Use one caller-supplied database-clock value for the aggregate query; keep it read-only and migration-free. Integrate the metrics into the existing worker-monitor CLI without claiming durable workers are deployed or marking the queue healthy.
+4. Do not add alert thresholds, operator mutation controls, worker processes, scheduling changes or product handlers in this task; those require separately scoped policy and integration work.
+5. Run the new disposable-PostgreSQL tests, existing monitoring coverage, API static/architecture checks and `git diff --check`; update worker backlog/matrix/readiness with the exact limits of this snapshot.
+
+**Expected:** metrics are deterministic against an injected clock, future jobs/schedules do not appear due, expired leases and overdue schedules are visible, and CLI output contains no member or job-level identifiers.
+
+**Ruling (2026-11-27):** insert this P1 slice before P2 because the approved implementation backlog still requires worker health/queue-depth/lag/dead-letter visibility, while the existing monitoring CLI covers only legacy reminder/email work. Keep this slice read-only and threshold-free because no durable-worker alert thresholds or operational control policy is approved. Cost if wrong: this adds one focused task before wallet/provider work, but avoids treating a persisted queue as monitored or deployed.
+
+**Task 5 findings:** API commit `191a871e26719af9db7d73f5b8fe2bff2265731d` adds a migration-free, read-only aggregate query grouped by validated job type, including pending/due/retrying/dead-letter counts, active/expired lease counts, overdue enabled schedules and oldest due/heartbeat/expired-lease/schedule ages. The legacy monitor emits JSON aggregates and labels its health scope as contribution/email workers; durable metrics do not affect health status. TDD produced the expected initial import failure, then `tests/test_worker_monitoring.py` plus the existing read-only monitor integration passed **3 PostgreSQL tests** on the disposable database. Ruff, format (427 files), mypy (228 source files), pyright (0 diagnostics), architecture and diff checks passed. No alert thresholds, operator controls, deployed workers, product handlers or migration were added.
+
+## Task 6: P2 wallet and provider flows
 
 Implement approved baseline wallet policies, verified destinations, restriction and limit checks, request holds, dispute/reversal and external statement reconciliation; keep unapproved values and live provider behavior disabled. Use focused unit tests before API/PostgreSQL concurrency tests. Do not start until Task 1 and P1 verification pass.
 
-## Tasks 6–12: P3–P9 backend domains
+## Tasks 7–13: P3–P9 backend domains
 
 Execute the corresponding P3–P9 sections in `docs/finance/implementation/UVSE_FINANCE_IMPLEMENTATION_BACKLOG.md` in dependency order. Each phase is a separate task with tests-first implementation, migration/rollback and PostgreSQL verification where applicable, matrix/readiness update and explicit exit evidence. Do not begin P10 until P9 is accepted.
 
 ## Current checkpoint
 
-P0 source audit is complete at local `uvse-api` main `a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4`; all 97 IDs are traced. P1 reference-job and schedule foundation is locally committed as `1a60f44` and `0689420`; Foundation general-wallet support is committed as `582a375d22caea227a8e24687cc8d0289cee6624`; Branch-scoped eligibility policy foundation is committed as `188eeb353bd2a0ca95329fba73d0b593d7e45e48`. The combined finance eligibility, ledger, migration, ownership and registry checks passed 57 PostgreSQL tests; static/architecture checks passed. Notice delivery, Branch Admin API authorization, member snapshots, enforcement, worker monitoring, product integration and product-account taxonomy remain open. P2–P9 implementation and acceptance remain open; production is NO-GO.
+P0 source audit is complete at local `uvse-api` main `a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4`; all 97 IDs are traced. P1 reference-job and schedule foundation is locally committed as `1a60f44` and `0689420`; Foundation general-wallet support is committed as `582a375d22caea227a8e24687cc8d0289cee6624`; Branch-scoped eligibility policy foundation is committed as `188eeb353bd2a0ca95329fba73d0b593d7e45e48`; read-only durable queue/schedule monitoring is committed as `191a871e26719af9db7d73f5b8fe2bff2265731d`. The combined finance eligibility, ledger, migration, ownership and registry checks passed 57 PostgreSQL tests; the new monitor slice passed 3 focused PostgreSQL tests and current static/architecture checks. Notice delivery, Branch Admin API authorization, member snapshots, enforcement, product integration, durable worker deployment/alert policy and product-account taxonomy remain open. P2–P9 implementation and acceptance remain open; production is NO-GO.
