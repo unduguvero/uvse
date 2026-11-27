@@ -1,6 +1,6 @@
 # UVSE Finance v1.0 backend implementation backlog
 
-**Baseline:** 2026-11-27 · **Authority:** `docs/finance/` · **Overall status:** P0 complete; P1 in progress; P2–P9 not accepted
+**Baseline:** 2026-11-27 · **Authority:** `docs/finance/` · **Overall status:** P0 complete; P1 in progress; P2 in progress; P2–P9 not accepted
 
 Every task below keeps the linked 97-decision IDs in [DECISION_TRACEABILITY_MATRIX.md](DECISION_TRACEABILITY_MATRIX.md). “Done” requires current-head code evidence, focused tests, PostgreSQL/migration evidence when persistence changes, and updated readiness. A disabled product still needs its sandbox domain, API, authorization and negative activation tests; “disabled” alone is not implementation completion.
 
@@ -32,9 +32,10 @@ Every task below keeps the linked 97-decision IDs in [DECISION_TRACEABILITY_MATR
 ## P2 — wallet and provider flows
 
 - [x] Preserve the migration-seeded published baseline withdrawal fee: KES 0 through KES 200 inclusive; 2% of the full payout above KES 200, on top. Migration and quote-path tests verify the approved values (B01).
+- [x] Support member-initiated transfers by exact recipient lookup to active member wallets and Branch/CBO/Group wallets across the same Foundation, with same-Foundation revalidation at quote and posting, zero fee, and split allocation coverage. Keep the browseable member directory CBO-scoped and retain organization-source/Branch Admin authorization scopes; API commit `8c989d6`, `tests/test_signup_http.py` passed 59 PostgreSQL HTTP tests. This implements the member-source slice of B04; B04 remains partial.
 - [ ] Record provider charges separately from platform fee revenue when approved provider values exist; the current quote contract forces provider charge to zero (B02).
 - [ ] Add verified destination records; enforce product/risk/status per-transaction, daily and monthly limits without inventing production numbers (B05–B06).
-- [ ] Implement source/destination restrictions and same-Foundation transfer eligibility; retain existing transfer holds and approval evidence (A01–A03, B04, C01–C03).
+- [ ] Complete the source/destination operation restriction matrix for outstanding requirements and restricted wallets; preserve request holds and approval evidence and test independent approval boundaries (A01–A03, C01–C03).
 - [ ] Match provider statements/status callbacks to intents, journal, fees and corrections; require independent correction approval and leave ambiguous provider outcomes held for reconciliation (B07, K03).
 - [ ] Add governed dispute and compensating reversal for eligible internal transfers, respecting available funds and rights (B07).
 
