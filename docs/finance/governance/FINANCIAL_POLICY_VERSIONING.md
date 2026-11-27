@@ -1,0 +1,5 @@
+# Policy versioning and governance
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Represent global default, Foundation policy, Branch override and approved Group product rules explicitly; resolve precedence by policy type, not blanket inheritance. Group changes to contribution amount, penalty and rotation rules require executive proposal/group confirmation, effective next round. Foundation subscription policy versioned. Branch activation/KYC flags independent with notified effective dates and configurable grace. Amount/risk approval thresholds Foundation/Branch. Record version, creator, approver, effective date, scope, rationale and previous version. Snapshot obligations, schedules, fees, consent, participant sets and approval requirements at the appropriate commitment boundary; current security/compliance checks still apply. Do not retroactively alter active commitments. Change proposal → review → decision → scheduled effect → notice → audit. Test future-dated changes, concurrent versions, scope isolation, historical reporting and rollback through new version. Unapproved defaults cannot activate real-money products.

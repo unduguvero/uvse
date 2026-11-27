@@ -1,0 +1,5 @@
+# Risk, audit and compliance
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Audit immutable actor/service, action, scope, source, destination, amount, policy, consent, approval, before/after state, journal, timestamps, correlation and evidence references; restrict access and retention, redact PINs/tokens/raw KYC. Trust/provenance complements ledger; eligibility signals explainable and reviewable. Detect velocity/limit breaches, unusual destination, replay, insider/self-approval, duplicate accounts, exposure/guarantee concentration, recovery abuse, stale pending and delinquency. Generate reviewable exceptions, not silent confiscation. Signed versioned agreements for financial participation, recurring collection, MGR recovery, savings, programs, loans/guarantors and executive mandates; use existing consent infrastructure, SignuDoc is optional future integration not assumed. Mandatory provider/legal KYC applies regardless of optional branch flags. Live custody, compliance, approved terms and independent readiness review required. Test audit completeness, role scope, denied actions, retention and sensitive data redaction.

@@ -1,53 +1,53 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-25",
+  "as_of": "2026-11-27",
   "scope": "MOBILE-ONLY first production release: Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations.",
   "decision": {
     "status": "NO-GO",
-    "reason": "Mandatory owner approvals and end-to-end, security, provider, operations, recovery and signed-device evidence remain open.",
+    "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. The Finance v1.0 P0 source audit is complete and P1 backend implementation has started, but major product gaps, conflicts and acceptance gates remain open; this work does not advance release.",
     "approval": null
   },
   "source_repositories": [
     {
       "name": "uvse-api",
       "branch": "main",
-      "sha": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
+      "sha": "a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4",
       "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"
     },
     {
       "name": "uvse-design-tokens",
       "branch": "main",
-      "sha": "73090fdf40c083d13efdca1b2abbfd9515c0fb4b",
+      "sha": "2885bc88550fc8a9bd0558add84dfc83a3e3596e",
       "role": "Neutral design-token package; web-only adoption is deferred"
     },
     {
       "name": "uvse-mobile",
       "branch": "main",
-      "sha": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8",
+      "sha": "e7ccc786bc19b90f2df83544156bde6df78547cc",
       "role": "Client and Admin Expo apps and API clients"
     },
     {
       "name": "uvse-nativekit",
       "branch": "main",
-      "sha": "ba533080b7482b5952ef817fe8b109faf816a50a",
+      "sha": "af026aa8aedf9605f1df32846c8d929f89efde4f",
       "role": "React Native UI library used by mobile apps"
     },
     {
       "name": "uvse-surfacekit",
       "branch": "main",
-      "sha": "be446cd87919ec983e69f5d5713353e8c0648418",
+      "sha": "930dd9508ce1b8c58b7eeee30629e4fb8b1653d4",
       "role": "Browser UI library; first-launch host adoption is deferred"
     },
     {
       "name": "uvse-web",
       "branch": "main",
-      "sha": "e81dc3a4270c6b3c1a06700bca46c16cfdbb46af",
+      "sha": "fbefdc9b5375126b8788f138eb1b4ca784f07575",
       "role": "Sanity Studio legal/KYC support; general Web business parity is deferred"
     },
     {
       "name": "uvse",
       "branch": "main",
-      "sha": "031e7db17112514309a2a369f4c5e8610d3c4a5a",
+      "sha": "fa1270f9e8d5424c549f3f1b6f1c59f44a2a22a0",
       "role": "Documentation and engineering coordination hub"
     }
   ],
@@ -226,6 +226,62 @@
         "uvse-api": "2315ea58dc5dbc41caeea64e4bb89eedf16972b6",
         "uvse-mobile": "d7dff71e51c9bf7e3492706bd300aa1aa3b298a8"
       }
+    },
+    {
+      "id": "finance-v1-p0-audit",
+      "date": "2026-11-27",
+      "kind": "source_gap_analysis",
+      "title": "UVSE Finance and Grow v1.0 P0 source audit",
+      "document": "docs/finance/implementation/P0_REPOSITORY_AUDIT_AND_GAP_ANALYSIS.md",
+      "summary": "P0 complete: the full Finance v1.0 package was audited and all 97 approved decision IDs are present exactly once in the traceability matrix with source/test evidence and explicit gaps/conflicts. The 61-test focused API baseline passed. P1-P9 implementation/acceptance and production authorization remain open; NO-GO is unchanged.",
+      "repository_shas": {
+        "uvse": "fa1270f9e8d5424c549f3f1b6f1c59f44a2a22a0",
+        "uvse-api": "a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4"
+      }
+    },
+    {
+      "id": "finance-v1-p1-durable-jobs",
+      "date": "2026-11-27",
+      "kind": "local_test_report",
+      "title": "Reference-only durable jobs and PostgreSQL migration verification",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "Local uvse-api feature commit 1a60f44 adds an owned reference-only durable-job table and transactional lease-fenced enqueue/claim/complete/retry service. Twelve focused PostgreSQL/migration tests passed on a fresh disposable PostgreSQL 17 instance; ruff, format, mypy, pyright and architecture checks passed. Scheduling, product-handler integration, worker deployment/monitoring and provider reconciliation remain open; this is not P1-P9 acceptance and does not authorize production.",
+      "repository_shas": {
+        "uvse-api": "1a60f446e0cf72f82f272cefc5ad626c9d4d0cd7"
+      }
+    },
+    {
+      "id": "finance-v1-p1-schedules",
+      "date": "2026-11-27",
+      "kind": "local_test_report",
+      "title": "Durable worker envelope and bounded schedule catch-up",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "Local uvse-api feature commit 0689420 adds persisted worker identity, monotonic fencing generation, heartbeat, bounded priority, correlation and typed result references plus a PostgreSQL schedule cursor with stable occurrence keys, pause/resume and bounded catch-up that leaves overdue work due. Eighteen focused PostgreSQL/migration tests passed; API static and architecture checks passed. Product handlers, operational monitoring/deployment and production acceptance remain open; overall NO-GO is unchanged.",
+      "repository_shas": {
+        "uvse-api": "0689420da10e1594b3f645b797e3976215898ce3"
+      }
+    },
+    {
+      "id": "finance-v1-p1-foundation-wallet",
+      "date": "2026-11-27",
+      "kind": "local_test_report",
+      "title": "Foundation-owned operational wallet support",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "Local uvse-api feature commit 582a375 adds scoped Foundation general-wallet provisioning with an additive owner constraint migration that preserves existing rows and refuses downgrade while Foundation wallets exist. The PostgreSQL finance ledger and migration modules passed 40 tests; ruff, format, mypy, pyright and architecture checks passed. Product-specific accounts, eligibility policy and production transfer readiness remain open; overall NO-GO is unchanged.",
+      "repository_shas": {
+        "uvse-api": "582a375d22caea227a8e24687cc8d0289cee6624"
+      }
+    },
+    {
+      "id": "finance-v1-p1-eligibility-policy",
+      "date": "2026-11-27",
+      "kind": "local_test_report",
+      "title": "Branch-scoped Finance eligibility policy foundation",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "Local uvse-api feature commit 188eeb3 adds immutable audited Branch-scoped policy versions, independent optional KYC and activation-fee requirements, explicit grace duration, notified effective date and derived enforcement start. Fifty-seven focused PostgreSQL finance, migration, ownership and registry tests passed; ruff, format, mypy, pyright and architecture checks passed. Notice delivery, Branch Admin routes, member snapshots and restriction/activation-fee enforcement remain open; overall NO-GO is unchanged.",
+      "repository_shas": {
+        "uvse-api": "188eeb353bd2a0ca95329fba73d0b593d7e45e48"
+      }
     }
   ],
   "gates": [
@@ -391,15 +447,21 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Finance and ledger services and mobile entry flows exist, but end-to-end mutations and reconciliation are not evidenced; the dedicated Admin approvals route is unavailable in the feature matrix.",
+      "summary": "The API has exact-money, ledger, wallet, holds, fees, policy quotes, transfers, deposits, withdrawals and provider reversal primitives. Finance v1.0 P0 audit is complete and P1 has tested durable-job/schedule foundations plus Foundation wallet support on a local feature branch; financial eligibility, product-domain gaps, the 24h vs approved 72h TTL conflict, MGR allocation/payout conflicts, broader PostgreSQL E2E and reconciliation acceptance remain open.",
       "remaining_proof": [
-        "Complete supported quote-to-confirm, approval, journal, receipt, hold and reconciliation paths against guarded disposable PostgreSQL.",
-        "Verify fee and balance invariants, idempotency, callback/reversal behavior, role separation, wrong-scope denial and durable audit/inbox effects."
+        "Implement and verify all 97 approved backend decisions P0-P9; P0 audit is complete and P1 is in progress, with current row-level evidence in the Finance v1.0 decision matrix.",
+        "Complete guarded PostgreSQL quote-to-confirm, approval, journal, receipt, hold, restriction, callback/reversal and provider reconciliation paths.",
+        "Verify fee/balance invariants, idempotency, concurrency, role/scope denial, audit/outbox, worker recovery and the approved MGR behavior."
       ],
       "evidence": [
         "feature-matrix",
         "production-audit",
-        "production-execution-plan"
+        "production-execution-plan",
+        "finance-v1-p0-audit",
+        "finance-v1-p1-durable-jobs",
+        "finance-v1-p1-schedules",
+        "finance-v1-p1-foundation-wallet",
+        "finance-v1-p1-eligibility-policy"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -412,15 +474,19 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "pending",
-      "summary": "Provider and outbox source paths exist; no bounded provider-sandbox delivery, settlement/reconciliation or operational worker acceptance is recorded.",
+      "summary": "Sandbox providers, callbacks, an event outbox, email delivery and contribution reminder timers exist. P1 now provides tested reference jobs, worker fencing/heartbeats and durable schedule cursors with bounded catch-up; product handlers, deployed worker monitoring and provider statement reconciliation remain unimplemented or unverified.",
       "remaining_proof": [
         "Run only separately approved bounded M-Pesa and Resend sandbox journeys with idempotent callback/status/reversal evidence.",
-        "Prove scheduler/worker retries, suppression, dead-letter alerting, recipient audit, duplicate handling and support ownership."
+        "Wire approved product handlers to durable jobs and prove deployed worker retries, graceful restart, monitoring, dead-letter alerting, recipient audit, duplicate handling and support ownership."
       ],
       "evidence": [
         "production-audit",
         "production-execution-plan",
-        "mobile-only-scope"
+        "mobile-only-scope",
+        "finance-v1-p0-audit",
+        "finance-v1-p1-durable-jobs",
+        "finance-v1-p1-schedules",
+        "finance-v1-p1-foundation-wallet"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -433,7 +499,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Contribution and MGR source paths and mobile surfaces exist, but full persisted lifecycle, approvals, settlement and device acceptance are not demonstrated.",
+      "summary": "Contribution, goal-shaped program and MGR source paths exist. The new Finance v1.0 audit found current MGR split/order/payout conflicts, welfare rejected by contract, and missing savings, subscriptions, shares, investments, loans, penalties and recovery domains.",
       "remaining_proof": [
         "Verify enrollment, partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.",
         "Keep unsupported savings, loans and investments disabled and clearly unavailable."
@@ -441,7 +507,8 @@
       "evidence": [
         "feature-matrix",
         "production-audit",
-        "production-execution-plan"
+        "production-execution-plan",
+        "finance-v1-p0-audit"
       ],
       "owner_repositories": [
         "uvse-api",

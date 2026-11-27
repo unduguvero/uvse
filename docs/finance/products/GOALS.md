@@ -1,0 +1,9 @@
+# Financial goals
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Goals: personal or collective (Group/CBO, proposed branch/foundation reserves governed separately). Title, purpose, category, target, owner, deadline, terms, funding schedule, privacy, eligible contributors, balance/progress, status and evidence. Immediate 100% allocation for accumulation. Unlimited personal goals subject to configurable operational/product limits. Recommended templates: school fees, emergency, healthcare, housing, business, agriculture, equipment, family support and collective development.
+
+Personal limit: three early/partial withdrawals per member across all personal goals per calendar year. Full settlement of a completed goal is exempt. When target reached mark complete, allow authorized settlement, extension or continued saving. Incomplete closure after allowance exhausted requires governed emergency/exceptional approval; approved audited emergency exceptions allowed. Enforce atomic counter and idempotent withdrawal; no concurrent bypass. Count successful withdrawal, reserve quota for in-flight requests if necessary; exact treatment of failed/reversed withdrawals is implementation design to confirm, no duplicate counts. Use approved calendar/timezone configuration. All other eligibility/restrictions still apply.
+
+Group/CBO: business proposal, budget, evidence, objectives, beneficiaries, timeline, governance decision and financial approval required before disbursement. Separate purpose funds and approved amounts. Matching up to 100% mechanism disabled until funded approved program, milestones and verified expenditure. No guaranteed incentive. Track target, funds, proposal approval, disbursements and utilization. Test 3 across multiple goals, fourth denied, full completed settlement exempt, exception workflow, simultaneous withdrawals, restricted member and collective proposal denial.
