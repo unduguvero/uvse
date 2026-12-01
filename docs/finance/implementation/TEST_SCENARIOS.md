@@ -5,7 +5,7 @@
 Use deterministic synthetic identities, multiple foundations/branches/CBOs, 1-member and 2+ groups, executives and independent approvers, scoped service actors, injected clock, fake provider, PostgreSQL. No real funds, no personal KYC data. Exercise fresh isolated DB and migration upgrade fixture; do not reset existing reusable DB without authorization.
 
 | ID | Scenario | Expected result |
-|---|---|---|
+| --- | --- | --- |
 | T01 | Concurrent spends exceed available balance | exactly eligible transactions post; balanced journal, no negative |
 | T02 | Same key replay after lost HTTP response | original response; one posting |
 | T03 | Same key different payload | conflict, no effect |
@@ -47,18 +47,19 @@ Use deterministic synthetic identities, multiple foundations/branches/CBOs, 1-me
 | T39 | Approved milestone repeated or budget exhausted | one disbursement, no overspend |
 | T40 | Welfare partial disbursement and unused funds | policy+approval, disclosed refund/reallocation |
 | T41 | CBO subscription four-month schedule and duplicate generator | one 3000 obligation by default; overdue not freeze |
-| T42 | Capital 750 and aggregate report | one share, 250 residual, no double count |
+| T42 | Capital 750, direct/MGR aggregate scopes | one share, 250 residual; scoped totals, per-member whole-unit floor, no double count, ledger mismatch fails closed (focused API tests pass) |
 | T43 | Redemption encumbered / dividend replay / transfer disabled | denied or one authorized distribution |
 | T44 | Live investment or lending before approval | blocked server and worker |
-| T45 | Loan 3x/4x, multiple active attempts and guarantee | policy limit, one active baseline, fully secured |
-| T46 | Loan default recovery and guarantee release | borrower then eligible guarantors proportionally; no over-recovery |
+| T45 | Loan 3x/4x, multiple active attempts and guarantee | policy limit, one active baseline, fully secured; pure policy, scoped draft/catalogue APIs and PostgreSQL application tests verify 3x/4x gating, direct-CBO and Group-member scope, membership/restriction/MFA checks, idempotency, exact policy-version snapshot and one-active-loan database enforcement, including a concurrent loan-insert race. Guarantee, collateral reservation and concurrent application/guarantee races remain open |
+| T46 | Loan default recovery and guarantee release | pure allocator verifies borrower-first recovery, proportional guarantor limits, deterministic rounding and retained shortfall; ledger posting, collateral release and worker paths remain open |
 | T47 | Worker crash before commit / after commit before ack | rollback or same effect on replay; no duplicate |
 | T48 | Expired lease and second worker / missed schedule | fence stale worker, repair without lost or duplicate obligation |
 | T49 | Outbox failure / duplicate delivery | financial commit preserved, notification dedup |
 | T50 | Provider reconciliation discrepancy and correction | case evidence, independent approved reversal, audit |
-| T51 | Membership change/permanent exit/succession | personal assets preserved; liability/legal checks and governed settlement |
+| T51 | Membership change/permanent exit/succession | share-capital history remains owner-readable after both Branch memberships end without auto-settlement (focused test passes); collective settlement, exit and succession remain open |
 | T52 | Report scope/aggregation and historical policy | own/scoped visibility, totals reconcile, historical snapshot preserved |
-| T53 | Fresh migration + upgrade from synthetic previous baseline | correct head and no unintended destructive changes |
+| T53 | Fresh migration + upgrade from synthetic previous baseline | correct head and no unintended destructive changes; migration `0086_loan_applications` is also tested through empty downgrade/re-upgrade and metadata drift |
 | T54 | Logs/receipts/callbacks/security challenges | no secrets, replay denied, audit correlation |
+| T55 | Loan term omissions, restricted/member gates and guarantor scope | activation and application fail closed; default 3x and explicitly approved 4x only. P8 has versioned disabled product drafts and member catalogue, plus nonbinding member application drafts bound to exact enabled terms. Guarantee approval, collateral reservations and loan lifecycle remain absent |
 
 Expand into parameterized unit/property tests, PostgreSQL concurrency tests, API contract/E2E and durable-worker integration. Record fixtures, clock, expected postings and invariant assertions. Critical paths must test both denied and accepted scenarios. No test count assumed. Use existing repository commands; run targeted tests during implementation and complete suites before backend closeout.

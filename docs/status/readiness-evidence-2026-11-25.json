@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-27",
+  "as_of": "2026-11-28",
   "scope": "MOBILE-ONLY first production release: Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations.",
   "decision": {
     "status": "NO-GO",
-    "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. The Finance v1.0 P0 source audit is complete and P1 backend implementation has started, but major product gaps, conflicts and acceptance gates remain open; this work does not advance release.",
+    "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. Finance v1.0 P0 audit is complete; local P1-P8 slices include tested eligibility/activation, MGR allocation and payout, personal/Group/CBO/Branch/Foundation savings owner mappings, a personal-goal withdrawal quota, a tested approved-completion gate for full-goal settlement, partial read-only journal/provider reconciliation, H08 Foundation CBO subscription policy versioning and recurring obligation generation, H01/H02 versioned Grow catalogue, proposal linkage, enrollment and H03 exact-version terms consent (not payment authorization), I01/I02 member-attributed direct share purchases, and P8 lending checks for 3x/explicit-4x collateral, member/restriction/guarantor/recovery policy, migration 0085 CBO-scoped disabled product drafts, recent-MFA draft APIs, and a member catalogue that filters to complete published enabled policies; migration 0086 adds exact-version nonbinding member application drafts and owner-scoped history. PostgreSQL enforces one active loan per borrower, including concurrent inserts. The focused serial PostgreSQL selection passed 41 tests, including empty application-migration downgrade/re-upgrade, metadata drift, direct-CBO and Group-selected member scope checks; Group liability remains unavailable. Guarantees and the loan approval lifecycle remain absent, no API publishes/enables products, and lending remains disabled. The early-withdrawal API remains disabled until an approved business timezone is configured; subscription payments, overdue reminders/escalation, authorized statement-import API, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator approvals, emergency exceptions, collective-goal approval, remaining P8 lending lifecycle, and wider P0-P9 acceptance remain open, so this work does not advance release. A complete serial API/PostgreSQL suite (1,157 passing tests) and current CI static checks also pass on an uncommitted local feature worktree; P9 committed-head acceptance and its remaining operational/product gates remain open.",
     "approval": null
   },
   "source_repositories": [
@@ -282,6 +282,187 @@
       "repository_shas": {
         "uvse-api": "188eeb353bd2a0ca95329fba73d0b593d7e45e48"
       }
+    },
+    {
+      "id": "finance-v1-p4-e07",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "MGR next-cycle scheduling with pending prior payouts",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted uvse-api feature-worktree slice based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds migration 0071_mgr_pending_cycle_rotation and permits new MGR cycles and rotations while earlier payouts remain pending. The expanded PostgreSQL HTTP scenario recovers an expired durable payout lease, verifies exact recipient/wallet/cycle linkage across two rotations with distinct pot accounts, and preserves the earlier pending payout. The combined recurrence, foundation-migration and focused MGR/scheduling HTTP selection passed 44 tests on the guarded tmpfs PostgreSQL fixture. This is local implementation evidence only; P4, P0-P9 and production acceptance remain open and NO-GO is unchanged.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p4-e02-readonly-audit",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Read-only MGR overlap audit utility",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted uvse-api feature-worktree slice based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds a SELECT-only MGR initial-roster overlap query and a CLI that starts a PostgreSQL READ ONLY transaction and requires an explicit flag for non-loopback hosts. Two disposable PostgreSQL/unit tests passed; the CLI returned zero overlaps against a freshly migrated empty tmpfs-only database. This is not an audit of authoritative persisted MGR data, and no records were modified; production acceptance remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p5-cbo-savings-owner",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "CBO MGR savings owner mapping and legacy backfill",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted uvse-api feature-worktree slice adds migration 0072_finance_savings_account, mapping the existing MGR CBO liability to owner-scoped metadata without a duplicate balance. Four focused PostgreSQL tests passed, including concurrent idempotent provisioning and exact legacy CBO backfill; fresh migration/ownership checks passed in a 12-case selection. Contribution schema/recurrence passed 9 cases and focused MGR HTTP passed 8. Ruff, formatting, mypy, Pyright, architecture, Alembic single-head, lock and diff checks passed. Personal/group savings, fixed deposits, interest, maturity, rollover and goal quotas remain unimplemented; production remains NO-GO. The workspace link checker passed 91 Markdown files, 43 workspace reporting tests passed, the renderer remained NO-GO, and the register/matrix matched all 97 unique decision IDs.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p5-personal-goal-withdrawal-quota",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Personal-goal withdrawal quota foundation",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted uvse-api feature-worktree slice adds migrations 0073_goal_withdrawal_quota and 0074_goal_withdrawal_notice for immutable personal-goal withdrawals and a shared member/year quota. A successful request atomically debits escrow, credits the owner's wallet, posts a balanced journal, updates the net goal amount and records quota, audit and outbox notice; idempotent replay returns the original posting. Each immutable record stores the configured timezone, and later configuration drift is rejected. PostgreSQL protects withdrawal evidence against update/delete/truncate and refuses to downgrade posted history. Nineteen focused PostgreSQL tests passed, including cross-goal quota concurrency, a year-boundary case using Africa/Nairobi explicitly as test input, timezone-drift denial, fourth-request denial, collective-goal denial, restricted-member denial, unset-timezone HTTP fail-closed behavior and closeout double-refund prevention. Ruff, format, mypy (241 files), Pyright (0 diagnostics), architecture, Alembic single-head at 0074, lock and diff checks passed. The production timezone remains unset; emergency exceptions, collective proposal-plus-approval disbursement, later reversal treatment and quota-exhausted incomplete closure remain open. A follow-up test-first PostgreSQL selection passed 8 cases: full personal-goal payout requires an approved completion closeout at creation and final release, approved end requests do not qualify, legacy pending payouts cannot bypass the gate, and completed full settlement creates no withdrawal or quota record. Finance readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p5-savings-owner-kinds",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Savings owner mappings by identity and organization kind",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted uvse-api feature-worktree slice extends migration 0072_finance_savings_account and its service to map personal, Group, CBO, Branch and Foundation savings/reserve owners to distinct ledger liabilities. A DB owner/purpose check prevents assigning a Group savings mapping to a CBO or other mismatched kind. The existing CBO MGR ledger code and exact compatible legacy backfill remain unchanged; no duplicate balances, interest or funds movement were added. Six focused PostgreSQL savings cases passed for personal ownership, organization-kind mapping, idempotency, concurrent CBO provisioning, wrong-kind denial and legacy backfill. Ruff, format, mypy (241 files), Pyright (0 diagnostics), architecture, Alembic single-head, lock and diff checks passed. Statements, funding, withdrawal, restrictions, fixed deposits, maturity, rollover and interest remain unimplemented or disabled; Finance readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p5-completed-goal-settlement-gate",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Personal-goal completed settlement authorization gate",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "An uncommitted local API slice based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 requires an approved completion closeout before full personal-goal payout creation and repeats the requirement at final release approval. An approved end request and a pre-existing pending payout cannot bypass it. The focused PostgreSQL selection passed 8 cases across the contribution-schema module and target-goal HTTP flow; it verifies valid dual-approved full settlement leaves early-withdrawal and quota records untouched. This closes L06 locally but does not accept P5 or release; readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p2-journal-reconciliation",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Posted journal imbalance detection and durable findings",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The uncommitted API feature worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds a read-only posted-journal debit/credit comparison and migration 0075_finance_journal_recon for durable, idempotent batch-linked open findings. Database constraints reject findings without the required journal-batch link. The focused ledger, fresh-migration/metadata, ownership and migration-history selection passed 21 PostgreSQL tests, including concurrent deduplication and refusal to discard finding history on downgrade. Journal evidence is not changed or automatically settled. Complete provider-statement reconciliation (authorized import API, source adapters, missing-record scans and scheduled windows), the full operator exception queue and independent monetary-correction approval remain open; readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
+        "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
+      }
+    },
+    {
+      "id": "finance-v1-p2-provider-statement-reconciliation",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Normalized provider statement import and reconciliation",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The uncommitted API worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds migration 0076_provider_statement_recon for digest-backed normalized statement batches and lines, first provider-reference claims, idempotent reconciliation runs and immutable results. Matching covers deposit, payout and payout-reversal receipt references, amount/currency/direction, pending provider success and the linked posted journal. Migration 0077_finance_missing_stmt records settled deposit, payout and reversal intents in the imported window whose receipt is absent from that statement, without inventing observed facts or changing financial state. Statement imports enqueue one stable job in the same transaction; the bounded uvse-reconcile-provider-statements CLI uses the lease-fenced job executor and stable run reference. The focused disposable-PostgreSQL provider, ledger, callback, ownership and migration selection passed 41 tests, including missing-settled-deposit evidence and downgrade refusal; the scoped withdrawal/status/reversal HTTP flow passed 1 PostgreSQL case with exact matches and missing-record findings for payout/reversal. Ruff, formatting, mypy (243 source files), Pyright (0 diagnostics), architecture, dependency lock and diff checks passed. Direct PostgreSQL tests are evidence. Authorized statement-import API, source-file retention/adapters, callback/fee comparison, recurring statement-window scheduling and worker deployment, the scoped operator queue and independent correction approval remain open; readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
+        "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
+      }
+    },
+    {
+      "id": "finance-v1-p6-cbo-subscription-policy",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Foundation CBO subscription policy configuration",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The uncommitted API feature worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds migration 0078_cbo_sub_policy and Foundation-scoped audited policy drafts/publication, recent-TOTP write protection, expected-version concurrency, idempotency and future effective dates. It seeds only the approved KES 3,000 (300000 minor units) every four months; reads resolve an effective Foundation override or the global default. Published rows are immutable and downgrade refuses to discard Foundation history. The focused HTTP, fresh-metadata and empty downgrade/re-upgrade selection passed 3 disposable-PostgreSQL tests. Ruff, formatting, mypy, Pyright, architecture and dependency-lock checks passed. No recurring obligations, payment snapshots, collection, overdue reminders or escalation are implemented; this is not P6 acceptance and readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
+        "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
+      }
+    },
+    {
+      "id": "finance-v1-p6-cbo-subscription-obligations",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "CBO subscription obligation generation and scoped reads",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The local API worktree adds migration 0079_finance_cbo_subscriptions with one durable cursor per CBO and immutable obligation snapshots keyed by subscription/period. The bounded scheduler derives the first anchor from CBO creation or the first applicable approved policy effective date, clamps month-end from the original cadence anchor without drift, applies version changes at period boundaries and catches up missed obligations transactionally with audit and scoped inbox/email-outbox notices. A CBO Admin can read only their selected CBO's obligations. Two PostgreSQL service tests and two calendar unit tests passed in tests/test_finance_cbo_subscriptions.py; the Foundation policy and scoped obligation API HTTP tests passed two PostgreSQL cases; fresh migration metadata and empty downgrade/re-upgrade passed two PostgreSQL tests, for 8 tests total. Ruff, formatting (469 files), mypy (249 source files), Pyright (0 diagnostics), architecture import boundaries, dependency-lock and diff checks passed. The worker performs no collection or ledger posting. Partial payment, designated funding, settlement/receipt, payment-aware overdue reminders, escalation policy and end-to-end existing-funds access remain open; readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
+        "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
+      }
+    },
+    {
+      "id": "finance-v1-p6-grow-program-catalogue",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Scoped Grow programme catalogue publication",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The initial catalogue-only slice adds migration 0080_grow_program_catalogue and Foundation/Branch-scoped draft, revision, immutable publication and member-read APIs. Versions capture objective, sponsor, eligibility, capacity, enrollment mode/window, schedule, descriptive budget, benefits and terms; member listing is limited to published versions in the member's organization ancestry. The selected migration, ownership, catalogue and Admin PostgreSQL suite passed 31 tests at that checkpoint. Participant enrollment and proposal linkage were still open then and were added in the later finance-v1-p6-grow-program-enrollment and finance-v1-p6-grow-proposals evidence records. Catalogue budget metadata reserves or moves no funds; Finance readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p6-grow-program-enrollment",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Version-bound Grow program enrollment",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The H02 enrollment slice adds migration 0081_grow_program_enrollment with immutable-published-version-bound records and member/Admin APIs for open enrollment, scoped invitations with acceptance/decline, and approval requests/decisions. Enrollments bind to the exact version, identity and active membership; program-row locking protects reserved capacity, and transitions write audit/outbox evidence. The focused serial PostgreSQL/migration/ownership/Admin/Grow/audit-catalog selection at that H02 checkpoint passed 39 tests on the guarded tmpfs-only uvse_foundation_test database. Proposal intake/linkage was added later under finance-v1-p6-grow-proposals. Machine enforcement of free-text eligibility, accepted terms/payment mandates and all financial actions remain open. Enrollment moves no money and is not financial authorization; readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p6-grow-proposals",
+      "date": "2026-11-28",
+      "kind": "local_test_report",
+      "title": "Group/CBO Grow proposal intake and catalogue linkage",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "Migration 0082_grow_program_proposals adds an immutable Grow proposal snapshot for an active member of a Group/CBO, bound to the exact membership and an ancestor Branch/Foundation publisher. Member-scoped submission/history and publisher-scoped Admin review APIs support atomic publication into a linked catalogue entry or reasoned decline. Both decisions are audited and outboxed; DB guards preserve content and review history. The combined serial PostgreSQL/migration/ownership/Admin/Grow/audit-catalog selection passed 41 tests on the guarded tmpfs-only uvse_foundation_test database. Proposal handling creates no financial journal entries and does not reserve budget, accept participant terms, create a mandate or authorize money movement. Machine-evaluated eligibility and proposal-driven financial actions remain open; readiness stays NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p6-grow-terms-acceptance",
+      "date": "2026-11-28",
+      "kind": "local_postgres_test_report",
+      "title": "Exact-version Grow terms acceptance evidence",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The uncommitted local API feature worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds migration 0083_grow_program_terms_acceptance and a one-per-enrollment immutable consent record bound to the enrolled identity, membership and exact published version. Enrollment reads expose that version's historical terms and SHA-256 digest; the acceptance endpoint verifies the digest and denies stale terms and non-enrolled members. The focused disposable PostgreSQL test passed, covering replay, audit/outbox, no journal entry, append-only history and downgrade retention. This proves terms consent only; payment mandate/debit authorization, machine-enforced eligibility and recurring financial action remain open. Finance readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p7-share-capital-direct",
+      "date": "2026-11-28",
+      "kind": "local_postgres_test_report",
+      "title": "Member-attributed share capital and direct purchases",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "The local API feature worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1 adds migration 0084_share_capital_purchase, member current-position and Branch-history reads, direct whole-share purchases and exact-scope Group/CBO/Branch aggregates. Purchases use the member's own KES wallet at the approved KES 500/share price, require recent MFA, Wallet PIN, active membership and current eligibility, and credit 100% to the same member-and-Branch attributed capital liability account used by MGR allocation. Members can still read retained holdings after a Branch change and after memberships end; history and Branch aggregates fail closed unless direct/MGR source totals match each member's liability ledger. Group/CBO reports show attributed totals and distinct contributors; Branch reports sum each member's whole units/residual. Exact role/scope denial, cross-member isolation, parent-level no-double-counting and reconciliation mismatch are tested. The focused serial selection covering share purchase/concurrency, direct and MGR aggregates, Branch history, Grow and ownership passed 23 PostgreSQL tests. Ruff, formatting (483 files), mypy (257 source files), Pyright (0 diagnostics), architecture boundaries, dependency lock, diff and Alembic head checks passed. Capital legal classification, redemption, dividends, transfers and investments remain open. No provider or production service is enabled; Finance readiness remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1"
+      }
+    },
+    {
+      "id": "finance-v1-p9-backend-full-suite-2026-11-28",
+      "date": "2026-11-28",
+      "kind": "local_postgres_test_report",
+      "title": "P9 full serial API suite and CI static verification",
+      "document": "docs/finance/implementation/UVSE_FINANCE_READINESS_REPORT.md",
+      "summary": "On the uncommitted uvse-api local feature worktree based at 8c989d6d1c2be98dd00b9e024a858435978a11d1, uv run pytest -q -n 0 passed 1,157 tests in 34m07s using the guarded disposable PostgreSQL service; uvse_e2e was not accessed. The audit-notification inventory and current Alembic-head downgrade assertions are included. CI static steps passed: uv sync --locked --group dev, Ruff check and format (493 files), mypy (262 source files), Pyright (0 diagnostics), and architecture boundaries; uv lock --check, Alembic single-head at 0086_loan_applications, and git diff --check also passed. The API implementation is still uncommitted; this does not establish committed-head acceptance or full P9/production readiness. Finance remains NO-GO.",
+      "repository_shas": {
+        "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
+        "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
+      }
     }
   ],
   "gates": [
@@ -447,9 +628,9 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "The API has exact-money, ledger, wallet, holds, fees, policy quotes, transfers, deposits, withdrawals and provider reversal primitives. Finance v1.0 P0 audit is complete and P1 has tested durable-job/schedule foundations plus Foundation wallet support on a local feature branch; financial eligibility, product-domain gaps, the 24h vs approved 72h TTL conflict, MGR allocation/payout conflicts, broader PostgreSQL E2E and reconciliation acceptance remain open.",
+      "summary": "The API has exact-money, ledger, wallet, holds, fees, policy quotes, transfers, deposits, withdrawals, provider reversal primitives and partial provider-statement matching. Finance v1.0 P0 audit is complete. The uncommitted local feature worktree includes tested 72-hour approval expiry, eligibility/activation-fee slices, MGR 50/25/25 allocation, cycle-bound automatic payout/scheduling, savings owner mappings, an initial personal-goal withdrawal quota, posted-journal imbalance findings, normalized non-mutating statement-to-intent/journal matching, H08 Foundation subscription policy and recurring obligation generation, H01/H02 Grow catalogue/proposal/enrollment, P7 share-capital positions/purchases/aggregates, and the P8 lending-policy and disabled product-draft foundation, plus migration 0086 exact-version member application drafts, approved-loan records, owner-scoped history and one-active-loan database enforcement, covered by 41 focused PostgreSQL tests including an empty migration downgrade/re-upgrade, metadata drift, a concurrent insertion race, and Group-member CBO ancestry. The goal calendar timezone is unconfigured and its endpoint fails closed; subscription payment/settlement, overdue reminders/escalation, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator queue/correction approval, emergency exceptions, collective-goal approval, the remaining P8 lending lifecycle, broader restriction coverage (same-Foundation member-to-member credit to a restricted wallet now has focused PostgreSQL HTTP coverage), API E2E and P9 acceptance remain open.",
       "remaining_proof": [
-        "Implement and verify all 97 approved backend decisions P0-P9; P0 audit is complete and P1 is in progress, with current row-level evidence in the Finance v1.0 decision matrix.",
+        "Implement and verify all 97 approved backend decisions P0-P9; P0 audit is complete and P1-P8 are in progress, with current row-level evidence in the Finance v1.0 decision matrix.",
         "Complete guarded PostgreSQL quote-to-confirm, approval, journal, receipt, hold, restriction, callback/reversal and provider reconciliation paths.",
         "Verify fee/balance invariants, idempotency, concurrency, role/scope denial, audit/outbox, worker recovery and the approved MGR behavior."
       ],
@@ -461,7 +642,19 @@
         "finance-v1-p1-durable-jobs",
         "finance-v1-p1-schedules",
         "finance-v1-p1-foundation-wallet",
-        "finance-v1-p1-eligibility-policy"
+        "finance-v1-p1-eligibility-policy",
+        "finance-v1-p4-e07",
+        "finance-v1-p5-cbo-savings-owner",
+        "finance-v1-p5-personal-goal-withdrawal-quota",
+        "finance-v1-p5-completed-goal-settlement-gate",
+        "finance-v1-p5-savings-owner-kinds",
+        "finance-v1-p2-journal-reconciliation",
+        "finance-v1-p2-provider-statement-reconciliation",
+        "finance-v1-p6-cbo-subscription-policy",
+        "finance-v1-p6-cbo-subscription-obligations",
+        "finance-v1-p6-grow-program-catalogue",
+        "finance-v1-p6-grow-program-enrollment",
+        "finance-v1-p6-grow-proposals"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -474,7 +667,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "pending",
-      "summary": "Sandbox providers, callbacks, an event outbox, email delivery and contribution reminder timers exist. P1 now provides tested reference jobs, worker fencing/heartbeats and durable schedule cursors with bounded catch-up; product handlers, deployed worker monitoring and provider statement reconciliation remain unimplemented or unverified.",
+      "summary": "Sandbox providers, callbacks, an event outbox, email delivery and contribution reminder timers exist. P1 now provides tested reference jobs, worker fencing/heartbeats and durable schedule cursors with bounded catch-up. Provider statement imports now enqueue a lease-fenced reconciliation job, while recurring statement-window scheduling, worker deployment/monitoring, the operator exception queue and independent correction approval remain open.",
       "remaining_proof": [
         "Run only separately approved bounded M-Pesa and Resend sandbox journeys with idempotent callback/status/reversal evidence.",
         "Wire approved product handlers to durable jobs and prove deployed worker retries, graceful restart, monitoring, dead-letter alerting, recipient audit, duplicate handling and support ownership."
@@ -499,16 +692,27 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Contribution, goal-shaped program and MGR source paths exist. The new Finance v1.0 audit found current MGR split/order/payout conflicts, welfare rejected by contract, and missing savings, subscriptions, shares, investments, loans, penalties and recovery domains.",
+      "summary": "Contribution and goal-shaped program paths exist. The local Finance v1.0 feature worktree has tested MGR 50/25/25 allocation, immutable rotation sequences, automatic payout and next-cycle scheduling. P5 adds owner-scoped savings mappings for members, Groups, CBOs, Branches and Foundations, plus a personal-goal withdrawal quota foundation. H01 adds a versioned Foundation/Branch Grow catalogue and scoped Group/CBO proposal publication; H02 adds version-bound open, invitation and approval enrollment with transactional capacity protection, audit and outbox. Enrollment requires active membership in the publisher's organization ancestry but does not evaluate descriptive free-text eligibility or grant financial authority. H08 adds Foundation-scoped versioned CBO subscription policy and recurring immutable obligation generation with a scoped CBO Admin read API, but does not implement partial payment or collection. Full personal-goal settlement now requires an approved completion closeout and is locally verified to leave the early-withdrawal quota untouched. Goal withdrawals remain disabled until the business timezone is approved and configured; machine-evaluated Grow eligibility, accepted terms/payment mandates, subscription payment/settlement, overdue reminders/escalation, existing-fund access proof, emergency exceptions, collective proposal/financial approval and quota-exhausted incomplete closure remain open, as do savings transactions, welfare, milestones/grants, shares, investments, loans, penalties, recovery and broader enrollment/terms.",
       "remaining_proof": [
-        "Verify enrollment, partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.",
+        "Implement machine-evaluated eligibility rules and accepted terms/payment mandates before connecting Grow enrollment to financial actions.",
+        "Verify partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.",
         "Keep unsupported savings, loans and investments disabled and clearly unavailable."
       ],
       "evidence": [
         "feature-matrix",
         "production-audit",
         "production-execution-plan",
-        "finance-v1-p0-audit"
+        "finance-v1-p0-audit",
+        "finance-v1-p4-e07",
+        "finance-v1-p5-cbo-savings-owner",
+        "finance-v1-p5-personal-goal-withdrawal-quota",
+        "finance-v1-p5-completed-goal-settlement-gate",
+        "finance-v1-p5-savings-owner-kinds",
+        "finance-v1-p6-cbo-subscription-policy",
+        "finance-v1-p6-cbo-subscription-obligations",
+        "finance-v1-p6-grow-program-catalogue",
+        "finance-v1-p6-grow-program-enrollment",
+        "finance-v1-p6-grow-proposals"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -719,5 +923,6 @@
     "Optional avatar selection must not block activation; avatar capability and private owner-only lifecycle still require acceptance.",
     "Web Admin/Client parity and Control Center, Starlight and MCP remain deferred and are not mobile-release blockers absent a demonstrated essential dependency.",
     "Workspace migration, successful report generation, local test reports, debug APKs and empty sign-in screenshots do not establish production readiness."
-  ]
+  ],
+  "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. Finance v1.0 P0 audit is complete; local P1-P8 slices include tested eligibility/activation, MGR allocation and payout, personal/Group/CBO/Branch/Foundation savings owner mappings, a personal-goal withdrawal quota, a tested approved-completion gate for full-goal settlement, partial read-only journal/provider reconciliation, H08 Foundation CBO subscription policy versioning and recurring obligation generation, H01/H02 versioned Grow catalogue/enrollment and H03 exact-version terms consent, I01/I02 member-attributed share-capital purchase/aggregates, and the P8 lending-policy and disabled product-draft foundation, plus migration 0086 exact-version member application drafts, approved-loan records, owner-scoped history and one-active-loan database enforcement. Only nonbinding application drafts and approved-loan records exist; guarantees and the remaining loan lifecycle are unimplemented, with lending disabled. The early-withdrawal API remains disabled until an approved business timezone is configured; subscription payments, overdue reminders/escalation, authorized statement-import API, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator approvals, emergency exceptions, collective-goal approval and wider P0-P9 acceptance remain open, so this work does not advance release."
 }
