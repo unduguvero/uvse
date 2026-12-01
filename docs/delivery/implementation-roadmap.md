@@ -1,4 +1,6 @@
 ---
+
+> **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](../status/2026-12-01-presentation-closeout.md)
 title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
 ---

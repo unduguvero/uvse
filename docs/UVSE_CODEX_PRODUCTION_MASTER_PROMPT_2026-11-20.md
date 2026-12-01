@@ -168,3 +168,5 @@ Continue automatically through **safe, clearly scoped mobile-only implementation
 ## Initial instruction
 
 **CONTINUE NOW from the implemented identifier foundation**: preserve the current API/Mobile feature branches, complete any remaining identifier edge/device acceptance, then resume Client/Admin legal publishing, onboarding, avatar and transfer milestones. Use the existing Phase 0 workspace and activation evidence without repeating it. Keep tests and Android evidence with each vertical; continue other mobile launch gates without Web parity. Do not begin a real-money transaction or scaffold a redundant component library.
+
+> **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](status/2026-12-01-presentation-closeout.md)
