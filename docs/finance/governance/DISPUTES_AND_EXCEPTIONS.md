@@ -1,0 +1,5 @@
+# Disputes, refunds and exceptions
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Cases cover missing deposit, incorrect fee, transfer error, MGR payout, contribution allocation, deduction, savings/loan balance and provider ambiguity. Reference original event, claimant, scope, evidence, owner, priority, status and resolution. Restrict access to involved parties and authorized reviewers. Triage → investigate → evidence → independent approval where value changes → compensating entry or justified rejection → notification → review/appeal. No editing/deleting posted entries; available funds and applicable rights limit reversal. Refund held installments to original source with ledger lineage. Never promise successful reversal for funds already spent. Emergency approval override is separate and independently approved, not a bypass for compliance or accounting. Test double reversal, partial reversal cap, unauthorized case visibility, conflicting provider evidence, escalation and audit.

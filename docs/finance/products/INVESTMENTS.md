@@ -1,0 +1,5 @@
+# Investments
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Build catalogue and eligibility, risk disclosure, document version, provider/issuer, scope, min/max, commitment, actual funded/deployed capital, valuation and source/date, ownership, distribution, exit/redeem and reporting. Real-money investment disabled until authorized products/providers, custody and legal terms approved. Only approved documented opportunities. Suggested future families: community enterprise, agriculture, productive assets, sustainability and external authorized partners; not current offers. Do not promise returns. Funding allocation 100% designated product, timing per terms. Separate committed, funded, deployed, realized/unrealized returns and restricted capital. No client-computed valuation or guaranteed liquidity. Approved distributions and exits through ledger and governance. Sandbox fixture tests: enrollment/consent, funding and cancellation, price snapshot, disabled live, restriction gates, duplicate distribution, audit.

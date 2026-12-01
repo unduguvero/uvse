@@ -5,3 +5,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local Python tooling
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

@@ -1,0 +1,9 @@
+# Financial account ownership and scope
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Approved operational owners: Member, Group, CBO, Branch, Foundation; internal system accounts for provider settlement, platform fees, Mission Support, Registration and reserves. Group General Funds separate from MGR pot; CBO General Funds separate from CBO savings. Product accounts (savings, goal, program, emergency, capital, loan and cycle pool) have explicit beneficiary, restrictions and accounting owner; do not silently introduce separately transferable project wallets. Foundation is isolation boundary for ordinary eligible transfers. System accounts not publicly searchable or user-spendable.
+
+Wallet IDs: unique server-generated 16 uppercase alphanumeric characters in four hyphen-separated groups; normalize lookup safely, enforce uniqueness. Usernames lowercase alphanumeric from first/last name; resolve collision with 2–5 lowercase alphanumeric suffix. Lookup by email, username, account number, rate-limit, mask results, only show eligible recipient confirmation; prevent enumeration and cross-foundation disclosure. Identity and role bindings drive ownership and authorizations, not client scope headers alone.
+
+Member owns personal assets and attributed shares; aggregate group/CBO/branch views must not duplicate accounting positions. Membership move preserves personal balances and settles collective commitments under approved transfer rules; no automatic migration of group treasury. Permanent exit checks liabilities, holds, encumbrance, pending provider operations and redemption rules. Succession is verified claim, evidence, legal review where required, approval and settlement; no automatic beneficiary takeover. Scope changes never erase transaction history. Test dual-role context, inactive membership, cross-foundation denials, role revocation and no aggregate double count.

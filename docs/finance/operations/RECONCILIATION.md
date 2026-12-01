@@ -1,0 +1,5 @@
+# Reconciliation and financial exceptions
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Automated reconciliation compares provider settlement records, intents, callbacks, ledger journals, holds, projections and fees. Normalize statement data without rewriting source evidence, match on stable references and amount/currency/direction; detect duplicates, missing internal/external records, mismatches, stale pending, unexpected provider success, orphan holds and unbalanced journals. Run scheduled checks with resumable cursor and repeatable window. Manual exception queue includes owner, severity, related records, age, evidence, status and recommended action. Independent approval required for monetary correction. Compensating entries preserve original history. Do not mark settled merely to clear queue. Reconcile after worker restart/ambiguous provider response. Track exception counts/age and reconciliation coverage without exposing private records. Test duplicate import, missing/mismatched entries, correction race, approval separation and rerun idempotency.

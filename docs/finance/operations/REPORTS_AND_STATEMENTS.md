@@ -1,0 +1,5 @@
+# Reports, statements and receipts
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Generate authoritative point-in-time reports using ledger and product state with explicit scope, currency, timezone and reporting period. Members: wallet, contribution split/receipts, goals/savings, fixed deposits, shares, MGR payout, loans/guarantees, investments. Group: contributions, pot/cycle/round, delinquency, penalties, recovery, welfare and approvals. CBO: general funds, treasury, subscription, groups, goal/program and loan approval. Branch/Foundation: capital, CBO/branch performance, risk, portfolio, reconciliation, program outcomes and audit/compliance. Own detailed member records; leaders scoped operational records/relevant aggregates only. No double counting across hierarchy. Export CSV/PDF/Excel when implemented, generated asynchronously for large ranges with authorized expiring downloads. Store receipt reference and journal links, immutable financial facts, no secrets. Test report sums vs ledger, pagination, cutoff, scope and expired exports.

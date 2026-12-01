@@ -1,0 +1,7 @@
+# Savings and fixed deposits
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Savings are distinct from spendable wallet balances; personal, group, CBO, branch/foundation reserves and project-specific positions subject to ownership and product policy. Credit eligible accumulation contributions immediately and 100%, including CBO savings from MGR as its designated split. Maintain funded, available, locked, encumbered, maturing, frozen and recovery-restricted amounts, with reasons and release conditions. Create account, fund, view statements, withdraw back to wallet with policy/approval, close and settle. No double pledge or withdrawal of encumbered funds.
+
+Fixed deposit product terms include amount bounds, funding threshold, lock period, maturity, rate and accrual method, early exit/charge, eligibility/recovery, rollover consent. Interest-capable but independently disabled until approved terms. Maturity job credits wallet unless explicit rollover authorization, including credit to restricted wallet. Rollover creates new term and policy snapshot; no implied consent. Early exit only when product permits and charge accepted. Mandatory exact interest arithmetic/rounding schedule approved before live use; no fabricated rates. Maturity idempotent per term, reconcile principal/interest, release restrictions correctly. Test duplicate maturity, rollover, early exit restrictions, interest disabled, encumbrance collision, partial funding and grace/eligibility effects.
