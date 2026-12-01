@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+# These exact values were verified as commits in the UVSE API repository.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Verified API commit SHAs in the readiness ledger"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)docs/status/readiness-evidence-2026-11-25\\.json$"]
+regexes = ["^(0689420da10e1594b3f645b797e3976215898ce3|188eeb353bd2a0ca95329fba73d0b593d7e45e48|1a60f446e0cf72f82f272cefc5ad626c9d4d0cd7|8c989d6d1c2be98dd00b9e024a858435978a11d1|a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4)$"]
