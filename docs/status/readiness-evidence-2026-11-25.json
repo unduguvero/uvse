@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-02",
   "scope": "MOBILE-ONLY first production release: Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations.",
   "decision": {
     "status": "NO-GO",
-    "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. Finance v1.0 P0 audit is complete; local P1-P8 slices include tested eligibility/activation, MGR allocation and payout, personal/Group/CBO/Branch/Foundation savings owner mappings, a personal-goal withdrawal quota, a tested approved-completion gate for full-goal settlement, partial read-only journal/provider reconciliation, H08 Foundation CBO subscription policy versioning and recurring obligation generation, H01/H02 versioned Grow catalogue, proposal linkage, enrollment and H03 exact-version terms consent (not payment authorization), I01/I02 member-attributed direct share purchases, and P8 lending checks for 3x/explicit-4x collateral, member/restriction/guarantor/recovery policy, migration 0085 CBO-scoped disabled product drafts, recent-MFA draft APIs, and a member catalogue that filters to complete published enabled policies; migration 0086 adds exact-version nonbinding member application drafts and owner-scoped history. PostgreSQL enforces one active loan per borrower, including concurrent inserts. The focused serial PostgreSQL selection passed 41 tests, including empty application-migration downgrade/re-upgrade, metadata drift, direct-CBO and Group-selected member scope checks; Group liability remains unavailable. Guarantees and the loan approval lifecycle remain absent, no API publishes/enables products, and lending remains disabled. The early-withdrawal API remains disabled until an approved business timezone is configured; subscription payments, overdue reminders/escalation, authorized statement-import API, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator approvals, emergency exceptions, collective-goal approval, remaining P8 lending lifecycle, and wider P0-P9 acceptance remain open, so this work does not advance release. A complete serial API/PostgreSQL suite (1,157 passing tests) and current CI static checks also pass on an uncommitted local feature worktree; P9 committed-head acceptance and its remaining operational/product gates remain open.",
+    "reason": "HCode HTTPS readiness, current Android installs and standalone cold starts are verified. Genuine Kawangware Client readback and isolated native finance results are partial acceptance. Remaining genuine roles and independent finance, real provider settlement, exact hosted backup restoration, independent security review and attributable release approvals keep production NO-GO.",
     "approval": null
   },
   "source_repositories": [
@@ -463,6 +463,52 @@
         "uvse-api": "8c989d6d1c2be98dd00b9e024a858435978a11d1",
         "uvse": "d9ef2e0f8d1e6467b19c03c945b5b5afe3e8635b"
       }
+    },
+    {
+      "id": "presentation-android-a16-2026-12-01",
+      "date": "2026-12-01",
+      "kind": "device_smoke",
+      "title": "Standalone UVSE Admin v11 and Client v10 on the physical Samsung A16",
+      "document": "docs/status/2026-12-01-presentation-closeout.md",
+      "summary": "Both exact signed artifacts coexisted and cold-started. Admin opened its branded entry screen. Client reopened the genuine Kawangware chairperson, five V8 tabs and a verified identity status. The installed binaries have separate private assembly provenance. The mobile SHA is the reviewed source integration.",
+      "repository_shas": {
+        "uvse-mobile": "264a4cca49920caa74db3ff76a21b51b141c356d"
+      }
+    },
+    {
+      "id": "presentation-native-provider-contract-2026-12-02",
+      "date": "2026-12-02",
+      "kind": "local_postgres_test_report",
+      "title": "Native deposit, withdrawal and full reversal in isolated Android QA",
+      "document": "docs/status/2026-12-01-presentation-closeout.md",
+      "summary": "Signed Android QA on the disposable PostgreSQL API verified a deposit, withdrawal fee and hold, mismatched and unknown callbacks, one full reversal including fee, balanced journals, replay and cold-launched history. Real provider settlement and destination verification remain open. The API SHA is the exact serving base with the separately recorded goal-withdrawal patch.",
+      "repository_shas": {
+        "uvse-api": "b5769c1484447dbfa34a8471aef168282b18c8ef",
+        "uvse-mobile": "264a4cca49920caa74db3ff76a21b51b141c356d"
+      }
+    },
+    {
+      "id": "presentation-hosted-https-2026-12-02",
+      "date": "2026-12-02",
+      "kind": "hosted_test",
+      "title": "UVSE HCode HTTPS, legal publication and recovery boundary",
+      "document": "docs/status/2026-12-01-presentation-closeout.md",
+      "summary": "HCode HTTPS readiness and current v1.0.2 legal hashes passed using the separately provisioned UVSE database. The migration head is 0100_finance_fixed_deposit. Disposable recovery passed and the exact provider backup restore remains open.",
+      "repository_shas": {
+        "uvse-api": "b5769c1484447dbfa34a8471aef168282b18c8ef"
+      }
+    },
+    {
+      "id": "presentation-genuine-uvse-role-and-kyc-2026-12-01",
+      "date": "2026-12-01",
+      "kind": "device_smoke",
+      "title": "Genuine UVSE Admin and Client onboarding, scopes and Kawangware KYC",
+      "document": "docs/status/2026-12-01-presentation-closeout.md",
+      "summary": "Earlier signed builds verified genuine Platform, Foundation and Branch roles, member activation, authorized manual Admin review and the Kawangware chairperson assignment. Current Client v10 reopened the verified identity status. CBO, Imara and remaining negative and recovery cases are open.",
+      "repository_shas": {
+        "uvse-api": "b5769c1484447dbfa34a8471aef168282b18c8ef",
+        "uvse-mobile": "264a4cca49920caa74db3ff76a21b51b141c356d"
+      }
     }
   ],
   "gates": [
@@ -472,15 +518,17 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "blocked",
-      "summary": "The publication bridge and PostgreSQL consent path are implemented, but no owner-approved effective legal publication and complete consent journey are evidenced in the migration report.",
+      "summary": "The owner-approved Privacy Policy and Terms v1.0.2 are effective. The served text hashes match the approved publication, and genuine accounts exercised both audience onboarding paths. Complete consent and stale-version release acceptance remain open.",
       "remaining_proof": [
-        "Obtain legal approval for current Privacy and Terms content.",
-        "Prove deterministic Sanity-to-FastAPI publication, source/content hash provenance, stale-version denial and immutable PostgreSQL consent for both audiences."
+        "Verify stale-version denial and immutable PostgreSQL consent for the remaining genuine audience paths on the exact current release.",
+        "Retain independent legal and release approval evidence."
       ],
       "evidence": [
         "onboarding-requirements",
         "feature-matrix",
-        "production-audit"
+        "production-audit",
+        "presentation-hosted-https-2026-12-02",
+        "presentation-genuine-uvse-role-and-kyc-2026-12-01"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -494,16 +542,17 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "pending",
-      "summary": "Many API and mobile stages are implemented and tested separately; the complete invite-to-activation journey has not been accepted on device with persisted evidence.",
+      "summary": "Genuine Admin and Client accounts completed onboarding on earlier signed Android releases. The current Client reopened its verified Kawangware workspace. The full audited role matrix, resume and returning Admin sign-in remain open.",
       "remaining_proof": [
-        "Complete both audience journeys through profile, legal consent, MFA/recovery/PIN, summary and explicit atomic activation.",
-        "Verify expiry, replay, audience/scope denial, resume and persisted consent/audit state on a guarded disposable database and supported device."
+        "Complete the remaining genuine CBO and Imara scopes and returning Admin sign-in on the current signed build.",
+        "Verify expiry, replay, audience/scope denial, resume and persisted consent/audit state on the guarded fixture and supported device."
       ],
       "evidence": [
         "onboarding-requirements",
         "feature-matrix",
         "android-emulator-smoke",
-        "postmerge-safe-suite"
+        "postmerge-safe-suite",
+        "presentation-genuine-uvse-role-and-kyc-2026-12-01"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -539,17 +588,18 @@
       "launch_gate": true,
       "implementation_status": "implemented",
       "acceptance_status": "pending",
-      "summary": "FastAPI, Mobile and the scoped Studio proxy are reported implemented and automated checks passed; physical upload/review, full denial/revocation/audit evidence and independent security acceptance remain open.",
+      "summary": "A genuine Kawangware member submitted identity evidence in Profile and the authorized Branch Admin made the manual decision. Client v10 reopened verified status. The full document matrix, denial, revocation and independent security checks remain open.",
       "activation_rule": "KYC remains optional during account activation. KRA PIN and matching certificate are optional as a pair for either identity route; if provided, an authorized reviewer manually checks the official KRA PIN Checker.",
       "remaining_proof": [
-        "Exercise the National ID and passport image/PDF matrix, correction and review with synthetic fixtures on supported devices.",
-        "Verify owner/reviewer scope, revocation, audit, encryption, redaction and no ordinary Sanity dataset asset storage; obtain independent security acceptance."
+        "Exercise the complete National ID, passport and optional KRA pair, correction, and review matrix on supported devices.",
+        "Verify owner/reviewer scope, revocation, audit, encryption, redaction and private storage. Obtain independent security acceptance."
       ],
       "evidence": [
         "kyc-identity-requirements",
         "kyc-upload-requirements",
         "feature-matrix",
-        "production-audit"
+        "production-audit",
+        "presentation-genuine-uvse-role-and-kyc-2026-12-01"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -628,7 +678,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "The API has exact-money, ledger, wallet, holds, fees, policy quotes, transfers, deposits, withdrawals, provider reversal primitives and partial provider-statement matching. Finance v1.0 P0 audit is complete. The uncommitted local feature worktree includes tested 72-hour approval expiry, eligibility/activation-fee slices, MGR 50/25/25 allocation, cycle-bound automatic payout/scheduling, savings owner mappings, an initial personal-goal withdrawal quota, posted-journal imbalance findings, normalized non-mutating statement-to-intent/journal matching, H08 Foundation subscription policy and recurring obligation generation, H01/H02 Grow catalogue/proposal/enrollment, P7 share-capital positions/purchases/aggregates, and the P8 lending-policy and disabled product-draft foundation, plus migration 0086 exact-version member application drafts, approved-loan records, owner-scoped history and one-active-loan database enforcement, covered by 41 focused PostgreSQL tests including an empty migration downgrade/re-upgrade, metadata drift, a concurrent insertion race, and Group-member CBO ancestry. The goal calendar timezone is unconfigured and its endpoint fails closed; subscription payment/settlement, overdue reminders/escalation, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator queue/correction approval, emergency exceptions, collective-goal approval, the remaining P8 lending lifecycle, broader restriction coverage (same-Foundation member-to-member credit to a restricted wallet now has focused PostgreSQL HTTP coverage), API E2E and P9 acceptance remain open.",
+      "summary": "Current HCode config uses the approved Africa/Nairobi personal-goal calendar. The signed QA Client and disposable PostgreSQL verified goal withdrawal and settlement, CBO subscription, share purchase, and simulated provider deposit, payout and full reversal. The Finance decision matrix retains unresolved policy, lending, reconciliation governance and genuine approval gaps.",
       "remaining_proof": [
         "Implement and verify all 97 approved backend decisions P0-P9; P0 audit is complete and P1-P8 are in progress, with current row-level evidence in the Finance v1.0 decision matrix.",
         "Complete guarded PostgreSQL quote-to-confirm, approval, journal, receipt, hold, restriction, callback/reversal and provider reconciliation paths.",
@@ -654,7 +704,9 @@
         "finance-v1-p6-cbo-subscription-obligations",
         "finance-v1-p6-grow-program-catalogue",
         "finance-v1-p6-grow-program-enrollment",
-        "finance-v1-p6-grow-proposals"
+        "finance-v1-p6-grow-proposals",
+        "presentation-native-provider-contract-2026-12-02",
+        "presentation-hosted-https-2026-12-02"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -667,7 +719,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "pending",
-      "summary": "Sandbox providers, callbacks, an event outbox, email delivery and contribution reminder timers exist. P1 now provides tested reference jobs, worker fencing/heartbeats and durable schedule cursors with bounded catch-up. Provider statement imports now enqueue a lease-fenced reconciliation job, while recurring statement-window scheduling, worker deployment/monitoring, the operator exception queue and independent correction approval remain open.",
+      "summary": "The isolated Android journey exercised matching and mismatched provider results, exact posting and replay. Resend delivered the separately authorized invitations. Real provider enablement, financial clearing, recurring reconciliation and durable-worker operations remain open.",
       "remaining_proof": [
         "Run only separately approved bounded M-Pesa and Resend sandbox journeys with idempotent callback/status/reversal evidence.",
         "Wire approved product handlers to durable jobs and prove deployed worker retries, graceful restart, monitoring, dead-letter alerting, recipient audit, duplicate handling and support ownership."
@@ -679,7 +731,8 @@
         "finance-v1-p0-audit",
         "finance-v1-p1-durable-jobs",
         "finance-v1-p1-schedules",
-        "finance-v1-p1-foundation-wallet"
+        "finance-v1-p1-foundation-wallet",
+        "presentation-native-provider-contract-2026-12-02"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -769,14 +822,15 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Current launch evidence does not establish production deployment, a backup/PITR restore drill, incident/on-call support or monitored-worker operations.",
+      "summary": "The fresh UVSE HCode API passes HTTPS and uses a separate private database and restricted runtime role. A comparable disposable recovery passed. Exact provider restore, monitored operations and incident ownership remain open.",
       "remaining_proof": [
-        "Prove production-like deployment, least-privilege runtime and migration DB identities, secret handling, TLS and webhook controls.",
-        "Complete an independently evidenced backup/restore drill, monitoring/SLO alert, incident exercise and staffed on-call/support process."
+        "Restore the exact HCode backup in an isolated target with the required provider access.",
+        "Complete independently evidenced monitoring, incident exercise and staffed on-call/support acceptance."
       ],
       "evidence": [
         "production-audit",
-        "production-execution-plan"
+        "production-execution-plan",
+        "presentation-hosted-https-2026-12-02"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -789,15 +843,16 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "device_tested_partial",
-      "summary": "Both debug APKs built and a no-wipe emulator reached empty sign-in screens with the API unavailable; there are no signed release artifact digests or authenticated physical-device journeys.",
+      "summary": "Signed standalone UVSE Admin v11 and Client v10 coexisted and cold-started on the Samsung A16 with exact artifact digests. Client reopened the real Kawangware chairperson and verified identity. Admin reached its branded entry. The complete current-build journey remains open.",
       "remaining_proof": [
-        "Build and install signed Client/Admin release artifacts with embedded JavaScript; capture exact SHAs and artifact digests.",
-        "Complete supported physical-device role journeys, accessibility/error states, rollback and distribution acceptance. Keep iOS separate unless included by owner decision."
+        "Complete the current physical Admin sign-in and the remaining scoped role and cross-app journeys.",
+        "Verify release accessibility and error states, rollback and distribution acceptance. Keep iOS separate unless included by owner decision."
       ],
       "evidence": [
         "android-debug-builds",
         "android-emulator-smoke",
-        "mobile-only-scope"
+        "mobile-only-scope",
+        "presentation-android-a16-2026-12-01"
       ],
       "owner_repositories": [
         "uvse-mobile",
@@ -924,5 +979,5 @@
     "Web Admin/Client parity and Control Center, Starlight and MCP remain deferred and are not mobile-release blockers absent a demonstrated essential dependency.",
     "Workspace migration, successful report generation, local test reports, debug APKs and empty sign-in screenshots do not establish production readiness."
   ],
-  "reason": "Mandatory owner approvals and end-to-end, security, provider, operational, recovery and signed-device evidence remain open. Finance v1.0 P0 audit is complete; local P1-P8 slices include tested eligibility/activation, MGR allocation and payout, personal/Group/CBO/Branch/Foundation savings owner mappings, a personal-goal withdrawal quota, a tested approved-completion gate for full-goal settlement, partial read-only journal/provider reconciliation, H08 Foundation CBO subscription policy versioning and recurring obligation generation, H01/H02 versioned Grow catalogue/enrollment and H03 exact-version terms consent, I01/I02 member-attributed share-capital purchase/aggregates, and the P8 lending-policy and disabled product-draft foundation, plus migration 0086 exact-version member application drafts, approved-loan records, owner-scoped history and one-active-loan database enforcement. Only nonbinding application drafts and approved-loan records exist; guarantees and the remaining loan lifecycle are unimplemented, with lending disabled. The early-withdrawal API remains disabled until an approved business timezone is configured; subscription payments, overdue reminders/escalation, authorized statement-import API, source-file retention/adapters, recurring statement-window scheduling and worker deployment, operator approvals, emergency exceptions, collective-goal approval and wider P0-P9 acceptance remain open, so this work does not advance release."
+  "reason": "HCode HTTPS readiness, current Android installs and standalone cold starts are verified. Genuine Kawangware Client readback and isolated native finance results are partial acceptance. Remaining genuine roles and independent finance, real provider settlement, exact hosted backup restoration, independent security review and attributable release approvals keep production NO-GO."
 }
