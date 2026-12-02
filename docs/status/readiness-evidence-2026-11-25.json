@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "scope": "MOBILE-ONLY first production release: Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations.",
   "decision": {
     "status": "NO-GO",
-    "reason": "HCode HTTPS readiness, current Android installs and standalone cold starts are verified. Genuine Kawangware Client readback and isolated native finance results are partial acceptance. Remaining genuine roles and independent finance, real provider settlement, exact hosted backup restoration, independent security review and attributable release approvals keep production NO-GO.",
+    "reason": "Exact-source repository verification, public readiness and static APK identity checks are recorded separately from dated supplied physical observations. Genuine role/business acceptance, provider settlement, hosted backup restoration, complete artifact/source binding, production signing, independent legal/security review and attributable release approvals remain open; production stays NO-GO.",
     "approval": null
   },
   "source_repositories": [
     {
       "name": "uvse-api",
       "branch": "main",
-      "sha": "a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4",
+      "sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
       "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"
     },
     {
       "name": "uvse-design-tokens",
       "branch": "main",
-      "sha": "2885bc88550fc8a9bd0558add84dfc83a3e3596e",
+      "sha": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
       "role": "Neutral design-token package; web-only adoption is deferred"
     },
     {
@@ -35,20 +35,21 @@
     {
       "name": "uvse-surfacekit",
       "branch": "main",
-      "sha": "930dd9508ce1b8c58b7eeee30629e4fb8b1653d4",
+      "sha": "791ce3847373a180c4be602f6b5bd8afe67651b6",
       "role": "Browser UI library; first-launch host adoption is deferred"
     },
     {
       "name": "uvse-web",
       "branch": "main",
-      "sha": "fbefdc9b5375126b8788f138eb1b4ca784f07575",
+      "sha": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
       "role": "Sanity Studio legal/KYC support; general Web business parity is deferred"
     },
     {
       "name": "uvse",
-      "branch": "main",
-      "sha": "fa1270f9e8d5424c549f3f1b6f1c59f44a2a22a0",
-      "role": "Documentation and engineering coordination hub"
+      "branch": "develop",
+      "sha": "8f2b04717e60346d225306282885ca17d3e363d2",
+      "role": "Documentation and engineering coordination hub",
+      "snapshot_note": "Pre-addendum verified baseline; later publication checks are recorded separately."
     }
   ],
   "evidence": [
@@ -508,6 +509,23 @@
       "repository_shas": {
         "uvse-api": "b5769c1484447dbfa34a8471aef168282b18c8ef",
         "uvse-mobile": "264a4cca49920caa74db3ff76a21b51b141c356d"
+      }
+    },
+    {
+      "id": "repository-reconciliation-2026-12-03",
+      "date": "2026-12-03",
+      "kind": "repository_verification_report",
+      "title": "Source reconciliation, current hosted observations and supplied artifact cross-check",
+      "document": "docs/status/2026-12-03-repository-reconciliation.md",
+      "summary": "Records exact repository source/checks, point-in-time HCode metadata and public health, five matching API runtime-file digests, current UVSE APK hash/signature/package verification and dated supplied partial device evidence. Hosted restore, whole-artifact/source attestation, genuine business acceptance, production signing and independent release approvals remain open. The UVSE source SHA is the pre-addendum verified develop baseline; later publication checks are separate. Gate states and NO-GO are unchanged.",
+      "repository_shas": {
+        "uvse-api": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+        "uvse-design-tokens": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
+        "uvse-mobile": "e7ccc786bc19b90f2df83544156bde6df78547cc",
+        "uvse-nativekit": "af026aa8aedf9605f1df32846c8d929f89efde4f",
+        "uvse-surfacekit": "791ce3847373a180c4be602f6b5bd8afe67651b6",
+        "uvse-web": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
+        "uvse": "8f2b04717e60346d225306282885ca17d3e363d2"
       }
     }
   ],
@@ -979,5 +997,5 @@
     "Web Admin/Client parity and Control Center, Starlight and MCP remain deferred and are not mobile-release blockers absent a demonstrated essential dependency.",
     "Workspace migration, successful report generation, local test reports, debug APKs and empty sign-in screenshots do not establish production readiness."
   ],
-  "reason": "HCode HTTPS readiness, current Android installs and standalone cold starts are verified. Genuine Kawangware Client readback and isolated native finance results are partial acceptance. Remaining genuine roles and independent finance, real provider settlement, exact hosted backup restoration, independent security review and attributable release approvals keep production NO-GO."
+  "reason": "Exact-source repository verification, public readiness and static APK identity checks are recorded separately from dated supplied physical observations. Genuine role/business acceptance, provider settlement, hosted backup restoration, complete artifact/source binding, production signing, independent legal/security review and attributable release approvals remain open; production stays NO-GO."
 }
