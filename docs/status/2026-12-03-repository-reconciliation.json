@@ -366,7 +366,7 @@
     {
       "repository": "uvse",
       "finality": "pre_addendum_baseline",
-      "summary": "This row records the immutable pre-addendum develop baseline, preserving the December 1 presentation checkpoint and prior readiness evidence. Its historical documentation CI for that commit passed 43 contract tests, local links in 93 Markdown files, JSON validation, compilation, the secret scan and NO-GO rendering. Main/staging were older at that baseline. Publication of this nine-file addendum and subsequent lifecycle checks are recorded separately to avoid claiming its own future verification.",
+      "summary": "This row records the immutable pre-addendum develop baseline, preserving the December 1 presentation checkpoint and prior readiness evidence. Its historical documentation CI for that commit passed 43 contract tests, local links in 93 Markdown files, JSON validation, compilation, the secret scan and NO-GO rendering. Main/staging were older at that baseline. Publication of this addendum and subsequent lifecycle checks are recorded separately to avoid claiming its own future verification.",
       "branches": {
         "main": {
           "sha": "fa1270f9e8d5424c549f3f1b6f1c59f44a2a22a0",

@@ -1,7 +1,7 @@
 [extend]
 useDefault = true
 
-# These exact values were verified as commits in the UVSE API repository.
+# These exact values were verified as repository commits, not credentials.
 [[rules]]
 id = "generic-api-key"
 
@@ -10,4 +10,18 @@ description = "Verified API commit SHAs in the readiness ledger"
 condition = "AND"
 regexTarget = "secret"
 paths = ["(?:^|/)docs/status/readiness-evidence-2026-11-25\\.json$"]
-regexes = ["^(0689420da10e1594b3f645b797e3976215898ce3|188eeb353bd2a0ca95329fba73d0b593d7e45e48|1a60f446e0cf72f82f272cefc5ad626c9d4d0cd7|8c989d6d1c2be98dd00b9e024a858435978a11d1|a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4|b5769c1484447dbfa34a8471aef168282b18c8ef)$"]
+regexes = ["^(0689420da10e1594b3f645b797e3976215898ce3|188eeb353bd2a0ca95329fba73d0b593d7e45e48|1a60f446e0cf72f82f272cefc5ad626c9d4d0cd7|8c989d6d1c2be98dd00b9e024a858435978a11d1|a26ea19f8e13ff9c5639b90f9f6d55f052a0c2e4|b5769c1484447dbfa34a8471aef168282b18c8ef|2315ea58dc5dbc41caeea64e4bb89eedf16972b6|2ba0f0ee1a22c5f523b86912a385f94b7e5030f3)$"]
+
+[[rules.allowlists]]
+description = "Verified design-token commit SHAs in the readiness ledger"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)docs/status/readiness-evidence-2026-11-25\\.json$"]
+regexes = ["^(73090fdf40c083d13efdca1b2abbfd9515c0fb4b|4755c296715f82180bb68f89d7d1e145be6b26f4|35c3321486ec8b7eb543fc4f9449a30a5e0bd124)$"]
+
+[[rules.allowlists]]
+description = "Verified baseline commit SHAs in the production master prompt"
+condition = "AND"
+regexTarget = "secret"
+paths = ["(?:^|/)docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20\\.md$"]
+regexes = ["^(3b143ca876eae31e8f7150bfaca68989a565c82b|34bc989be190ee19b5ecb4434fa9f0d6a5c767ee)$"]
