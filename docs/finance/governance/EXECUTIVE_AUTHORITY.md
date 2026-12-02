@@ -1,0 +1,5 @@
+# Executive authority and membership
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Chairperson, Secretary and Treasurer have equal rights to initiate requests within their elected scope. Membership/appointment validity and role capacity checked at request and execution. Group Leader and CBO Admin approve as independent actors; if same identity initiated, escalate to an independent authorized approver. Do not substitute a destination wallet approver. Cross-approval for source Group → CBO is permitted via Group Leader. Revoked or expired appointments cannot execute stale requests. Preserve historic actor identity, appointment and scope snapshots. Dual-role administrator acts under ordinary member financial rules when participating in Grow. Distinguish technical platform admin from custody authority. UI permissions reflect backend capabilities. Test all three offices, cross-scope denial, self-approval even across role bindings, role revocation, escalation, destination-only approver denial and independent execution. See approval matrix.

@@ -1,0 +1,5 @@
+# Notifications and scheduling
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+PostgreSQL in-app notifications + Resend email initially; optional SMS/push later. Use transactional outbox for committed events; never send success before financial commit. Dedup per event/recipient/channel/template, record delivery attempt, retry bounded with backoff, permanent failure and manual review. No sensitive financial data in previews, respect scope/preferences and required notices. Deep links require authorization. Events: deposits/transfers/withdrawals, fee/approval, activation/KYC notice/grace, contributions due/partial/overdue, 6h collection warning, MGR cycle/pot/payout, penalty/recovery/strike/eviction, savings maturity, goals, programs/matching, subscriptions, shares, loans/guarantees, reconciliation and disputes. Recurring schedules reference business deadlines and policy versions, not last worker run; use timezone-aware instants. Test delayed/duplicate delivery, retry, preference, scope, outbox rollback and no financial duplication on notification failure. See durable workers.

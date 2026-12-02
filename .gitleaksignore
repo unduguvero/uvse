@@ -1,0 +1,2 @@
+# Verified source commit IDs are scoped by exact path and value in .gitleaks.toml.
+# Line-number fingerprints are absent because documentation edits move lines.

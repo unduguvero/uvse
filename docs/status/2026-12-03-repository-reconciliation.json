@@ -1,0 +1,1731 @@
+{
+  "schema_version": 1,
+  "draft": false,
+  "generated_at_utc": "2026-12-02T22:42:20.489041+00:00",
+  "generated_at_africa_nairobi": "2026-12-03T01:42:20.489041+03:00",
+  "scope": "Eight independent Undugu Vero repositories; Client/Admin mobile launch with FastAPI and essential operations. General Web parity and hub application work remain deferred.",
+  "production_decision": "NO-GO",
+  "gate_state_changes": false,
+  "owner_release_approval": null,
+  "launch_gates": [
+    {
+      "id": "approved-legal-consent",
+      "name": "Sanity-approved Privacy/Terms publication and immutable consent",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "blocked",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-web",
+        "uvse"
+      ]
+    },
+    {
+      "id": "invited-onboarding-activation",
+      "name": "Full invited Client/Admin onboarding and explicit activation",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile",
+        "uvse-web"
+      ]
+    },
+    {
+      "id": "private-avatar",
+      "name": "Optional private own-profile avatar in onboarding and Settings",
+      "launch_gate": true,
+      "implementation_status": "implemented",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "optional-kyc",
+      "name": "National ID/passport KYC, private evidence and authorized review",
+      "launch_gate": true,
+      "implementation_status": "implemented",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile",
+        "uvse-web"
+      ]
+    },
+    {
+      "id": "identity-session-security",
+      "name": "Audience separation, TOTP, recovery, Wallet PIN and session lifecycle",
+      "launch_gate": true,
+      "implementation_status": "implemented",
+      "acceptance_status": "unverified",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "identifiers-recipient-lookup",
+      "name": "Stable usernames, wallet account numbers and scoped recipient selection",
+      "launch_gate": true,
+      "implementation_status": "implemented",
+      "acceptance_status": "local_tests_reported",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "community-membership",
+      "name": "Organization hierarchy, membership, staff and role-scoped community actions",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "unverified",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "finance-ledger-approvals",
+      "name": "Mobile finance, exact ledger, approvals, reconciliation and Admin queue",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "unverified",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "providers-workers-notifications",
+      "name": "M-Pesa/Resend sandbox, callbacks, settlement and durable workers",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "grow-programs",
+      "name": "Supported contributions, goals and MGR lifecycle",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "unverified",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "support-audit-reporting",
+      "name": "Support, disputes, recipient audit, reporting and recovery process",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    },
+    {
+      "id": "independent-legal-security-review",
+      "name": "Independent security, legal, custody, privacy and compliance approvals",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "blocked",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-web",
+        "uvse"
+      ]
+    },
+    {
+      "id": "production-operations-recovery",
+      "name": "Production hosting, TLS, secrets, database recovery and on-call operations",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "unverified",
+      "owner_repositories": [
+        "uvse-api",
+        "uvse"
+      ]
+    },
+    {
+      "id": "signed-release-device-acceptance",
+      "name": "Signed Client/Admin release artifacts and supported Android device acceptance",
+      "launch_gate": true,
+      "implementation_status": "partial",
+      "acceptance_status": "device_tested_partial",
+      "owner_repositories": [
+        "uvse-mobile",
+        "uvse-nativekit"
+      ]
+    },
+    {
+      "id": "ios-scope-decision",
+      "name": "iOS inclusion or approved Android-only release scope",
+      "launch_gate": true,
+      "implementation_status": "unknown",
+      "acceptance_status": "blocked",
+      "owner_repositories": [
+        "uvse-mobile",
+        "uvse"
+      ]
+    },
+    {
+      "id": "release-owner-decision",
+      "name": "Final owner-authorized mobile-only production GO decision",
+      "launch_gate": true,
+      "implementation_status": "planned",
+      "acceptance_status": "pending",
+      "owner_repositories": [
+        "uvse"
+      ]
+    }
+  ],
+  "deferred_work": [
+    {
+      "id": "web-parity",
+      "name": "Web Admin and Client business-flow parity",
+      "status": "deferred",
+      "summary": "Deferred from the first mobile-only release; retain only demonstrated essential legal/editorial dependencies.",
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse-web"
+      ]
+    },
+    {
+      "id": "hub-console-mcp",
+      "name": "Control Center, hosted Starlight site and MCP operations gateway",
+      "status": "deferred",
+      "summary": "These are separate future workstreams and are not deployed by the coordination repository.",
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit"
+      ],
+      "owner_repositories": [
+        "uvse"
+      ]
+    },
+    {
+      "id": "web-library-adoption",
+      "name": "SurfaceKit host adoption and design-token refresh for Web",
+      "status": "deferred",
+      "summary": "No first-launch blocker unless a specific mobile runtime dependency is demonstrated.",
+      "evidence": [
+        "mobile-only-scope",
+        "production-audit",
+        "workspace-migration"
+      ],
+      "owner_repositories": [
+        "uvse-web",
+        "uvse-surfacekit",
+        "uvse-design-tokens"
+      ]
+    },
+    {
+      "id": "unsupported-products",
+      "name": "Unsupported savings, loans, investments and other unapproved modules",
+      "status": "deferred",
+      "summary": "Keep unavailable unless separately approved; do not imply successful or production-ready workflows.",
+      "evidence": [
+        "mobile-only-scope",
+        "feature-matrix"
+      ],
+      "owner_repositories": [
+        "uvse-api",
+        "uvse-mobile"
+      ]
+    }
+  ],
+  "documentation_source_baseline": {
+    "repository": "uvse",
+    "branch": "develop",
+    "sha": "8f2b04717e60346d225306282885ca17d3e363d2",
+    "tree": "303edd4a8e269fa8ca85475f36ad0deb9fb9d759",
+    "interpretation": "Pre-addendum verified baseline. This report does not claim its own later publication checks; final publication inventory records them separately."
+  },
+  "repositories": [
+    {
+      "repository": "unduguvero-workspace",
+      "finality": "verified",
+      "observed_through_utc": "2026-12-02T21:54:00Z",
+      "summary": "All three lifecycle branches share the reviewed 50-file develop tree and retain their histories. Required candidate and actual staging/main push checks passed. The success on the recorded develop commit is historical from November 29. Local validation passed 48 Python tests plus root-configuration restoration, shell syntax and compilation checks. This coordination repository does not confer product acceptance.",
+      "branches": {
+        "develop": {
+          "sha": "7e79327f01c2e5e7a3f1293768552703b32aeb66",
+          "tree": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+          "runs": [
+            {
+              "id": 46209090883,
+              "name": "Workspace root configuration CI",
+              "event": "push",
+              "head_sha": "7e79327f01c2e5e7a3f1293768552703b32aeb66",
+              "head_branch": "develop",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-29T01:00:12Z",
+              "run_started_at": "2026-11-29T01:00:12Z",
+              "updated_at": "2026-11-29T01:00:26Z",
+              "url": "https://github.com/unduguvero/unduguvero-workspace/actions/runs/46209090883",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "3b6d5bc57f487175a73a084a178e90e5bc8ac871",
+          "tree": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+          "runs": [
+            {
+              "id": 46978694324,
+              "name": "Workspace root configuration CI",
+              "event": "push",
+              "head_sha": "3b6d5bc57f487175a73a084a178e90e5bc8ac871",
+              "head_branch": "staging",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:50:34Z",
+              "run_started_at": "2026-12-02T21:50:34Z",
+              "updated_at": "2026-12-02T21:50:50Z",
+              "url": "https://github.com/unduguvero/unduguvero-workspace/actions/runs/46978694324",
+              "evidence_scope": "fresh push evidence for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+          "tree": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+          "runs": [
+            {
+              "id": 46979025891,
+              "name": "Workspace root configuration CI",
+              "event": "push",
+              "head_sha": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:52:25Z",
+              "run_started_at": "2026-12-02T21:52:25Z",
+              "updated_at": "2026-12-02T21:52:42Z",
+              "url": "https://github.com/unduguvero/unduguvero-workspace/actions/runs/46979025891",
+              "evidence_scope": "fresh push evidence for this commit"
+            }
+          ]
+        }
+      },
+      "pull_requests": [
+        {
+          "number": 10,
+          "state": "merged",
+          "merge_commit": "3b6d5bc57f487175a73a084a178e90e5bc8ac871",
+          "tree": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+          "candidate_ci": {
+            "id": 46978375119,
+            "head_sha": "c2fd68f66935e5c0da82240fa9020478626cd92b",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        },
+        {
+          "number": 11,
+          "state": "merged",
+          "merge_commit": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+          "tree": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+          "candidate_ci": {
+            "id": 46978761701,
+            "head_sha": "3b6d5bc57f487175a73a084a178e90e5bc8ac871",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        }
+      ],
+      "open_pull_requests": 0,
+      "verification": {
+        "make_test": "passed",
+        "python_tests": 48,
+        "shell_syntax": "passed",
+        "python_compilation": "passed",
+        "restore_root_config": "passed"
+      },
+      "preservation": {
+        "all_three_histories": true,
+        "source_blobs": 50,
+        "effective_ignore_patterns": 12,
+        "force_push": false,
+        "deleted_branches": false
+      }
+    },
+    {
+      "repository": "uvse",
+      "finality": "pre_addendum_baseline",
+      "summary": "This row records the immutable pre-addendum develop baseline, preserving the December 1 presentation checkpoint and prior readiness evidence. Its historical documentation CI for that commit passed 43 contract tests, local links in 93 Markdown files, JSON validation, compilation, the secret scan and NO-GO rendering. Main/staging were older at that baseline. Publication of this addendum and subsequent lifecycle checks are recorded separately to avoid claiming its own future verification.",
+      "branches": {
+        "main": {
+          "sha": "fa1270f9e8d5424c549f3f1b6f1c59f44a2a22a0",
+          "tree": "77da0343f2cd8095d6215ee1c7d1e181f6155dd3",
+          "runs": []
+        },
+        "develop": {
+          "sha": "8f2b04717e60346d225306282885ca17d3e363d2",
+          "tree": "303edd4a8e269fa8ca85475f36ad0deb9fb9d759",
+          "runs": [
+            {
+              "id": 46755795769,
+              "name": "UVSE documentation CI",
+              "event": "push",
+              "head_sha": "8f2b04717e60346d225306282885ca17d3e363d2",
+              "head_branch": "develop",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-01T22:04:21Z",
+              "run_started_at": "2026-12-01T22:04:21Z",
+              "updated_at": "2026-12-01T22:04:33Z",
+              "url": "https://github.com/unduguvero/uvse/actions/runs/46755795769",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "299b2397860d3e20ee8b367c94b0175335bf8dcf",
+          "tree": "77da0343f2cd8095d6215ee1c7d1e181f6155dd3",
+          "runs": []
+        }
+      },
+      "open_pull_requests_at_baseline": 0,
+      "preservation": {
+        "baseline_blobs": 112,
+        "unchanged_blobs": 105,
+        "modified_existing_blobs": 7,
+        "new_blobs": 2,
+        "unchanged_launch_gates": 16,
+        "prior_evidence_records_preserved": 39,
+        "new_evidence_records": 1,
+        "finance_decisions_unchanged": 97
+      }
+    },
+    {
+      "repository": "uvse-api",
+      "finality": "verified",
+      "observed_through_utc": "2026-12-02T22:41:23Z",
+      "summary": "All three lifecycle branches share the reviewed 572-blob develop tree and retain all histories. Fresh staging-candidate, actual staging, main-promotion and actual main checks passed. The actual main release matrix ran the full 1,271-test suite separately on PostgreSQL 16 and PostgreSQL 17; both passed, followed by the required verify gate. The actual main fast checks passed 365 unit/policy tests, strict typing across 283 files and Pyright with no errors or warnings. The success on the recorded develop commit is historical from December 2. All runs use guarded disposable CI databases; no hosted production database or financial acceptance was exercised.",
+      "branches": {
+        "develop": {
+          "sha": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66",
+          "tree": "7dfe2dc6036f86b64decfadabd20c1e05f0a8f25",
+          "runs": [
+            {
+              "id": 46808079539,
+              "name": "API Foundation CI",
+              "event": "push",
+              "head_sha": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66",
+              "head_branch": "develop",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T04:11:37Z",
+              "updated_at": "2026-12-02T04:30:56Z",
+              "url": "https://github.com/unduguvero/uvse-api/actions/runs/46808079539",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "b579011be713b37e18d156152fc12e9df9aa66ba",
+          "tree": "7dfe2dc6036f86b64decfadabd20c1e05f0a8f25",
+          "runs": [
+            {
+              "id": 46981016324,
+              "name": "API Foundation CI",
+              "event": "push",
+              "head_sha": "b579011be713b37e18d156152fc12e9df9aa66ba",
+              "head_branch": "staging",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T22:03:45Z",
+              "updated_at": "2026-12-02T22:22:05Z",
+              "url": "https://github.com/unduguvero/uvse-api/actions/runs/46981016324",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+          "tree": "7dfe2dc6036f86b64decfadabd20c1e05f0a8f25",
+          "runs": [
+            {
+              "id": 46984423084,
+              "event": "push",
+              "head_sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T22:23:14Z",
+              "updated_at": "2026-12-02T22:39:17Z",
+              "url": "https://github.com/unduguvero/uvse-api/actions/runs/46984423084",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        }
+      },
+      "pull_requests": [
+        {
+          "number": 17,
+          "state": "merged",
+          "summary": "History reconciliation into staging with the exact develop tree",
+          "merge_commit": "b579011be713b37e18d156152fc12e9df9aa66ba",
+          "tree": "7dfe2dc6036f86b64decfadabd20c1e05f0a8f25",
+          "candidate_ci": {
+            "id": 46977512155,
+            "head_sha": "f3506d31aa57502695bbfd1935834b798c0d4028",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        },
+        {
+          "number": 18,
+          "state": "merged",
+          "summary": "Staging promotion into main with the same reviewed tree",
+          "merge_commit": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+          "tree": "7dfe2dc6036f86b64decfadabd20c1e05f0a8f25",
+          "candidate_ci": {
+            "id": 46981126713,
+            "head_sha": "b579011be713b37e18d156152fc12e9df9aa66ba",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        }
+      ],
+      "open_pull_requests": 0,
+      "preservation": {
+        "all_three_histories": true,
+        "source_blobs": 572,
+        "effective_ignore_patterns": 16,
+        "product_or_workflow_changes": false,
+        "force_push": false,
+        "deleted_branches": false
+      },
+      "verification": {
+        "staging_candidate_test_counts": {
+          "unit_policy": 365,
+          "postgresql_16_compatibility": 56,
+          "postgresql_17_full": 1271
+        },
+        "main_candidate_postgresql_17_full": 1271,
+        "main_release_matrix_status": "success",
+        "actual_main": {
+          "run": 46984423084,
+          "head_sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+          "mode": "release-candidate",
+          "unit_policy_tests": 365,
+          "mypy_source_files": 283,
+          "pyright_errors": 0,
+          "pyright_warnings": 0,
+          "postgresql_16": {
+            "job": 143835188032,
+            "passed": 1271,
+            "test_duration_seconds": 656.99,
+            "completed_at": "2026-12-02T22:36:28Z"
+          },
+          "postgresql_17": {
+            "job": 143835187989,
+            "passed": 1271,
+            "test_duration_seconds": 820.27,
+            "completed_at": "2026-12-02T22:39:11Z"
+          },
+          "verify": {
+            "job": 143843758235,
+            "conclusion": "success",
+            "completed_at": "2026-12-02T22:39:17Z"
+          },
+          "disposable_databases_only": true
+        }
+      },
+      "all_branches": [
+        {
+          "name": "chore/reconcile-lifecycle-2026-12-03",
+          "sha": "f3506d31aa57502695bbfd1935834b798c0d4028",
+          "protected": false
+        },
+        {
+          "name": "develop",
+          "sha": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "b579011be713b37e18d156152fc12e9df9aa66ba",
+          "protected": false
+        }
+      ]
+    },
+    {
+      "repository": "uvse-design-tokens",
+      "finality": "verified",
+      "observed_through_utc": "2026-12-02T22:24:56.336580+00:00",
+      "summary": "All three lifecycle branches share the reviewed 20-blob develop tree and preserve their histories. Both promotion candidates and actual staging/main pushes passed the frozen dependency installation and repository pnpm check. The success on the recorded develop commit is historical from November 27. No product behavior, dependency or release-policy changes were introduced by the history reconciliation.",
+      "branches": {
+        "develop": {
+          "sha": "d217aeab7270273b12cfe32361bacc694b2d36c2",
+          "tree": "ef447c3c3d434c321bad460abadcdbeb5ec3796d",
+          "parents": [
+            "fd0134a2af2b28b695040ba8da98ca955c795d88",
+            "e5a668eafeaed2893f78b2b9c92615cec7cd3f55"
+          ],
+          "runs": [
+            {
+              "id": 45928881722,
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-27T02:31:58Z",
+              "updated_at": "2026-11-27T02:32:09Z",
+              "url": "https://github.com/unduguvero/uvse-design-tokens/actions/runs/45928881722",
+              "head_sha": "d217aeab7270273b12cfe32361bacc694b2d36c2",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "3364907dc1a1821aa57fe64288dc3986b1dad258",
+          "tree": "ef447c3c3d434c321bad460abadcdbeb5ec3796d",
+          "parents": [
+            "552ca064f9fddd7636ef7d587eca27432ebc5f83",
+            "7c017880e9a31ad7d3c444e96610d1a5cf1a1554"
+          ],
+          "runs": [
+            {
+              "id": 46978520693,
+              "name": "Tokens CI",
+              "event": "push",
+              "head_sha": "3364907dc1a1821aa57fe64288dc3986b1dad258",
+              "head_branch": "staging",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:49:37Z",
+              "updated_at": "2026-12-02T21:49:52Z",
+              "url": "https://github.com/unduguvero/uvse-design-tokens/actions/runs/46978520693",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
+          "tree": "ef447c3c3d434c321bad460abadcdbeb5ec3796d",
+          "parents": [
+            "2885bc88550fc8a9bd0558add84dfc83a3e3596e",
+            "3364907dc1a1821aa57fe64288dc3986b1dad258"
+          ],
+          "runs": [
+            {
+              "id": 46979093732,
+              "name": "Tokens CI",
+              "event": "push",
+              "head_sha": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:52:48Z",
+              "updated_at": "2026-12-02T21:53:08Z",
+              "url": "https://github.com/unduguvero/uvse-design-tokens/actions/runs/46979093732",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        }
+      },
+      "pull_requests": [
+        {
+          "number": 7,
+          "state": "merged",
+          "merge_commit": "3364907dc1a1821aa57fe64288dc3986b1dad258",
+          "tree": "ef447c3c3d434c321bad460abadcdbeb5ec3796d",
+          "candidate_ci": {
+            "id": 46978060012,
+            "head_sha": "7c017880e9a31ad7d3c444e96610d1a5cf1a1554",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        },
+        {
+          "number": 8,
+          "state": "merged",
+          "merge_commit": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
+          "tree": "ef447c3c3d434c321bad460abadcdbeb5ec3796d",
+          "candidate_ci": {
+            "id": 46978670715,
+            "head_sha": "3364907dc1a1821aa57fe64288dc3986b1dad258",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        }
+      ],
+      "open_pull_requests": 0
+    },
+    {
+      "repository": "uvse-mobile",
+      "finality": "blocked",
+      "observed_through_utc": "2026-12-02 22:25:55 UTC",
+      "summary": "The reviewed two-file candidate updates four Expo catalogue patch versions and the lockfile, then corrects dependency leaves affected by the [cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) and [ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) advisories; 335 other blobs, all 14 immutable vendor archives, app version fields and release-age policy remain unchanged. All lifecycle refs remain unchanged. After explicit user authorization, the exact candidate production audit command pnpm audit --prod --json reported 0 critical, 0 high, 8 moderate and 2 low findings and exited 1 because lower-severity findings remain. Satisfying a high-severity threshold is an interpretation of those counts, not a separately executed final high-threshold command or an all-clean audit. Final hosted CI failed at frozen installation on 12 young Expo entries; application checks were not reached and Android was skipped. Historical develop/main successes do not validate this new candidate or establish fresh device acceptance. These dependency findings do not establish exploitability of the supplied APKs.",
+      "branches": {
+        "main": {
+          "sha": "e7ccc786bc19b90f2df83544156bde6df78547cc",
+          "tree": "14df9b2f928b486e70966b2ca16b37643b92ca2d",
+          "runs": [
+            {
+              "id": 45934213217,
+              "name": "uvse-mobile-ci",
+              "event": "push",
+              "head_sha": "e7ccc786bc19b90f2df83544156bde6df78547cc",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-27T03:26:50Z",
+              "updated_at": "2026-11-27T04:12:59Z",
+              "url": "https://github.com/unduguvero/uvse-mobile/actions/runs/45934213217",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "develop": {
+          "sha": "264a4cca49920caa74db3ff76a21b51b141c356d",
+          "tree": "72db24b0b636e5ab9140c9771570f58b57d0aaab",
+          "runs": [
+            {
+              "id": 46708299135,
+              "name": "uvse-mobile-ci",
+              "event": "push",
+              "head_sha": "264a4cca49920caa74db3ff76a21b51b141c356d",
+              "head_branch": "develop",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-01T17:53:00Z",
+              "updated_at": "2026-12-01T17:57:34Z",
+              "url": "https://github.com/unduguvero/uvse-mobile/actions/runs/46708299135",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "c0d580ba62c23b6a9d76ffcbe10ffcca959e1a20",
+          "tree": "14df9b2f928b486e70966b2ca16b37643b92ca2d",
+          "runs": []
+        }
+      },
+      "candidate": {
+        "sha": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+        "tree": "7a3a619d6a6723c584ecd90325fe22f289322e78",
+        "pr": 11,
+        "draft": true,
+        "base": "develop",
+        "merge_preview": {
+          "sha": "46e1d71dce9b2d37d48919051ebbcbbf30a50fa5",
+          "tree": "7a3a619d6a6723c584ecd90325fe22f289322e78",
+          "parents": [
+            "264a4cca49920caa74db3ff76a21b51b141c356d",
+            "5b9731df02c7e456430a1c39d2cbeae0143a8e8a"
+          ]
+        },
+        "runs": [
+          {
+            "id": 46984690047,
+            "url": "https://github.com/unduguvero/uvse-mobile/actions/runs/46984690047",
+            "event": "pull_request",
+            "conclusion": "failure",
+            "created_at": "2026-12-02T22:24:47Z",
+            "updated_at": "2026-12-02T22:25:18Z",
+            "failure": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION during frozen installation",
+            "verified_entries": 1149,
+            "rejected_entries": 12,
+            "jobs": [
+              {
+                "id": 143835067746,
+                "name": "mobile quality tasks",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "id": 143835308412,
+                "name": "quality",
+                "status": "completed",
+                "conclusion": "failure"
+              },
+              {
+                "id": 143835310167,
+                "name": "release-candidate Android debug builds",
+                "status": "completed",
+                "conclusion": "skipped"
+              }
+            ],
+            "application_quality": "not reached; skipped after frozen-install rejection",
+            "android": "skipped",
+            "runs_for_new_head": 1,
+            "reruns": 0,
+            "head_sha": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+            "evidence_scope": "fresh check for this commit",
+            "status": "completed"
+          }
+        ]
+      },
+      "open_pull_requests": 1,
+      "blocker": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION rejected 12 of 1,149 checked records under the unchanged policy. Conservative retry is after December 3 at 18:48:38 EAT (15:48:38 UTC); full fresh hosted CI must then pass before review for merging. Neither age-policy exclusions nor a forced promotion were used.",
+      "verification": {
+        "source_review": {
+          "two_files_only": true,
+          "unchanged_blobs": 335,
+          "immutable_vendor_archives_unchanged": 14,
+          "app_versions_and_peer_pins_unchanged": true,
+          "age_and_override_policy_unchanged": true,
+          "formal_source_review": "Independent source reviews approved the exact Expo and security-leaf changes; full CI remains mandatory after age eligibility",
+          "expo_added_package_integrities_verified": 47,
+          "security_leaf_integrities_verified": 3
+        },
+        "cumulative_lock_scope": {
+          "added_package_records": 50,
+          "removed_package_records": 25,
+          "common_records_unchanged": 1099,
+          "basis": "Independent cumulative review of final lock against original develop; 47 Expo additions plus 3 later security additions"
+        },
+        "dependency_audit": {
+          "command": [
+            "corepack",
+            "pnpm",
+            "audit",
+            "--prod",
+            "--json"
+          ],
+          "exit_code": 1,
+          "started_at": "2026-12-02T22:21:16.067372+00:00",
+          "completed_at": "2026-12-02T22:21:24.796649+00:00",
+          "exact_candidate_lock_blob": "6f5ec71380be4d13e89f8c6dccb204faef449c4f",
+          "vulnerabilities": {
+            "info": 0,
+            "low": 2,
+            "moderate": 8,
+            "high": 0,
+            "critical": 0
+          },
+          "high_threshold_pass": true,
+          "high_threshold_basis": "Interpretation of reported high=0 and critical=0 counts; final command was --prod --json and exited1 for lower findings, not a separately executed final --audit-level high command.",
+          "scope": "production dependencies only (--prod), not development dependencies",
+          "status": "completed after explicit user authorization; lower-severity findings remain",
+          "authorization": "User explicitly answered: Allow these dependency checks"
+        },
+        "local_frozen_install": {
+          "exit_code": 1,
+          "started_at": "2026-12-02T22:21:16.067156+00:00",
+          "completed_at": "2026-12-02T22:21:31.148616+00:00",
+          "exact_candidate_lock_blob": "6f5ec71380be4d13e89f8c6dccb204faef449c4f",
+          "error": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION",
+          "rejected_entries": 12,
+          "verified_entries": 1149,
+          "lock_up_to_date_resolution_skipped": true,
+          "policy_unchanged": true,
+          "conservative_eligibility_utc": "2026-12-03T15:48:38Z",
+          "conservative_eligibility_eat": "2026-12-03T18:48:38+03:00"
+        },
+        "security_correction": {
+          "parent": "d23d21c5827b9c464e2e5c8ee241b7f813f7e36f",
+          "commit": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+          "tree": "7a3a619d6a6723c584ecd90325fe22f289322e78",
+          "lock_blob": "6f5ec71380be4d13e89f8c6dccb204faef449c4f",
+          "versions": {
+            "cross-spawn": "7.0.6 -> 7.1.2",
+            "ws_7": "7.5.11 -> 7.5.14",
+            "ws_8": "8.21.0 -> 8.23.1"
+          },
+          "public_ws_peer_context_normalized": true,
+          "unchanged_other_package_records": 1146,
+          "incoming_and_child_ranges_verified": 16,
+          "unresolved_snapshot_edges": 0,
+          "private_snapshots_unchanged_from_Expo_correction": true
+        },
+        "hosted_application_quality": "not reached; skipped after frozen-install rejection",
+        "hosted_android": "skipped",
+        "runs_for_final_head": 1,
+        "reruns": 0
+      }
+    },
+    {
+      "repository": "uvse-nativekit",
+      "finality": "blocked",
+      "observed_through_utc": "2026-12-02T22:24:56.336580+00:00",
+      "summary": "The reviewed three-file candidate updates the two Expo example manifests and the lockfile, including fixes for [cross-spawn](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) and [ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) dependency advisories; 348 other blobs and canonical archives remain unchanged. All lifecycle branches remain at their previous heads. After the user explicitly authorized dependency metadata disclosure, the exact candidate's local production audit at the configured high threshold exited 0 with 0 critical, 0 high, 3 moderate and 1 low finding. Its hosted frozen install actually failed on nine young Expo entries; downstream hosted audit, source validation and bundle checks did not run. The local audit result applies to the unmerged candidate, while historical lifecycle successes predate the current findings. Exploitability of the supplied APKs remains unassessed.",
+      "branches": {
+        "develop": {
+          "sha": "5fd6356c56df3f9268dc4a736fbcba57dcddabe7",
+          "tree": "1ed4534faf5c04cb2c294208479485a41634b46e",
+          "parents": [
+            "401f4d2a3df3a50a21c579c8d3cf402b65531122",
+            "4845598f3e404b98c36c37b1f6eaa0df0d9f2087"
+          ],
+          "runs": [
+            {
+              "id": 45929658804,
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-27T02:39:55Z",
+              "updated_at": "2026-11-27T02:47:44Z",
+              "url": "https://github.com/unduguvero/uvse-nativekit/actions/runs/45929658804",
+              "head_sha": "5fd6356c56df3f9268dc4a736fbcba57dcddabe7",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "af026aa8aedf9605f1df32846c8d929f89efde4f",
+          "tree": "ee762c9d2c9c867094a967685cbad1c07264848e",
+          "parents": [
+            "ba533080b7482b5952ef817fe8b109faf816a50a",
+            "70674f8e34b9fe621634cad53662a245b76391e9"
+          ],
+          "runs": [
+            {
+              "id": 45929658178,
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-27T02:39:55Z",
+              "updated_at": "2026-11-27T02:48:21Z",
+              "url": "https://github.com/unduguvero/uvse-nativekit/actions/runs/45929658178",
+              "head_sha": "af026aa8aedf9605f1df32846c8d929f89efde4f",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "1955950c8ea863e40bd78defd26f749f75807dab",
+          "tree": "ee762c9d2c9c867094a967685cbad1c07264848e",
+          "parents": [
+            "ba533080b7482b5952ef817fe8b109faf816a50a",
+            "fb2d326b39487f8e1fb664808ccdd05103d1c31a"
+          ],
+          "runs": []
+        }
+      },
+      "candidate": {
+        "sha": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+        "tree": "8f7b95a3ccee1325e9dda5d2695e6f9bd96fde09",
+        "pr": 13,
+        "draft": true,
+        "base": "develop",
+        "merge_preview": {
+          "sha": "6f9d1dfa5aad4e0210f2aed1cc6d08ff0f8ce7b1",
+          "tree": "8f7b95a3ccee1325e9dda5d2695e6f9bd96fde09",
+          "parents": [
+            "5fd6356c56df3f9268dc4a736fbcba57dcddabe7",
+            "21c22b5020df102b6f0acfb978607db341aa4c6b"
+          ],
+          "url": "https://github.com/unduguvero/uvse-nativekit/commit/6f9d1dfa5aad4e0210f2aed1cc6d08ff0f8ce7b1"
+        },
+        "runs": [
+          {
+            "id": 46983641613,
+            "url": "https://github.com/unduguvero/uvse-nativekit/actions/runs/46983641613",
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "failure",
+            "updated_at": "2026-12-02T22:18:58Z",
+            "head_sha": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+            "evidence_scope": "fresh check for this commit"
+          }
+        ]
+      },
+      "open_pull_requests": 1,
+      "blocker": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION rejected 9 entries under the unchanged 1,440-minute policy. Conservative NativeKit retry is December 3 at 18:48 EAT; a common retry after both NativeKit and Mobile become eligible is after 18:48:38 EAT (15:48:38 UTC). Eligibility alone is not a pass: fresh frozen install and all required hosted source, audit, packed-consumer and bundle checks remain mandatory before review and lifecycle merges.",
+      "verification": {
+        "disclosure_authorization": "User explicitly allowed the disclosed NativeKit/Mobile dependency checks before this audit/install and draft PR publication. Earlier automatic-review rejection is historical, resolved authorization evidence.",
+        "source": {
+          "head": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+          "tree": "8f7b95a3ccee1325e9dda5d2695e6f9bd96fde09",
+          "ordered_parents": [
+            "5fd6356c56df3f9268dc4a736fbcba57dcddabe7",
+            "af026aa8aedf9605f1df32846c8d929f89efde4f",
+            "1955950c8ea863e40bd78defd26f749f75807dab"
+          ],
+          "changed_paths": [
+            "examples/expo-showcase/package.json",
+            "examples/native-integrations/package.json",
+            "pnpm-lock.yaml"
+          ],
+          "unchanged_blob_count": 348,
+          "source_review": "Independent source reviews passed",
+          "immutable_archive_action": "No archive repack/replacement",
+          "policy_changes": false,
+          "new_age_exclusions": 0
+        },
+        "current_lifecycle_source_still_unpatched": true,
+        "baseline_audit": {
+          "observed_at_utc": "2026-12-02T21:41:08.760520+00:00",
+          "vulnerabilities": {
+            "info": 0,
+            "low": 1,
+            "moderate": 3,
+            "high": 2,
+            "critical": 1
+          },
+          "known_affected": {
+            "cross-spawn@7.0.6": "GHSA-ghv9-86vm-4v8m",
+            "ws@7.5.13": "GHSA-37g9-w4hg-h9qr",
+            "ws@8.22.2": "GHSA-37g9-w4hg-h9qr"
+          }
+        },
+        "candidate_production_audit": {
+          "completed_at_utc": "2026-12-02T22:17:17.130681+00:00",
+          "exit_code": 0,
+          "vulnerabilities": {
+            "info": 0,
+            "low": 1,
+            "moderate": 3,
+            "high": 0,
+            "critical": 0
+          },
+          "scope": "Production dependencies, configured high severity threshold",
+          "lock_unchanged": true,
+          "remaining_finding_detail_limit": "Threshold-filtered JSON returned no lower-severity advisory objects; the 3 moderate / 1 low counts are retained without invented names, IDs or fix availability. No repeat audit performed."
+        },
+        "local_frozen_install": {
+          "completed_at_utc": "2026-12-02T22:17:29.919105+00:00",
+          "exit_code": 1,
+          "error": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION",
+          "ignore_scripts": true,
+          "fresh_isolated_cache_and_store": true,
+          "lock_unchanged": true
+        },
+        "hosted": {
+          "failed_step": "Install locked workspace dependencies",
+          "error": "ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION",
+          "rejected_entries": 9,
+          "hosted_proxy_errors": false,
+          "source_and_bundle_checks_passed": false,
+          "audit_in_CI": "skipped after frozen-install failure",
+          "policy_weakened": false
+        },
+        "age": {
+          "minimum_minutes": 1440,
+          "conservative_registry_latest_publication_utc": "2026-12-02T15:47:58.396Z",
+          "registry_age_eligible_utc": "2026-12-03T15:47:58.396Z",
+          "conservative_retry_utc": "2026-12-03T15:48:00Z",
+          "conservative_retry_africa_nairobi": "2026-12-03T18:48:00+03:00",
+          "timestamp_note": "pnpm reported slightly earlier package timestamps; the retained retry uses the later captured primary registry publication plus 24 hours."
+        },
+        "reviewed_remediation": {
+          "cross-spawn": {
+            "before": "7.0.6",
+            "after": "7.1.2",
+            "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+            "upstream_fix_available": true,
+            "release": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2"
+          },
+          "ws": {
+            "before": [
+              "7.5.13",
+              "8.22.2"
+            ],
+            "after": [
+              "7.5.14",
+              "8.23.1"
+            ],
+            "advisory": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+            "upstream_fix_available": true,
+            "release": "https://github.com/websockets/ws/releases/tag/8.23.1"
+          },
+          "expo": {
+            "before": "~58.1.0",
+            "after": "~58.1.1",
+            "matrix_source": "https://api.expo.dev/v2/versions/latest"
+          }
+        }
+      }
+    },
+    {
+      "repository": "uvse-surfacekit",
+      "finality": "verified",
+      "observed_through_utc": "2026-12-02T22:24:56.336580+00:00",
+      "summary": "All three lifecycle branches share the reviewed 398-blob develop tree and preserve their histories. Both promotion candidates and actual staging/main pushes passed. Actual main logs report 212 component tests in 73 files, 12 clean Next.js/Vite acceptance tests in 3 files, and 306 Storybook browser interactions in 74 files; package build and distributable-tarball validation also passed. The success on the recorded develop commit is historical from November 27. These are package/consumer checks, not general Web business-parity or production acceptance.",
+      "branches": {
+        "develop": {
+          "sha": "ba73c96fb72186fd773d84c06fede4cce11d78b7",
+          "tree": "daa26bcc1e5add9268886323ef0847e3d53467c8",
+          "parents": [
+            "d7b00b1cc2984c8275df65f1b2e477ebb1d446e4",
+            "5417ccb2980d504ec379af031d484ec0ae87af6c"
+          ],
+          "runs": [
+            {
+              "id": 45928883383,
+              "event": "push",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-11-27T02:31:59Z",
+              "updated_at": "2026-11-27T02:41:54Z",
+              "url": "https://github.com/unduguvero/uvse-surfacekit/actions/runs/45928883383",
+              "head_sha": "ba73c96fb72186fd773d84c06fede4cce11d78b7",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "3d1ec205a41512ece2eb7e3cecc92f47d9ca84ae",
+          "tree": "daa26bcc1e5add9268886323ef0847e3d53467c8",
+          "parents": [
+            "4b27b914af015a0dbbff3b6a5fb529e28f8e8354",
+            "6355fee253357687dc290d75365eb61c280020e2"
+          ],
+          "runs": [
+            {
+              "id": 46980569060,
+              "name": "SurfaceKit package verification",
+              "event": "push",
+              "head_sha": "3d1ec205a41512ece2eb7e3cecc92f47d9ca84ae",
+              "head_branch": "staging",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T22:01:13Z",
+              "updated_at": "2026-12-02T22:09:44Z",
+              "url": "https://github.com/unduguvero/uvse-surfacekit/actions/runs/46980569060",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "791ce3847373a180c4be602f6b5bd8afe67651b6",
+          "tree": "daa26bcc1e5add9268886323ef0847e3d53467c8",
+          "parents": [
+            "930dd9508ce1b8c58b7eeee30629e4fb8b1653d4",
+            "3d1ec205a41512ece2eb7e3cecc92f47d9ca84ae"
+          ],
+          "runs": [
+            {
+              "id": 46982602870,
+              "name": "SurfaceKit package verification",
+              "event": "push",
+              "head_sha": "791ce3847373a180c4be602f6b5bd8afe67651b6",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T22:12:45Z",
+              "updated_at": "2026-12-02T22:20:15Z",
+              "url": "https://github.com/unduguvero/uvse-surfacekit/actions/runs/46982602870",
+              "evidence_scope": "fresh check for this commit"
+            }
+          ]
+        }
+      },
+      "pull_requests": [
+        {
+          "number": 9,
+          "state": "merged",
+          "merge_commit": "3d1ec205a41512ece2eb7e3cecc92f47d9ca84ae",
+          "tree": "daa26bcc1e5add9268886323ef0847e3d53467c8",
+          "candidate_ci": {
+            "id": 46978002564,
+            "head_sha": "6355fee253357687dc290d75365eb61c280020e2",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        },
+        {
+          "number": 10,
+          "state": "merged",
+          "merge_commit": "791ce3847373a180c4be602f6b5bd8afe67651b6",
+          "tree": "daa26bcc1e5add9268886323ef0847e3d53467c8",
+          "candidate_ci": {
+            "id": 46980727716,
+            "head_sha": "3d1ec205a41512ece2eb7e3cecc92f47d9ca84ae",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        }
+      ],
+      "open_pull_requests": 0
+    },
+    {
+      "repository": "uvse-web",
+      "finality": "verified",
+      "observed_through_utc": "2026-12-02T21:59:27Z",
+      "summary": "All three lifecycle trees match. Fresh promotion and actual staging/main push checks passed, including 18 scoped PWA/legal/KYC tests, lint/types, the secret scan and frozen-lockfile checks. The success on the recorded develop commit is historical from December 1. Full application build remains dispatch-only and was skipped in these ordinary workflows; general Web parity and hosting acceptance remain outside this mobile launch review.",
+      "branches": {
+        "develop": {
+          "sha": "2f9ec439f985c82daca5c859a48ef1cba4007356",
+          "tree": "ab4566efcb5d2123bf49d3ee35cf30c9ab7471c6",
+          "runs": [
+            {
+              "id": 46708933474,
+              "name": "UVSE Web CI",
+              "event": "push",
+              "head_sha": "2f9ec439f985c82daca5c859a48ef1cba4007356",
+              "head_branch": "develop",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-01T17:56:21Z",
+              "run_started_at": "2026-12-01T17:56:21Z",
+              "updated_at": "2026-12-01T17:57:04Z",
+              "url": "https://github.com/unduguvero/uvse-web/actions/runs/46708933474",
+              "evidence_scope": "historical push evidence for this commit"
+            }
+          ]
+        },
+        "staging": {
+          "sha": "c4f4c18364c52f4d58e0148581c56cc05a22ed68",
+          "tree": "ab4566efcb5d2123bf49d3ee35cf30c9ab7471c6",
+          "runs": [
+            {
+              "id": 46978486748,
+              "name": "UVSE Web CI",
+              "event": "push",
+              "head_sha": "c4f4c18364c52f4d58e0148581c56cc05a22ed68",
+              "head_branch": "staging",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:49:26Z",
+              "run_started_at": "2026-12-02T21:49:26Z",
+              "updated_at": "2026-12-02T21:50:15Z",
+              "url": "https://github.com/unduguvero/uvse-web/actions/runs/46978486748",
+              "evidence_scope": "fresh push evidence for this commit"
+            }
+          ]
+        },
+        "main": {
+          "sha": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
+          "tree": "ab4566efcb5d2123bf49d3ee35cf30c9ab7471c6",
+          "runs": [
+            {
+              "id": 46979055328,
+              "name": "UVSE Web CI",
+              "event": "push",
+              "head_sha": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
+              "head_branch": "main",
+              "status": "completed",
+              "conclusion": "success",
+              "created_at": "2026-12-02T21:52:36Z",
+              "run_started_at": "2026-12-02T21:52:36Z",
+              "updated_at": "2026-12-02T21:53:24Z",
+              "url": "https://github.com/unduguvero/uvse-web/actions/runs/46979055328",
+              "evidence_scope": "fresh push evidence for this commit"
+            }
+          ]
+        }
+      },
+      "pull_requests": [
+        {
+          "number": 12,
+          "state": "merged",
+          "merge_commit": "c4f4c18364c52f4d58e0148581c56cc05a22ed68",
+          "tree": "ab4566efcb5d2123bf49d3ee35cf30c9ab7471c6",
+          "candidate_ci": {
+            "id": 46977648662,
+            "head_sha": "a7e0b462cd9b3f7f3fed1531d7752a9c45124744",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        },
+        {
+          "number": 13,
+          "state": "merged",
+          "merge_commit": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
+          "tree": "ab4566efcb5d2123bf49d3ee35cf30c9ab7471c6",
+          "candidate_ci": {
+            "id": 46978652443,
+            "head_sha": "c4f4c18364c52f4d58e0148581c56cc05a22ed68",
+            "conclusion": "success",
+            "verification_source": "Independent pre-merge run/tree/parent review"
+          }
+        }
+      ],
+      "open_pull_requests": 0,
+      "verification": {
+        "test_counts": {
+          "pwa": 5,
+          "legal": 4,
+          "kyc": 9,
+          "total": 18,
+          "failed": 0
+        },
+        "passed_steps": [
+          "Set up job",
+          "Check out source",
+          "Install pinned Gitleaks",
+          "Scan tracked checkout for secrets",
+          "Set up the pinned Node.js runtime",
+          "Enable the repository-pinned pnpm shim",
+          "Install locked workspace dependencies",
+          "Run repository lint and type checks",
+          "Test PWA service-worker policy",
+          "Test Studio legal publication and scoped Web KYC contracts",
+          "Confirm the frozen lockfile was not changed",
+          "Post Set up the pinned Node.js runtime",
+          "Post Check out source",
+          "Complete job"
+        ],
+        "skipped_steps": [
+          "Build all web applications for a candidate"
+        ]
+      },
+      "limitations": [
+        "Full application build remains candidate-dispatch only and skipped in ordinary CI.",
+        "No browser parity, deployment, physical device or production business acceptance is established by these source checks."
+      ]
+    }
+  ],
+  "provider": {
+    "recorded_at_utc": "2026-12-02 21:42:44 UTC",
+    "project": {
+      "id": "4770610d-3715-49a1-94d9-70abceff0c3d",
+      "name": "uvse-production-api",
+      "origin": "https://uvse-production-api.hcode.site"
+    },
+    "runtime_status": {
+      "status": "running",
+      "cached": false,
+      "crashLoop": false,
+      "deploymentInProgress": false,
+      "pendingAction": null,
+      "pendingOperationId": null,
+      "sleepState": "awake",
+      "suspended": false
+    },
+    "deployment": {
+      "id": "d70b0887-cbbe-4990-b843-163e70f7adc4",
+      "status": "success",
+      "trigger": "manual",
+      "commitSha": null,
+      "branch": null,
+      "startedAt": "2026-12-02T04:16:13.634Z",
+      "finishedAt": "2026-12-02T04:18:17.119Z",
+      "createdAt": "2026-12-02T04:16:13.128Z",
+      "buildSkipped": false,
+      "reusedImageFromDeploymentId": null
+    },
+    "image_manifest_list_digest": "sha256:7ded4d221e5ff8af3fb2e93e09e35fcd245d03b0bd437fc91862d667dd3bb605",
+    "image_digest_source": "Current deployment build log export manifest-list and push manifest lines",
+    "databases": [
+      {
+        "id": "73d56dd5-2630-4706-8cd1-2ebf58475c0e",
+        "name": "uvse_production_redis",
+        "type": "redis",
+        "status": "running",
+        "externalEnabled": false,
+        "size": "256mb"
+      },
+      {
+        "id": "ebd77a8a-0f2d-4b65-b518-2104cf2a2f62",
+        "name": "uvse_production",
+        "type": "postgres",
+        "status": "running",
+        "externalEnabled": false,
+        "size": "512mb"
+      }
+    ],
+    "backup_policy": {
+      "id": "17a793da-8d9b-432b-a1c1-fe0c69f98c76",
+      "projectId": "4770610d-3715-49a1-94d9-70abceff0c3d",
+      "databaseId": "ebd77a8a-0f2d-4b65-b518-2104cf2a2f62",
+      "type": "database",
+      "schedule": "55 2 * * *",
+      "enabled": true,
+      "retentionDays": 7,
+      "lastBackupAt": "2026-12-01T15:50:13.795Z",
+      "createdAt": "2026-11-30T19:03:45.391Z",
+      "lastSuccessAt": "2026-12-02T00:55:52.616939Z",
+      "lastFailureAt": null,
+      "statusUnavailable": false
+    },
+    "backup_artifacts": [
+      {
+        "id": "564a627f-206c-47c4-8f04-080d75502506",
+        "createdAt": "2026-12-02T00:55:52.557031Z",
+        "sizeBytes": 685951,
+        "status": "ready"
+      },
+      {
+        "id": "44f79e1b-8c0a-4a56-bb76-ec776583ab4d",
+        "createdAt": "2026-12-01T15:50:18.553018Z",
+        "sizeBytes": 681955,
+        "status": "ready"
+      },
+      {
+        "id": "aede9239-0214-4dcc-9495-bb0d626982b9",
+        "createdAt": "2026-12-01T02:33:21.744018Z",
+        "sizeBytes": 681137,
+        "status": "ready"
+      },
+      {
+        "id": "28556659-fc03-4c0d-9ed2-73e8ad6be9f9",
+        "createdAt": "2026-11-30T19:31:59.149962Z",
+        "sizeBytes": 96703,
+        "status": "ready"
+      }
+    ],
+    "nonsecret_environment_read": "Unavailable: provider listEnvironmentVariables returned internal error",
+    "provider_restore_performed": false,
+    "backup_contents_retrieved": false,
+    "scope_limitations": [
+      "Runtime status and public health are point-in-time observations, not business acceptance.",
+      "Backup metadata does not establish restore success.",
+      "Provider commitSha and branch are null for the manual deployment.",
+      "No production service, configuration, database, mail, business or device mutation performed."
+    ],
+    "credential_scopes_limit": "No secrets:read or backups:restore scope in observed credential.",
+    "timestamp_note": "recorded_at_utc is compilation time; individual provider GET times were not retained in this record.",
+    "backup_schedule_timezone_verified": false,
+    "additional_source_metadata_check": {
+      "compiled_at_utc": "2026-12-02 22:06:28 UTC",
+      "method": "Read-only HCode getProject and getDeployment; no execution or mutation",
+      "project": {
+        "id": "4770610d-3715-49a1-94d9-70abceff0c3d",
+        "name": "uvse-production-api",
+        "status": "running",
+        "size": "1gb",
+        "memorySizeBytes": 1073741824,
+        "outOfMemory": null,
+        "detectedRuntime": {
+          "summary": "Dockerfile (image CMD)",
+          "reason": "the Dockerfile's CMD runs, since the project has no start command",
+          "runtimeType": "service",
+          "outputDirectory": null,
+          "startCommand": null,
+          "unknownPaths": null,
+          "autoUnknownPaths": null
+        },
+        "runtimePortStatusUnavailable": false
+      },
+      "deployment": {
+        "id": "d70b0887-cbbe-4990-b843-163e70f7adc4",
+        "status": "success",
+        "commitSha": null,
+        "branch": null,
+        "buildSkipped": false,
+        "finishedAt": "2026-12-02T04:18:17.119Z",
+        "detectedRuntime": {
+          "summary": "Dockerfile (image CMD)",
+          "reason": "the Dockerfile's CMD runs, since the project has no start command",
+          "runtimeType": "service",
+          "outputDirectory": null,
+          "startCommand": null,
+          "unknownPaths": null,
+          "autoUnknownPaths": null
+        }
+      },
+      "limits": [
+        "These read APIs returned no source-upload/archive checksum field.",
+        "No independent image-to-source attestation was established.",
+        "No environment values or private provider account identifiers are included."
+      ],
+      "timestamp_note": "compiled_at_utc is the record compilation time, not an exact timestamp for each provider GET."
+    },
+    "latest_runtime_refresh": {
+      "compiled_at_utc": "2026-12-02T22:33:10Z",
+      "project_id": "4770610d-3715-49a1-94d9-70abceff0c3d",
+      "status": {
+        "status": "running",
+        "cached": false,
+        "crashLoop": false,
+        "deploymentInProgress": false,
+        "pendingAction": null,
+        "pendingOperationId": null,
+        "sleepState": "awake",
+        "suspended": false
+      },
+      "latest_deployment": {
+        "id": "d70b0887-cbbe-4990-b843-163e70f7adc4",
+        "status": "success",
+        "trigger": "manual",
+        "commitSha": null,
+        "branch": null,
+        "createdAt": "2026-12-02T04:16:13.128Z",
+        "finishedAt": "2026-12-02T04:18:17.119Z",
+        "buildSkipped": false
+      },
+      "limits": [
+        "Read-only provider metadata refresh; individual provider GET timestamps were not retained.",
+        "No runtime, deployment, database or configuration mutation.",
+        "Public HTTP response was separately observed at2026-12-02T22:33:10.079598+00:00; see public_http_refresh.json."
+      ],
+      "timestamp_note": "compiled_at_utc is the compilation time; individual provider GET timestamps were not retained. Backup and database metadata were not re-read in this runtime/deployment refresh."
+    }
+  },
+  "public_http": {
+    "started_at_utc": "2026-12-02T22:33:02.430939+00:00",
+    "observed_at_utc": "2026-12-02T22:33:10.079598+00:00",
+    "method": "GET",
+    "url": "https://uvse-production-api.hcode.site/health/ready",
+    "status": 200,
+    "body_sha256": "31bf75f4c0a97cc1f7b60df824fa390b3be9ba014f29b63c87c698ba63d9a9fd",
+    "matches_expected_ready": true,
+    "body": {
+      "status": "ready"
+    },
+    "tls_certificate_verification": true,
+    "authentication_used": false,
+    "user_agent": "UnduguVero-Repository-Status-Review/1.0"
+  },
+  "earlier_public_http": {
+    "url": "https://uvse-production-api.hcode.site/health/ready",
+    "user_agent": "UnduguVero-Repository-Status-Review/1.0",
+    "status": 200,
+    "final_url": "https://uvse-production-api.hcode.site/health/ready",
+    "body": "{\"status\":\"ready\"}",
+    "observed_at_utc": "2026-12-02T21:40:30.359696+00:00"
+  },
+  "hosted_source_mapping": {
+    "sha256": "21bdd115149de651fd18da276b2803d5c2c3834a21504ae5b267014e3ea08acf",
+    "bytes": 883049,
+    "base_commit": "b5769c1484447dbfa34a8471aef168282b18c8ef",
+    "source_patch_sha256": "44ddc830cfd09736d5fa52f125fa90a69595d059c09bd14413b99b6db94d70e2",
+    "commit_is_base_only": true,
+    "supervisor_merge_commit": "22e1bd37ce77a2ac15c4ba4c3d18c5520a916fa0",
+    "supervisor_sha256": "e489739f4e078189d5b05db03cae946110d1d69cf95b6d7554a1063ee514abee",
+    "preceding_archive_sha256": "f397da2b7585c14ae97affd7df57df144399b4b91650514dd2d1b6d037f32f66",
+    "recurring_cycle_merge_commit": "08830f8ea349c6452dd23ec69bf43ab7bf796b34",
+    "recurring_cycle_module_sha256": "47bf8574db12bc47c2e8fdc2efe57a6ff56995a376381b3a9469c4756a9cf944",
+    "goal_closeout_limit_merge_commit": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66",
+    "goal_closeout_limit_runtime_sha256": {
+      "src/uvse_api/api/journeys/finance_contribution_programs.py": "5b2997c5cadc53069d76fad32b2a9d30f4faa7ddc3331cd8381796fbf8e4fd43",
+      "src/uvse_api/api/journeys/transport.py": "2746005605de669d4d86271522be5d6c8a9fb27653971ed7d0e65388e7779526",
+      "src/uvse_api/domains/finance/contribution_programs/service.py": "d37de8d6cbb78f65706b82705eac670b0d8506d2e10a445102e19d3fc0abd590"
+    },
+    "provider_deployment_id_matches_supplied_manifest": true,
+    "runtime_module_crosschecks": [
+      {
+        "path": "src/uvse_api/api/journeys/finance_contribution_programs.py",
+        "blob_sha": "12c07c34dc8e1b331c5bd967303e7ceb3ee69045",
+        "expected_sha256": "5b2997c5cadc53069d76fad32b2a9d30f4faa7ddc3331cd8381796fbf8e4fd43",
+        "actual_sha256": "5b2997c5cadc53069d76fad32b2a9d30f4faa7ddc3331cd8381796fbf8e4fd43",
+        "matches_manifest": true,
+        "source_ref": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66"
+      },
+      {
+        "path": "src/uvse_api/api/journeys/transport.py",
+        "blob_sha": "e4f4d3b396663764fb0e979011ad5f6de1d4bc50",
+        "expected_sha256": "2746005605de669d4d86271522be5d6c8a9fb27653971ed7d0e65388e7779526",
+        "actual_sha256": "2746005605de669d4d86271522be5d6c8a9fb27653971ed7d0e65388e7779526",
+        "matches_manifest": true,
+        "source_ref": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66"
+      },
+      {
+        "path": "src/uvse_api/domains/finance/contribution_programs/service.py",
+        "blob_sha": "1d527b54a04b8ed87c9f7e465f58d745d76ff8f8",
+        "expected_sha256": "d37de8d6cbb78f65706b82705eac670b0d8506d2e10a445102e19d3fc0abd590",
+        "actual_sha256": "d37de8d6cbb78f65706b82705eac670b0d8506d2e10a445102e19d3fc0abd590",
+        "matches_manifest": true,
+        "source_ref": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66"
+      },
+      {
+        "path": "uvse-hcode-service.py",
+        "blob_sha": "bf91bc53408696a746de9bfe7d080f290f14109d",
+        "expected_sha256": "e489739f4e078189d5b05db03cae946110d1d69cf95b6d7554a1063ee514abee",
+        "actual_sha256": "e489739f4e078189d5b05db03cae946110d1d69cf95b6d7554a1063ee514abee",
+        "matches_manifest": true,
+        "source_ref": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66"
+      },
+      {
+        "path": "src/uvse_api/api/journeys/finance_contribution_recurrence.py",
+        "blob_sha": "fb23f7b752659f88f549ff1f1cc19c2cc64634d0",
+        "expected_sha256": "47bf8574db12bc47c2e8fdc2efe57a6ff56995a376381b3a9469c4756a9cf944",
+        "actual_sha256": "47bf8574db12bc47c2e8fdc2efe57a6ff56995a376381b3a9469c4756a9cf944",
+        "matches_manifest": true,
+        "source_ref": "f0fe537cc2dac8f2d7e7001834952b25c0aa1c66"
+      }
+    ],
+    "archive_or_patch_bytes_independently_inspected": false,
+    "image_to_source_attestation_established": false,
+    "scope_note": "Declared base-only commit plus patch/archive and later commits; five module hashes match current source. This is not complete independently attested deployment provenance."
+  },
+  "android_artifact_and_supplied_device_evidence": {
+    "observed_at_utc": "2026-12-02T21:43:30Z",
+    "scope": "UVSE only; sanitized attachment and source assessment; no device connection or APK build",
+    "inputs": [
+      "FINAL_APKS.zip",
+      "release-manifest.json",
+      "presentation-readiness.json",
+      "DEVICE_INSTALLATION_REPORT.md",
+      "inspection.json"
+    ],
+    "independent_checks": {
+      "archive_hashes_recomputed": true,
+      "package_signature_metadata_reused_from_inspection_at": "2026-12-02T20:36:54.763721+00:00",
+      "artifacts": [
+        {
+          "file": "uvse-admin-production-v11.apk",
+          "bytes": 55656600,
+          "actual_sha256": "1ad56e7d1c77579954d01aa80b5dd468d3d88ebdffd9370bf7d62d4ca9a42b16",
+          "archive_checksum_sha256": "1ad56e7d1c77579954d01aa80b5dd468d3d88ebdffd9370bf7d62d4ca9a42b16",
+          "manifest_sha256": "1ad56e7d1c77579954d01aa80b5dd468d3d88ebdffd9370bf7d62d4ca9a42b16",
+          "all_three_hashes_match": true,
+          "package_id": "com.nanelabs.undugu.admin",
+          "version_name": "0.1.0",
+          "apk_version_code": 11,
+          "source_version_code": 7,
+          "debuggable": false,
+          "target_sdk": 36,
+          "signature_scheme_v2_verified": true,
+          "certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+          "certificate_matches_manifest": true,
+          "apk_source_git_sha": null,
+          "referenced_source_receipt": "uvse-mobile/client-v8-visuals/admin-v11-source-inputs.sha256",
+          "source_receipt_supplied": false
+        },
+        {
+          "file": "uvse-client-v8-production-v10.apk",
+          "bytes": 55838520,
+          "actual_sha256": "f648ea36c91c07d67f30fa7b416cca780e4257c580c2e65184e7988687257dd5",
+          "archive_checksum_sha256": "f648ea36c91c07d67f30fa7b416cca780e4257c580c2e65184e7988687257dd5",
+          "manifest_sha256": "f648ea36c91c07d67f30fa7b416cca780e4257c580c2e65184e7988687257dd5",
+          "all_three_hashes_match": true,
+          "package_id": "com.nanelabs.undugu.member",
+          "version_name": "0.1.0",
+          "apk_version_code": 10,
+          "source_version_code": 4,
+          "debuggable": false,
+          "target_sdk": 36,
+          "signature_scheme_v2_verified": true,
+          "certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+          "certificate_matches_manifest": true,
+          "apk_source_git_sha": null,
+          "referenced_source_receipt": "uvse-mobile/client-v8-visuals/client-v10-source-inputs.sha256",
+          "source_receipt_supplied": false
+        }
+      ]
+    },
+    "current_source": {
+      "repository": "unduguvero/uvse-mobile",
+      "develop": "264a4cca49920caa74db3ff76a21b51b141c356d",
+      "tree": "72db24b0b636e5ab9140c9771570f58b57d0aaab",
+      "history_candidate": "2f58f2d4732911a07034098934dc821483d662c8",
+      "candidate_source_unchanged": true,
+      "app_config_files": [
+        "apps/admin/app.json",
+        "apps/client/app.json"
+      ],
+      "source_version_name": "0.1.0",
+      "version_override_found": false,
+      "native_projects_gitignored": true,
+      "build_runner_sets_version": false,
+      "source_binding": "Unverified: version codes differ, APK inspection has no git SHA, and referenced source-input SHA256 receipt files were not supplied."
+    },
+    "supplied_report_claims": {
+      "release_manifest_observed_at": "2026-12-02T05:45:43+03:00",
+      "readiness_latest_observed_at": "2026-12-02T07:20:52+03:00",
+      "latest_current_versions": {
+        "UVSE Admin": 11,
+        "UVSE Client": 10
+      },
+      "latest_coexistence_claim": true,
+      "acceptance_rows": [
+        {
+          "name": "UVSE Admin",
+          "package": "com.nanelabs.undugu.admin",
+          "status": "BLOCKED",
+          "device_journey": "BLOCKED",
+          "device_install": "PASS",
+          "cold_start": "PASS",
+          "verified_physical_version_code": 11,
+          "candidate_physical_install": "PASS",
+          "candidate_cold_start": "PASS",
+          "latest_build_physical_acceptance_deferred": false
+        },
+        {
+          "name": "UVSE Client",
+          "package": "com.nanelabs.undugu.member",
+          "status": "BLOCKED",
+          "device_journey": "BLOCKED",
+          "device_install": "PASS",
+          "cold_start": "PASS",
+          "verified_physical_version_code": 10,
+          "candidate_physical_install": "PASS",
+          "candidate_cold_start": "PASS",
+          "latest_build_physical_acceptance_deferred": false
+        }
+      ],
+      "reported_partial_scope": "Admin: authorized branch review queue after sign-in. Client: member navigation, profile/KYC and cold relaunch; isolated finance rehearsals are reported separately from live acceptance.",
+      "remaining_acceptance": "Remaining CBO and branch roles and office workflows, independent live financial approval/settlement and remaining wallet journeys.",
+      "overall_handoff_status": "AWAITING_GENUINE_BUSINESS_RECORDS_AND_REMAINING_ROLES",
+      "global_device_statement": "All four builds cold-started on A16. Scoped production journeys remain partial.",
+      "current_device_receipt": "uvse-api/goal-closeout-limit/a16-post-closeout-rollout.redacted.json",
+      "receipt_supplied": false
+    },
+    "historical_report_distinction": {
+      "earlier_physical_at": "2026-12-01T08:05:01+03:00",
+      "earlier_uvse_versions": {
+        "Admin": 9,
+        "Client": 4
+      },
+      "interpretation": "Earlier physical APK hashes are dated historical entries; current supplied UVSE11/10 archive hashes match the current manifest."
+    },
+    "limitations": [
+      "No fresh physical-device acceptance was performed.",
+      "External source-input and redacted device evidence paths are references, not supplied raw evidence.",
+      "Successful package/signature/hash checks establish artifact identity and integrity, not exact source provenance or completed production business journeys.",
+      "No production business transaction was executed; published evidence excludes private account, member/KYC and device identifiers."
+    ],
+    "receipt_search_status": "The user could not locate the referenced receipts; exact-name search of accessible files, attached ZIP and local uploads found no matches. This does not block repository closeout.",
+    "signing_limit": "The signature verifies under a certificate whose DN identifies it as CN=Android Debug; production release-signing provenance is unestablished."
+  },
+  "supplied_input_identity": [
+    {
+      "filename": "FINAL_APKS.zip",
+      "bytes": 120092407,
+      "sha256": "77f298572f1a204f1bb669b6f08906da82f8a4d35dc4cd9a13d0a9738e232d7d"
+    },
+    {
+      "filename": "release-manifest.json",
+      "bytes": 177988,
+      "sha256": "24e2bf2236e359cfbd1525635435ed548376fa4bf6ca1851567a3b605ba242f6"
+    },
+    {
+      "filename": "presentation-readiness.json",
+      "bytes": 7076,
+      "sha256": "e11da100f38a29fe842fa3effab4357affd8a4f31184a1e04125c875774c2954"
+    },
+    {
+      "filename": "PRESENTATION_READINESS.md",
+      "bytes": 8358,
+      "sha256": "87ae7efad0d51d67bac04513cfef0506ae18ccaaa448993c728f73bc3bfad8cf"
+    },
+    {
+      "filename": "DEVICE_INSTALLATION_REPORT.md",
+      "bytes": 11794,
+      "sha256": "3122575829c3e7aa082b5b552e2822698eba1362006982ceaa384c6ecb28bd54"
+    }
+  ],
+  "governance_limit": {
+    "repositories_observed": [
+      "uvse-api",
+      "uvse"
+    ],
+    "branch_metadata_protected": false,
+    "rulesets_get_status": 403,
+    "provider_message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+    "interpretation": "Current server-side enforcement/access limitation; documented release and manual source-review gates remain unchanged. No visibility, account-plan or protection changes were made."
+  },
+  "verification_scope": {
+    "required_coverage_preserved": true,
+    "blanket_reruns": false,
+    "production_mutations": false,
+    "financial_transactions": false,
+    "device_execution": false,
+    "backup_contents_retrieved": false,
+    "provider_restore_performed": false,
+    "billing_balance_claimed": false
+  },
+  "scope_limits": [
+    "Repository checks and source promotion do not close product, legal, operational, provider or release-approval gates.",
+    "All 16 gate states and all 97 approved November 27 finance decisions remain unchanged.",
+    "Provider and public HTTP data are dated observations, not an authenticated business journey.",
+    "Current UVSE APK hashes match the supplied manifest; the referenced source-input and raw device receipts are not attached.",
+    "No credentials, KYC records, account identifiers, device serials or raw private reports are published.",
+    "Remote GitHub trees and isolated retrieved snapshots do not establish the state of unseen workstation working trees or private local build folders."
+  ]
+}
