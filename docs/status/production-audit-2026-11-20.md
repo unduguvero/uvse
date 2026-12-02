@@ -1,5 +1,7 @@
 # UVSE production-readiness audit — 20 November 2026
 
+> **3 December 2026 repository and evidence review.** [Current reconciliation record](2026-12-03-repository-reconciliation.md) separates exact source/CI results, current hosted metadata, independently checked UVSE APK identity and dated supplied device observations. All 16 launch-gate states, the 97 approved finance decisions and **NO-GO** remain unchanged. Real provider settlement, hosted-backup restore, complete source/artifact binding, remaining genuine role/business journeys and independent release approvals remain open; general Web parity stays deferred.
+
 > **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](2026-12-01-presentation-closeout.md)
 
 ## Workspace migration follow-up — 25 November 2026

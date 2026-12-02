@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_archive": "UVSE_Engineering_Operations_Documentation_Pack(1).zip",
-  "updated_on": "2026-11-25",
+  "updated_on": "2026-12-03",
   "published_in": "unduguvero/uvse",
   "canonical_directory": "docs/",
   "notice": "These Markdown files were revised, moved, and expanded to distinguish verified work from proposed services. The original ZIP's byte counts and SHA-256 hashes do not describe these edited files; no replacement content hashes are asserted. A GitHub-main audit was added; source ZIP checksums do not apply to edited files.",
@@ -75,7 +75,9 @@
     "docs/readiness/mobile-onboarding-consent-avatar-2026-11-20.md",
     "docs/readiness/kyc-national-id-passport-upload-2026-11-20.md",
     "docs/readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md",
-    "docs/superpowers/plans/2026-11-21-kyc-national-id-kra-onboarding.md"
+    "docs/superpowers/plans/2026-11-21-kyc-national-id-kra-onboarding.md",
+    "docs/status/2026-12-03-repository-reconciliation.md",
+    "docs/status/2026-12-03-repository-reconciliation.json"
   ],
   "root_readme": "README.md",
   "source_evidence": {

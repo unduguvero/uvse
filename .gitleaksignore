@@ -1,15 +1,2 @@
-# These exact lines contain repository commit SHAs in the evidence baseline.
-docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md:generic-api-key:46
-docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md:generic-api-key:47
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:63
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:64
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:80
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:92
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:107
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:142
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:153
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:166
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:188
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:200
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:213
-docs/status/readiness-evidence-2026-11-25.json:generic-api-key:226
+# Verified source commit IDs are scoped by exact path and value in .gitleaks.toml.
+# Line-number fingerprints are absent because documentation edits move lines.
