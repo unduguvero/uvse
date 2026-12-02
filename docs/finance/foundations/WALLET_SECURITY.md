@@ -1,0 +1,7 @@
+# Wallet security
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+Separate wallet PIN and step-up authorization from account login; store securely hashed PIN using established auth infrastructure, never plaintext, log or expose secrets. PIN challenge binds actor/session, source, destination, amount, fee, purpose and expiry; one-use replay protection. Material change requires new challenge. Use verified withdrawal destinations and protected change workflow. Enforce limits per transaction/day/month and account status; unset required production schedule prevents live enablement. Rate limit attempts and recipient lookup; lockout/recovery parameters pending approved schedule. MFA for sensitive operations according to existing IAM policy; do not remove human MFA for admins. Device/session revocation and audit. Workers use narrowly scoped service identities, not shared administrator passwords or bypass tokens.
+
+Check ownership and current eligibility on every money action, including execution after approval. Restrict user-visible balance details by scope. Notifications avoid exposing sensitive amounts in insecure previews. KYC evidence access is restricted; use existing approved storage and retention, never public asset URLs or personal test documents in repository. Test invalid PIN, replay, expired challenge, destination change, cross-scope, limit boundary, revoked role, unauthorized feature activation and log redaction.

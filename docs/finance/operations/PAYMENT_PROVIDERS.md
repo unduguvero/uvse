@@ -1,0 +1,5 @@
+# Payment providers and sandbox
+
+**Baseline:** UVSE Finance and Grow v1.0 · 2026-11-27
+
+M-Pesa default, adapter boundary for future providers. Define capabilities (deposit initiation, payout, verification/status, callback authentication, reconciliation/statement, fees/limits), canonical statuses and external reference mapping. Use separate sandbox/live credentials and storage configuration; secrets via approved secret manager/environment, never logs or docs. Sandbox simulated provider supports deterministic success, delay, timeout, failure, duplicate/reordered/conflicting callback and reconciliation fixtures. No live network by default. Persist intent before request; use stable provider reference; verify callback authenticity and correlate amount/currency/account/reference. Provider acknowledgement is not settlement. Do not retry ambiguous external payouts as fresh operations; status query/reconciliation first. Keep payout amount, fee and provider cost separately. Authorized custody partner and settlement agreement required before live mode. Test provider adapter contracts, signatures, replay, mismatches, downtime, restart, ambiguous response and kill switch.

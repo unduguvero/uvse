@@ -1,7 +1,11 @@
 ---
+
+> **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](../status/2026-12-01-presentation-closeout.md)
 title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
 ---
+
+> **3 December 2026 repository and evidence review.** [Current reconciliation record](../status/2026-12-03-repository-reconciliation.md) separates exact source/CI results, current hosted metadata, independently checked UVSE APK identity and dated supplied device observations. All 16 launch-gate states, the 97 approved finance decisions and **NO-GO** remain unchanged. Real provider settlement, hosted-backup restore, complete source/artifact binding, remaining genuine role/business journeys and independent release approvals remain open; general Web parity stays deferred.
 
 > **Binding current scope (20 November 2026): MOBILE-ONLY Client/Admin + FastAPI first production release.** See [mobile-only launch decision](../readiness/mobile-only-launch-scope-2026-11-20.md) and [updated execution plan](production-execution-plan-2026-11-20.md). This older roadmap is historical; its Web parity and Control Center milestones are **deferred**, not required for mobile GO/NO-GO. Backend/provider, security, legal, signed device and recoverability gates remain mandatory.
 
