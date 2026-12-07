@@ -1,11 +1,13 @@
 ---
+title: Implementation Milestones and Acceptance Plan
+description: Sequence hub and ecosystem work safely, recording what has actually passed.
+---
 
 > **7 December 2026 audit reconciliation:** The initial launch scope is Android Client/Admin, with iOS and lending/loans deferred; all other approved Finance and Grow work remains in scope. The Admin `/approvals` route is present on current Mobile main, correcting the older feature-matrix entry, but source presence is not acceptance. The Africa/Nairobi personal-goal timezone is configured; goal withdrawal/settlement acceptance remains open. Production remains **NO-GO**. This addendum supersedes conflicting older scope/status wording below without rewriting historical evidence.
 
 > **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](../status/2026-12-01-presentation-closeout.md)
-title: Implementation Milestones and Acceptance Plan
-description: Sequence hub and ecosystem work safely, recording what has actually passed.
----
+
+> **7 December 2026 implementation closeout.** The [audit action register](../audit/AUDIT_ACTION_REGISTER_2026-12-07.json) and [evidence record](../audit/AUDIT_EVIDENCE_2026-12-07.json) document four merged implementation PRs and one open Mobile PR. Mobile quality CI passed, while both Android CI jobs remain pending. The source changes do not close production signing/provenance, provider, restore, independent-review or physical-device gates; production remains **NO-GO**.
 
 > **3 December 2026 repository and evidence review.** [Current reconciliation record](../status/2026-12-03-repository-reconciliation.md) separates exact source/CI results, current hosted metadata, independently checked UVSE APK identity and dated supplied device observations. All 16 launch-gate states, the 97 approved finance decisions and **NO-GO** remain unchanged. Real provider settlement, hosted-backup restore, complete source/artifact binding, remaining genuine role/business journeys and independent release approvals remain open; general Web parity stays deferred.
 

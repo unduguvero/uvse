@@ -64,6 +64,8 @@
     }
   ],
   "new_files": [
+    "docs/audit/AUDIT_ACTION_REGISTER_2026-12-07.json",
+    "docs/audit/AUDIT_EVIDENCE_2026-12-07.json",
     "docs/status/current-state-2026-11-18.md",
     "docs/status/workspace-main-audit-2026-11-18.md",
     "docs/status/production-audit-2026-11-20.md",
