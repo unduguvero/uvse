@@ -8,6 +8,8 @@
 **Priority:** **Mobile-only first production release**. This document supersedes prior cross-platform launch assumptions in the UVSE hub.  
 **Production authorization:** **NO-GO** until release owners close required gates. Scope prioritization is **not** deployment approval.
 
+> **7 December 2026 scope reconciliation:** The owner-directed production audit confirms Android Client and Admin as the initial release. iOS and lending/loans are deferred. All other approved Finance and Grow features remain in scope, including work whose implementation or acceptance evidence is still incomplete. This supersedes the earlier conditional iOS wording below; it does not change the production NO-GO decision.
+
 ## Launch boundary
 
 **Mandatory addition:** [Complete onboarding, Sanity legal consent and profile avatar design](mobile-onboarding-consent-avatar-2026-11-20.md). **Both mobile audiences** must finish invite/consent/profile/KYC/security/summary/activation. Avatars are optional to a user but **upload, change and remove must function** in Profile onboarding and Settings. The feature and its privacy acceptance are launch-critical.
@@ -23,14 +25,16 @@
 5. **Service operations** — PostgreSQL, Alembic, secrets, TLS ingress/callback endpoints, Redis/outbox/workers, Resend/Daraja integrations, backup/PITR/restore, logs/alerts, incident/support procedures, signing and distribution of approved mobile builds.
 6. **Sanity Studio legal publishing — mandatory narrow dependency** — Privacy and Terms are versioned, reviewed and approved in the existing Studio, then safely and deterministically exported through a trusted operator-controlled pipeline into FastAPI's immutable published-legal records. Mobile fetches via FastAPI; PostgreSQL owns user acceptance/audit, **not Sanity userConsent**. Sanity Portable Text hashes and API UTF-8 content hashes differ; both need independent verification and provenance. Studio editorial availability does not require shipping Admin/Client web applications.
 
-**Deferred from the first mobile release unless an actual backend/operations dependency requires it:**
+**Deferred from the first mobile release unless the approved scope changes:**
 
 - uvse-web **Admin and Client browser UI parity**; no secure Web BFF or full web feature migration required to declare the mobile-only scope complete.
 - New uvse **Control Center**, hosted Astro/Starlight docs application, MCP operations gateway, Evidence Studio dashboard, generic UI refresh, HTML reference screenshot parity.
 - New development in **uvse-surfacekit** or **uvse-design-tokens** purely to improve web aesthetics. Keep them in the workspace but do not make immutable SurfaceKit publication or web consumer acceptance a launch gate.
-- Unsupported investments, savings/loans, account deletion or other product modules unless independently approved as first-launch requirements. Hide/disable them clearly and provide required support routes; do not fake successful workflows.
+- Lending and loan products only. Keep loans outside this initial release and do not imply successful lending workflows. All other approved Finance and Grow features remain in scope, even when implementation or acceptance is incomplete; do not misclassify savings, investments, welfare, grants, shares, contributions, goals or other approved non-loan products as deferred. Account deletion or other genuinely unapproved modules remain outside scope unless separately approved.
 
-**Platform policy:** Both **Client and Admin** mobile applications are in scope. Use the existing tested Samsung Android path first for acceptance. Android distribution is the immediate primary path; **iOS availability must be explicitly decided** and, if offered at launch, requires actual signed iOS app/device acceptance. Do not mark iOS passed based on Android. If launch scope becomes Android-only, record a named owner approval for the iOS exclusion.
+**Platform policy:** Both **Android Client and Admin** applications are in scope for the initial release. Use the existing Samsung Android path for acceptance. **iOS is deferred and is not a launch gate**; no iOS acceptance is implied. Reopen iOS only after an explicit approved scope change, then require signed iOS app/device acceptance. Do not mark iOS passed based on Android.
+
+**Approved session-lock policy (7 December 2026):** Lock the active Client or Admin business session immediately when the app leaves the foreground and after five minutes of foreground inactivity. Use device biometrics when enabled and available; cancellation, failure or unavailability must leave the session locked and offer the existing password-plus-TOTP sign-in. The lock is audience- and session-scoped, must not use the Wallet PIN, and must keep protected screens inaccessible while retaining route state. Treat OS-enrolled biometrics as enabled; no app-specific biometric opt-in was approved. This policy does not constitute device acceptance.
 
 ## Priority order
 
@@ -56,12 +60,12 @@ Use **existing NativeKit alpha.8 screens and API clients**. Do not count an open
 | Sanity legal source → API published text and exact consent | **Yes** | Reviewed effective versions, deterministic Portable Text conversion, two hashes/provenance, operator-controlled publication and immutable consent; no fallback to draft/future-effective material |
 | Own-profile avatar (optional field, functional feature mandatory) | **Yes** | Private encrypted/ACL storage, MIME/decode/EXIF stripping, own-only upload/replace/remove, onboarding + Settings preview, cross-user denial, nonblocking skip |
 | Community/organization administration, membership and permissions | **Yes** | Scope-specific lifecycle writes with audit, invite, denial and persistence evidence |
-| Financial operations expressly supported in first-launch scope | **Yes** | End-to-end ledger, 0 KES internal fee/approved withdrawal policy, approvals, reconciled settlement |
+| All approved non-loan Finance and Grow operations in first-launch scope | **Yes** | End-to-end ledger, approved policies, scoped approvals, required workers/providers and reconciled settlement; loans are deferred |
 | M-Pesa/Resend/notifications/schedulers | **Yes when used** | Authorized sandbox callbacks, delivery/suppression, durable workers, alerts and support |
 | Admin mobile approvals | **Yes where approval policy requires them** | Functional queue and real authorized decisions, not unavailable-state placeholder |
 | Legal/custody/privacy, security, backups/restore, secrets, TLS and on-call | **Yes** | Written owner approvals, independent review, tested recoverability and operations |
 | Android Client/Admin signed artifacts and distribution | **Yes** | Exact SHA/digest, release build install and device acceptance; delivery/rollback |
-| iOS | **Conditional by release scope** | Signed iOS/device acceptance **or** explicit approved Android-only scope |
+| iOS | **Deferred; not a launch gate** | No iOS evidence is required for the Android Client/Admin initial release; reopen only after an explicit scope change |
 | uvse-web Admin and Client domain parity | **No — deferred** | Separate later web milestone, not mobile launch blocker |
 | New Control Center, Starlight site, MCP gateway | **No — deferred** | Separate future workstream |
 | SurfaceKit release and token redesign | **No unless mobile runtime depends on it** | Keep maintained but not on mobile launch critical path |
