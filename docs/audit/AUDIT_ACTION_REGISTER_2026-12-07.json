@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-07",
+  "timezone": "Africa/Nairobi",
+  "assessment": "Production acceptance incomplete; enterprise readiness not demonstrated.",
+  "scope_repositories": [
+    "nanewarelabs/naneware-workspace",
+    "nanewarelabs/naneware-infrastructure",
+    "nanewarelabs/mianni-docs",
+    "unduguvero/uvse",
+    "unduguvero/unduguvero-workspace"
+  ],
+  "existing_user_scope": {
+    "undugu_initial_platforms": "Android Admin and Client; iOS deferred",
+    "undugu_financial_scope": "All approved non-loan financial/Grow products and actions; loans deferred; further exclusions must be explicit",
+    "mianni_platform_scope": "Do not infer a separate Mianni platform approval from the Undugu decision",
+    "implementation_order": "Backend/code and grouped regression first; exact-build physical device acceptance last"
+  },
+  "priority_definition": {
+    "P0": "Before approving the affected production scope or relying on its release decision",
+    "P1": "Needed for dependable production/enterprise readiness",
+    "P2": "Improvement or conditional separate scope"
+  },
+  "actions": [
+    {
+      "id": "AUD-01",
+      "priority": "P0",
+      "work_and_owner_function": "Canonical release identity; uvse + infrastructure",
+      "owning_repositories": [
+        "unduguvero/uvse",
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_defect",
+      "finding": "A synthetic GO fixture accepts conflicting source SHAs and same-named artifact hashes under one release ID. No false live approval observed.",
+      "completion_evidence": "Conflicting same-release source/artifact fixtures rejected; every gate/approval binds one manifest digest",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/tooling/workspace/readiness_report.py",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/tooling/workspace/test_readiness_report.py"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-02",
+      "priority": "P0",
+      "work_and_owner_function": "Production release route and trust; infrastructure + release owners",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_configuration_and_acceptance_gap",
+      "finding": "Ed25519 verifier exists, but trust store is empty and production policy is disabled while an external operational route has deployed live applications.",
+      "completion_evidence": "Trusted distinct approvers, verified evidence authorities, immutable deployment/rollback record and documented actual promotion path",
+      "dependencies": [
+        "AUD-01"
+      ],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/policy/release-approvers.json",
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/policy/release.json",
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/src/naneware_infra/release_gate.py"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-03",
+      "priority": "P0",
+      "work_and_owner_function": "Production artifact/signing provenance; product API/web/mobile owners",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure",
+        "nanewarelabs/mianni-api",
+        "nanewarelabs/mianni-web",
+        "nanewarelabs/mianni-mobile",
+        "unduguvero/uvse-api",
+        "unduguvero/uvse-mobile"
+      ],
+      "assigned_person": null,
+      "audit_state": "recorded_acceptance_gap_and_live_metadata_gap",
+      "finding": "Latest closeouts record debug-certificate APKs and incomplete build/source binding; four current HCode deployments return null commit/branch/repository metadata.",
+      "completion_evidence": "Source/build/dependency/archive/image/APK digests match released and installed artifacts; approved signer custody",
+      "dependencies": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-11"
+      ],
+      "recommended_batch": "C",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/docs/reports/production-readiness/RECONCILIATION_CLOSEOUT_2026-12-02.md",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/2026-12-03-repository-reconciliation.md"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-04",
+      "priority": "P0",
+      "work_and_owner_function": "Actual provider backup recovery; infrastructure + API owners",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure",
+        "nanewarelabs/mianni-api",
+        "unduguvero/uvse-api"
+      ],
+      "assigned_person": null,
+      "audit_state": "acceptance_gap",
+      "finding": "Fresh daily provider backup artifacts are verified; a restore of those exact backups and application/financial reconciliation were not demonstrated.",
+      "completion_evidence": "Isolated restore, schema/business reconciliation, measured recovery window/time and application/rollback receipt",
+      "dependencies": [
+        "AUD-12"
+      ],
+      "recommended_batch": "C",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/docs/reports/production-readiness/RECONCILIATION_CLOSEOUT_2026-12-02.md",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/2026-12-03-repository-reconciliation.md"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-05",
+      "priority": "P0 for included features",
+      "work_and_owner_function": "Required payments/workers/email; API + operations owners",
+      "owning_repositories": [
+        "nanewarelabs/mianni-api",
+        "unduguvero/uvse-api",
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_live_configuration_with_source_inference",
+      "finding": "Undugu STK and contribution-worker flags are false; Mianni email flag is false. The contribution flag gates three background commands, not all HTTP contribution APIs. Deployed-source identity still needs reconciliation.",
+      "completion_evidence": "Required runtime capabilities enabled with accepted prerequisites and observable success/failure/retry behavior",
+      "dependencies": [
+        "AUD-08"
+      ],
+      "recommended_batch": "B",
+      "source_urls": [
+        "https://github.com/unduguvero/uvse-api/blob/2ba0f0ee1a22c5f523b86912a385f94b7e5030f3/uvse-hcode-service.py"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-06",
+      "priority": "P0 for release approval",
+      "work_and_owner_function": "Complete exact-release acceptance; product owners + independent reviewer",
+      "owning_repositories": [
+        "nanewarelabs/mianni-docs",
+        "unduguvero/uvse"
+      ],
+      "assigned_person": null,
+      "audit_state": "recorded_acceptance_gap",
+      "finding": "Run grouped business/security/failure acceptance against the frozen source and artifacts. The existing 37/16-gate states are not product implementation percentages.",
+      "completion_evidence": "Supported non-loan/operational journeys, tenant/security negatives, recovery and later exact-build Android receipts",
+      "dependencies": [
+        "AUD-03",
+        "AUD-04",
+        "AUD-05",
+        "AUD-15"
+      ],
+      "recommended_batch": "D",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/evidence.mjs",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/readiness-evidence-2026-11-25.json"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-07",
+      "priority": "P1",
+      "work_and_owner_function": "Server-enforced lifecycle governance; repository owners",
+      "owning_repositories": [
+        "nanewarelabs/naneware-workspace",
+        "nanewarelabs/naneware-infrastructure",
+        "nanewarelabs/mianni-docs",
+        "unduguvero/uvse",
+        "unduguvero/unduguvero-workspace"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_governance_gap",
+      "finding": "All15 lifecycle branches report protected=false; ruleset reads return plan eligibility errors. Preserve private visibility.",
+      "completion_evidence": "Eligible private plan/ownership, live protection, required checks/reviews and denied unauthorized promotion path",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-08",
+      "priority": "P1",
+      "work_and_owner_function": "Current scope/status reconciliation; mianni-docs + uvse + infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/mianni-docs",
+        "unduguvero/uvse",
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_scope_and_staleness_gap",
+      "finding": "Current ledgers lag current source, successful CI, catalog population and approved Android-only/non-loan scope. All32 infrastructure entries lack owners and set release_blocker=false.",
+      "completion_evidence": "Android-only and loans deferred recorded; catalog scope versioned; stale completion rows corrected with sources",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/tracking/work-items.json",
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/gates.mjs",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/readiness-evidence-2026-11-25.json"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-09",
+      "priority": "P1",
+      "work_and_owner_function": "Honest aggregate audit outcomes; both workspaces + infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/naneware-workspace",
+        "unduguvero/unduguvero-workspace",
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_code_coverage_and_semantics_gap",
+      "finding": "Naneware audit omits infrastructure. Neither workspace knows the full expected workflow set; Naneware prints jobs without validating them. Both need explicit policy-compliance semantics independent of retrieval success.",
+      "completion_evidence": "All 17 inventory entries; expected workflows/jobs; separate collection/compliance status; unknown/missing cannot appear compliant",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-workspace/blob/9cb3f470cb92a5350ee8072e328bad2b97a7ac85/scripts/naneware-repo-audit.sh",
+        "https://github.com/unduguvero/unduguvero-workspace/blob/6d34a307897ab1c3e8f71564df733778cf347e0d/scripts/audit_helpers.py"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-10",
+      "priority": "P1",
+      "work_and_owner_function": "Mianni Docs shipped-app CI; mianni-docs",
+      "owning_repositories": [
+        "nanewarelabs/mianni-docs"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_ci_scope_gap",
+      "finding": "Current workspace:verify omits real Next/Astro builds, app-wide lint/typecheck and authenticated integration; root tests are duplicated.",
+      "completion_evidence": "Current-head lint/typecheck, real Astro/Next build and bounded authenticated integration; duplicate root execution removed",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/package.json",
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/.github/workflows/portal-ci.yml",
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/turbo.json"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-11",
+      "priority": "P1",
+      "work_and_owner_function": "Undugu dependency candidates; mobile + nativekit + uvse",
+      "owning_repositories": [
+        "unduguvero/uvse-mobile",
+        "unduguvero/uvse-nativekit",
+        "unduguvero/uvse"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_current_candidate_states",
+      "finding": "NativeKit PR13 current head attempt2 passed; Mobile PR11 current head attempt1 failed. Both remain open; no reruns or promotions performed.",
+      "completion_evidence": "Current Mobile complete checks pass; candidates independently reviewed/promoted; exact attempts recorded",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/unduguvero/uvse-mobile/actions/runs/46984690047",
+        "https://github.com/unduguvero/uvse-nativekit/actions/runs/46983641613"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-12",
+      "priority": "P1",
+      "work_and_owner_function": "Resource/environment plan; infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_capacity_accounting_and_unmeasured_load",
+      "finding": "Four of five project slots, three of three database slots and3.75GiB of4GiB RAM quota are allocated. This is not a measurement of actual resident load.",
+      "completion_evidence": "Workload measurements, production/staging/recovery allocation, deployment overlap and approved headroom",
+      "dependencies": [],
+      "recommended_batch": "C",
+      "source_urls": [],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-13",
+      "priority": "P1",
+      "work_and_owner_function": "Observability and incident ownership; API + infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure",
+        "nanewarelabs/mianni-api",
+        "unduguvero/uvse-api"
+      ],
+      "assigned_person": null,
+      "audit_state": "not_established_in_audited_evidence",
+      "finding": "A complete owned SLO, alert/incident exercise and current end-to-end worker/payment/email/backup observability package was not demonstrated. Existing components may be present.",
+      "completion_evidence": "SLOs, working alert drill, worker/queue/payment/email/backup signals and named escalation/support owners",
+      "dependencies": [],
+      "recommended_batch": "B",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/docs/IMPLEMENTATION_BACKLOG.md"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-14",
+      "priority": "P1",
+      "work_and_owner_function": "Notification/audit coverage; APIs + web/mobile",
+      "owning_repositories": [
+        "nanewarelabs/mianni-api",
+        "unduguvero/uvse-api",
+        "nanewarelabs/mianni-web",
+        "nanewarelabs/mianni-mobile",
+        "unduguvero/uvse-mobile"
+      ],
+      "assigned_person": null,
+      "audit_state": "acceptance_gap_and_disabled_email_configuration",
+      "finding": "Required event-to-recipient coverage and durable notification/audit recovery need acceptance. Mianni email is currently configured off; Undugu email on is not a delivery receipt.",
+      "completion_evidence": "Event/recipient matrix and durable delivery/read/retry/failure evidence tied to real roles and actions",
+      "dependencies": [
+        "AUD-08"
+      ],
+      "recommended_batch": "B",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/docs/reports/production-readiness/RECONCILIATION_CLOSEOUT_2026-12-02.md",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/readiness-evidence-2026-11-25.json"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-15",
+      "priority": "P1",
+      "work_and_owner_function": "Security/privacy verification; security + product owners",
+      "owning_repositories": [
+        "nanewarelabs/mianni-api",
+        "unduguvero/uvse-api",
+        "nanewarelabs/mianni-docs",
+        "unduguvero/uvse"
+      ],
+      "assigned_person": null,
+      "audit_state": "acceptance_gap",
+      "finding": "Security controls exist but release-scoped negative testing and independent disposition remain unestablished. KYC manual-review-without-scanner option is true; effective use and authorization were not verified.",
+      "completion_evidence": "Threat/tenant/session/document/provider tests, dependency findings disposition and KYC exception ownership",
+      "dependencies": [
+        "AUD-08"
+      ],
+      "recommended_batch": "B",
+      "source_urls": [
+        "https://asvs.owasp.org/",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/status/readiness-evidence-2026-11-25.json"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-16",
+      "priority": "P1",
+      "work_and_owner_function": "Secrets lifecycle; infrastructure + service owners",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "operational_acceptance_gap",
+      "finding": "Encrypted local vault is implemented; provider environment contracts, actual rotation/revocation/recovery and access review need current evidence.",
+      "completion_evidence": "Environment contracts, rotation/revocation/recovery exercise and access review with secret values excluded from reports",
+      "dependencies": [],
+      "recommended_batch": "C",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/src/naneware_infra/vault.py",
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/src/naneware_infra/secrets_cli.py"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-17",
+      "priority": "P1",
+      "work_and_owner_function": "Durable artifacts and evidence freshness; infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "verified_policy_and_evidence_gap",
+      "finding": "Candidate artifacts retain one day; production/rollback retention needs policy. Claim verifier lacks independent authority lookup and maximum evidence age.",
+      "completion_evidence": "Release/rollback retention, expiry checks and verified run/deployment/restore identifiers",
+      "dependencies": [
+        "AUD-02"
+      ],
+      "recommended_batch": "C",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/.github/workflows/infrastructure-ci.yml",
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/src/naneware_infra/release_gate.py"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-18",
+      "priority": "P1",
+      "work_and_owner_function": "Current-period CI budget guard; infrastructure",
+      "owning_repositories": [
+        "nanewarelabs/naneware-infrastructure"
+      ],
+      "assigned_person": null,
+      "audit_state": "source_inspection_finding",
+      "finding": "CI budget preflight can use a stored snapshot without current-month/evidence-age validation; current policy data is November2026. No paid job triggered.",
+      "completion_evidence": "Old-month/stale snapshot rejected or refreshed; per-account policy verified without an automatic spend",
+      "dependencies": [],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/src/naneware_infra/cli.py",
+        "https://github.com/nanewarelabs/naneware-infrastructure/blob/4a776b3ca824d2065df931ab681e5b9a4156c849/policy/ci-budget.json"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-19",
+      "priority": "P2 unless launch-scoped",
+      "work_and_owner_function": "Hosted Control/durable readiness administration; mianni-docs",
+      "owning_repositories": [
+        "nanewarelabs/mianni-docs"
+      ],
+      "assigned_person": null,
+      "audit_state": "conditional_scope_gap",
+      "finding": "Current Control accepts one synthetic loopback API and observation-only evidence. Production hosted Control and durable acceptance are separate scoped capabilities, not automatic customer-product prerequisites.",
+      "completion_evidence": "Explicit scope decision; reviewed HTTPS/IAM architecture and integration evidence if selected; preserve observer boundary",
+      "dependencies": [
+        "AUD-08"
+      ],
+      "recommended_batch": "separate_if_required",
+      "source_urls": [
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/apps/control/src/lib/config.ts",
+        "https://github.com/nanewarelabs/mianni-docs/blob/5fc99a62198babf5ab4a782566d00b83e590f110/evidence.mjs"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-20",
+      "priority": "P1 for local developer readiness",
+      "work_and_owner_function": "Actual workstation parity/isolation; both workspaces",
+      "owning_repositories": [
+        "nanewarelabs/naneware-workspace",
+        "unduguvero/unduguvero-workspace"
+      ],
+      "assigned_person": null,
+      "audit_state": "not_accessible_in_this_audit",
+      "finding": "Remote source trees and helper tests are verified; actual laptop templates, local refs/worktrees and services were not accessible.",
+      "completion_evidence": "Fresh local all-repository report, canonical root parity, branches/worktrees and resource isolation without destructive cleanup",
+      "dependencies": [
+        "AUD-09"
+      ],
+      "recommended_batch": "A",
+      "source_urls": [
+        "https://github.com/nanewarelabs/naneware-workspace/blob/9cb3f470cb92a5350ee8072e328bad2b97a7ac85/README.md",
+        "https://github.com/unduguvero/unduguvero-workspace/blob/6d34a307897ab1c3e8f71564df733778cf347e0d/docs/concurrent-development.md"
+      ],
+      "implementation_started_by_this_audit": false,
+      "accepted_by_this_audit": false
+    },
+    {
+      "id": "AUD-21",
+      "priority": "P1",
+      "work_and_owner_function": "Business-session lock and safe reauthentication; UVSE mobile product owner",
+      "owning_repositories": [
+        "unduguvero/uvse-mobile",
+        "unduguvero/uvse"
+      ],
+      "assigned_person": null,
+      "audit_state": "approved_stakeholder_requirement",
+      "finding": "The latest approved session requirement is lock on background and after five minutes idle, reset inactivity on keyboard text entry, use biometrics when available with password plus authenticator fallback, and never use Wallet PIN as an unlock credential.",
+      "completion_evidence": "Shared Android Admin/Client session lock with touch and keyboard activity tracking, fail-closed fallback, focused lifecycle/timeout tests, then exact-frozen-build physical acceptance.",
+      "dependencies": [
+        "AUD-03",
+        "AUD-06"
+      ],
+      "recommended_batch": "D",
+      "source_urls": [
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/readiness/mobile-only-launch-scope-2026-11-20.md",
+        "https://github.com/unduguvero/uvse/blob/8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35/docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md"
+      ],
+      "implementation_started_by_this_audit": true,
+      "accepted_by_this_audit": false
+    }
+  ],
+  "implementation_follow_up": {
+    "updated_on": "2026-12-07",
+    "worktree_state": "Four audit implementation PRs are merged and their main branches are synchronized locally: naneware-infrastructure #26, unduguvero-workspace #12, UVSE #15 and mianni-docs #66. UVSE Mobile #12 is pushed and open at 301fd0b5a9f405898afe9381e214716e536c2043; quality CI passed and both Android CI jobs are running. No deployment, production mutation, provider action, independent approval or device acceptance was performed.",
+    "actions": {
+      "AUD-01": {
+        "implementation_status": "implemented_merged",
+        "acceptance_status": "Focused readiness regression passed and PR #15 is merged; independent release approval and exact-candidate acceptance remain open.",
+        "owner_function": "Canonical release identity; UVSE + infrastructure",
+        "source_artifact_references": [
+          "uvse/tooling/workspace/readiness_report.py",
+          "uvse/tooling/workspace/test_readiness_report.py",
+          "https://github.com/unduguvero/uvse/pull/15 (merged; head 246a1d04e9e607329f91905aefadb84cf190672c; merge cab56c5fc64b5c2cafab644975c73c6eede1d2f7)"
+        ],
+        "test_results": [
+          "python3 -m unittest discover -s tooling/workspace -p 'test_*.py' -v: PASS, 46 tests"
+        ],
+        "blockers": [
+          "No release candidate is frozen or independently approved.",
+          "No signed production artifact or deployment evidence was produced."
+        ]
+      },
+      "AUD-02": {
+        "implementation_status": "not_started_external_gate",
+        "acceptance_status": "blocked",
+        "owner_function": "Infrastructure and independent release owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Trusted approver identities and evidence authorities are not configured.",
+          "The actual production promotion route and immutable rollback receipt require an authorized operator and independent reviewer."
+        ]
+      },
+      "AUD-03": {
+        "implementation_status": "not_started_external_artifacts",
+        "acceptance_status": "blocked",
+        "owner_function": "Product API/web/mobile owners and release signer",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Exact source-to-build-to-deployment/APK artifact chain is unavailable.",
+          "Production signer custody and a frozen candidate have not been supplied."
+        ]
+      },
+      "AUD-04": {
+        "implementation_status": "not_started_external_recovery",
+        "acceptance_status": "blocked",
+        "owner_function": "Infrastructure and API recovery owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "No authorized isolated restore of an identified provider backup or business reconciliation was performed."
+        ]
+      },
+      "AUD-05": {
+        "implementation_status": "source_investigation_only",
+        "acceptance_status": "blocked",
+        "owner_function": "API and operations owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Required runtime/provider enablement and delivery receipts require concrete operator approval, secrets and deployment access; none were changed."
+        ]
+      },
+      "AUD-06": {
+        "implementation_status": "not_started_external_acceptance",
+        "acceptance_status": "blocked",
+        "owner_function": "Product owners and independent reviewer",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Business/security/failure acceptance must target a frozen exact release; no release was frozen.",
+          "Samsung SM-A165F physical acceptance remains outstanding."
+        ]
+      },
+      "AUD-07": {
+        "implementation_status": "not_started_external_governance",
+        "acceptance_status": "blocked",
+        "owner_function": "Repository owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Live protected-branch/ruleset evidence is unavailable under the current private-repository plan; authorized ownership/plan decisions are required."
+        ]
+      },
+      "AUD-08": {
+        "implementation_status": "partially_implemented_merged",
+        "acceptance_status": "Approved scope/session policy updates are merged in UVSE #15 and Mianni Docs #66; authoritative catalog population and cross-ecosystem status still need reconciliation.",
+        "owner_function": "Mianni Docs, UVSE and infrastructure owners",
+        "source_artifact_references": [
+          "uvse/docs/readiness/mobile-only-launch-scope-2026-11-20.md",
+          "uvse/docs/UVSE_CODEX_PRODUCTION_MASTER_PROMPT_2026-11-20.md",
+          "uvse/docs/status/feature-matrix-2026-11-20.md",
+          "https://github.com/unduguvero/uvse/pull/15 (merged) and https://github.com/nanewarelabs/mianni-docs/pull/66 (merged)"
+        ],
+        "test_results": [
+          "python3 -m unittest discover -s tooling/workspace -p 'test_*.py' -v: PASS, 46 tests"
+        ],
+        "blockers": [
+          "Approved Android Client/Admin and non-loan Finance/Grow scope is recorded, with iOS and loans deferred; current catalog population and cross-ecosystem status still need authoritative reconciliation."
+        ]
+      },
+      "AUD-09": {
+        "implementation_status": "partially_implemented_merged",
+        "acceptance_status": "Undugu governance helper improvements are merged in workspace #12; Naneware expected-workflow/job policy and the current 17-repository governance inventory remain unresolved.",
+        "owner_function": "Both workspace owners and infrastructure",
+        "source_artifact_references": [
+          "unduguvero-workspace/scripts/audit_helpers.py",
+          "unduguvero-workspace/scripts/unduguvero-repo-audit.sh",
+          "unduguvero-workspace/scripts/workspace_config_audit.py",
+          "unduguvero-workspace/tests/test_audit_helpers.py",
+          "unduguvero-workspace/tests/test_workspace_config_audit.py",
+          "unduguvero-workspace/tests/test_workspace_operations.py",
+          "https://github.com/unduguvero/unduguvero-workspace/pull/12 (merged)"
+        ],
+        "test_results": [
+          "make test in unduguvero-workspace: PASS, 59 unit tests; shell syntax, compileall and root-restore tests passed",
+          "make workspace-stale-check: PASS; 85 active configuration files scanned with no stale references after narrowing the deprecated-repository matcher"
+        ],
+        "blockers": [
+          "Naneware audit still needs an approved expected workflow/job policy.",
+          "A current all-17-repository governance inventory is not yet demonstrated."
+        ]
+      },
+      "AUD-10": {
+        "implementation_status": "partially_implemented_merged",
+        "acceptance_status": "Docs CI dependency and coverage changes are merged in PR #66 and hosted CI passed; authenticated integration remains absent.",
+        "owner_function": "Mianni Docs maintainers",
+        "source_artifact_references": [
+          "mianni-docs/.github/workflows/portal-ci.yml",
+          "mianni-docs/package.json",
+          "mianni-docs/apps/control/src/components/workbook-imports-panel.tsx",
+          "https://github.com/nanewarelabs/mianni-docs/pull/66 (merged; hosted CI passed)"
+        ],
+        "test_results": [
+          "Control app test: PASS, 17 tests",
+          "Turbo lint/typecheck/build for shipped Docs and Control apps: PASS, 13 tasks",
+          "npm run workspace:verify: PASS, 11 tasks"
+        ],
+        "blockers": [
+          "Authenticated integration is not part of the current CI workflow and was not implemented."
+        ]
+      },
+      "AUD-11": {
+        "implementation_status": "candidate_status_rechecked",
+        "acceptance_status": "blocked",
+        "owner_function": "UVSE Mobile and NativeKit maintainers",
+        "source_artifact_references": [
+          "https://github.com/unduguvero/uvse-mobile/pull/11",
+          "https://github.com/unduguvero/uvse-nativekit/pull/13"
+        ],
+        "test_results": [
+          "Mobile PR #11 head 5b9731df02c7e456430a1c39d2cbeae0143a8e8a: required quality jobs failed; Android candidate build skipped.",
+          "NativeKit PR #13 head 21c22b5020df102b6f0acfb978607db341aa4c6b: libraries and bundles passed; PR remains open."
+        ],
+        "blockers": [
+          "Mobile dependency candidate has failing checks; no rerun or promotion was performed.",
+          "NativeKit candidate remains open and has not been independently reviewed/promoted."
+        ]
+      },
+      "AUD-12": {
+        "implementation_status": "not_started_external_measurement",
+        "acceptance_status": "blocked",
+        "owner_function": "Infrastructure capacity owner",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Provider workload measurements, approved recovery capacity and deployment-overlap headroom are unavailable."
+        ]
+      },
+      "AUD-13": {
+        "implementation_status": "not_started_acceptance",
+        "acceptance_status": "blocked",
+        "owner_function": "API and infrastructure operations owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Named on-call owners, measured SLOs and an alert/incident exercise are not evidenced."
+        ]
+      },
+      "AUD-14": {
+        "implementation_status": "not_started_acceptance",
+        "acceptance_status": "blocked",
+        "owner_function": "API, web and mobile owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Event-to-recipient coverage and durable production delivery/read/retry/failure receipts remain unverified."
+        ]
+      },
+      "AUD-15": {
+        "implementation_status": "not_started_independent_review",
+        "acceptance_status": "blocked",
+        "owner_function": "Security and product owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Release-scoped negative testing and an independent security disposition have not been supplied."
+        ]
+      },
+      "AUD-16": {
+        "implementation_status": "not_started_external_operations",
+        "acceptance_status": "blocked",
+        "owner_function": "Infrastructure and service owners",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Provider secret rotation/revocation/recovery exercise and current access review require authorized operations."
+        ]
+      },
+      "AUD-17": {
+        "implementation_status": "not_started_policy_acceptance",
+        "acceptance_status": "blocked",
+        "owner_function": "Infrastructure release owner",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "Durable production/rollback retention, evidence expiry and independently resolved run/deployment identifiers remain open."
+        ]
+      },
+      "AUD-18": {
+        "implementation_status": "implemented_merged",
+        "acceptance_status": "Ruff, mypy and 69 tests passed; PR #26 is merged. Current per-account billing evidence remains operator-dependent.",
+        "owner_function": "Infrastructure CI budget owner",
+        "source_artifact_references": [
+          "naneware-infrastructure/src/naneware_infra/cli.py",
+          "naneware-infrastructure/policy/ci-budget.json",
+          "naneware-infrastructure/schemas/ci-budget.schema.json",
+          "naneware-infrastructure/tests/test_ci_budget.py",
+          "https://github.com/nanewarelabs/naneware-infrastructure/pull/26 (merged; head 253cff720e104f7044828dc7cae34f1defc89c7d; merge ddadc0389f3b4dad64e87cd7382ecc3db2d103c1)"
+        ],
+        "test_results": [
+          "make verify: PASS; Ruff, mypy and 69 unit tests",
+          "Freshness tests reject stale and wrong-month snapshots; no paid CI dispatch occurred."
+        ],
+        "blockers": [
+          "Current per-account billing evidence still requires an authorized operator/API source and must not be inferred from elapsed runner time."
+        ]
+      },
+      "AUD-19": {
+        "implementation_status": "deferred_conditional_scope",
+        "acceptance_status": "not_in_approved_launch_scope",
+        "owner_function": "Mianni Docs product owner",
+        "source_artifact_references": [],
+        "test_results": [],
+        "blockers": [
+          "No separate approval to make hosted Control or durable readiness administration a launch prerequisite."
+        ]
+      },
+      "AUD-20": {
+        "implementation_status": "local_verification_run",
+        "acceptance_status": "blocked_by_local_workspace_drift",
+        "owner_function": "Both workspace owners",
+        "source_artifact_references": [
+          "naneware-workspace/",
+          "unduguvero-workspace/",
+          "local-only audit report (not committed): repository-audit-20261207-155742.txt"
+        ],
+        "test_results": [
+          "Undugu offline audit after stale-scan fix: FAIL overall; 43 passed, 5 failed, 18 skipped. Failures are three intentionally dirty worktrees, one root-parity check (three files), and one isolation/graph check. The stale-reference check now passes. Protected E2E database resources were preserved.",
+          "Naneware repository audit: FAIL, 463 successful and 58 failed commands across 8 repositories; all 8 observed local main SHAs matched live remote main. It fetched/pruned origin refs and identified unresolved branch/worktree and dirty-tree states, including draft NativeKit PR #14 and an untracked Mianni API Playwright file. No branches or worktrees were deleted."
+        ],
+        "blockers": [
+          "Do not clean, reset, switch or delete existing worktrees/branches to force a green report.",
+          "Get owner decisions on AGENTS.md, Makefile and .gitignore template differences before any sync; refresh graph indexes through approved tooling and classify existing unintegrated branches/listeners with their owners.",
+          "Naneware private repository audit found an unstable draft NativeKit PR and dirty or unintegrated worktrees; preserve their current state pending owner review.",
+          "The Naneware workspace script accepts no --offline mode; the attempted invocation performed remote reads and refreshed local tracking refs."
+        ]
+      },
+      "AUD-21": {
+        "implementation_status": "implemented_pushed_pending_hosted_android_ci",
+        "acceptance_status": "Runtime and full Admin/Client automated suites pass; arm64 debug APKs were built but no APK was installed. Mobile PR #12 quality CI passed; Admin and Client Android CI jobs are still running. No route/device acceptance was performed.",
+        "owner_function": "UVSE mobile product owner",
+        "source_artifact_references": [
+          "uvse-mobile/packages/mobile-runtime/src/session-lock.tsx",
+          "uvse-mobile/packages/mobile-runtime/src/session-activity-context.ts",
+          "uvse-mobile/packages/mobile-runtime/src/session-activity.tsx",
+          "uvse-mobile/packages/mobile-runtime/src/session.tsx",
+          "uvse-mobile/packages/mobile-runtime/test/business-navigation.tsx",
+          "uvse-mobile/packages/mobile-runtime/test/mocks/expo-local-authentication.js",
+          "uvse-mobile/apps/admin/jest.config.js",
+          "uvse-mobile/apps/client/jest.config.js",
+          "uvse-mobile local-only artifact (excluded from Git): _local/builds/uvse-client-debug-20261207T145647857798338Z.apk",
+          "uvse-mobile local-only artifact (excluded from Git): _local/builds/uvse-admin-debug-20261207T150151466979618Z.apk",
+          "https://github.com/unduguvero/uvse-mobile/pull/12 (open; head 301fd0b5a9f405898afe9381e214716e536c2043; quality passed, Android jobs running)"
+        ],
+        "test_results": [
+          "Focused text-entry idle-reset regression: PASS in both Admin and Client app Jest targets (1 test each).",
+          "Mobile Runtime: PASS, 74 tests; runtime typecheck and ESLint passed. Admin and Client app typechecks passed.",
+          "Full Admin app Jest suite: PASS, 14 suites and 166 tests.",
+          "Full Client app Jest suite: PASS, 16 suites and 178 tests; cycle opt-out fixture now derives a future start date to avoid time-dependent stale assertions.",
+          "Sequential Client and Admin arm64 debug APK builds: PASS. Client SHA-256 ab9a9371f79f9b1907bd62b09a3252a71656e4167e788d9d751fd73bf2b8af0d; Admin SHA-256 b0bb03f28e602d05a4b116567970314e604fc0659f6756434e1aea74de674082.",
+          "ADB confirmed Samsung SM-A165F, Android 16, arm64-v8a. Client install was rejected with INSTALL_FAILED_VERSION_DOWNGRADE (built versionCode 1; installed versionCode 10); sequential runner stopped before Admin install. No APK was installed and no app route was launched.",
+          "Owner directed preserving the installed apps and their data; no downgrade or uninstall was authorized."
+        ],
+        "blockers": [
+          "PR #12 remains open while Admin and Client Android CI jobs run; the local APKs are debug development-client shells, not a frozen, production-signed release candidate.",
+          "Owner directed preserving installed apps/data. Do not use adb install -d or uninstall; physical acceptance is paused pending a version-matched reviewed candidate or another authorized device. Installed Client/Admin versionCodes are 10/11; the Client debug APK versionCode is 1.",
+          "Authenticated lock/reauthentication acceptance requires a separately guarded disposable API/database; the reusable uvse_e2e database is read-only and was not used.",
+          "No route, theme, biometric, lock, screenshot, or logcat acceptance evidence was captured on device."
+        ]
+      }
+    }
+  },
+  "execution_boundary": "Four implementation PRs were merged through normal review/CI and synchronized to local main. The mobile implementation is pushed on an open PR with Android CI pending. No source worktree cleanup, branch deletion, deployment, paid CI dispatch, production transaction, database mutation, provider restore, secret rotation, physical-device acceptance or independent approval was performed."
+}

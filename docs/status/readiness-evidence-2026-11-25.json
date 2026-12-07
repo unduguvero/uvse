@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-03",
-  "scope": "MOBILE-ONLY first production release: Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations.",
+  "as_of": "2026-12-07",
+  "scope": "MOBILE-ONLY first production release: Android Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations. iOS and lending/loans are deferred; all other approved Finance and Grow scope remains in scope. Production decision remains NO-GO.",
   "decision": {
     "status": "NO-GO",
     "reason": "Exact-source repository verification, public readiness and static APK identity checks are recorded separately from dated supplied physical observations. Genuine role/business acceptance, provider settlement, hosted backup restoration, complete artifact/source binding, production signing, independent legal/security review and attributable release approvals remain open; production stays NO-GO.",
@@ -46,13 +46,22 @@
     },
     {
       "name": "uvse",
-      "branch": "develop",
-      "sha": "8f2b04717e60346d225306282885ca17d3e363d2",
+      "branch": "main",
+      "sha": "8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35",
       "role": "Documentation and engineering coordination hub",
-      "snapshot_note": "Pre-addendum verified baseline; later publication checks are recorded separately."
+      "snapshot_note": "Current audited main baseline; pending workspace audit changes are not merged or independently accepted."
     }
   ],
   "evidence": [
+    {
+      "id": "launch-scope-2026-12-07",
+      "date": "2026-12-07",
+      "kind": "scope_decision",
+      "title": "Android Client/Admin first-launch scope",
+      "document": "docs/readiness/mobile-only-launch-scope-2026-11-20.md",
+      "summary": "The owner-directed audit scope confirms Android Client and Admin as the initial apps, defers iOS and loans, and retains all other approved Finance and Grow scope. This scope decision does not accept product readiness or authorize release.",
+      "repository_shas": {}
+    },
     {
       "id": "workspace-migration",
       "date": "2026-11-25",
@@ -696,9 +705,9 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Current HCode config uses the approved Africa/Nairobi personal-goal calendar. The signed QA Client and disposable PostgreSQL verified goal withdrawal and settlement, CBO subscription, share purchase, and simulated provider deposit, payout and full reversal. The Finance decision matrix retains unresolved policy, lending, reconciliation governance and genuine approval gaps.",
+      "summary": "Current HCode configuration sets the approved Africa/Nairobi personal-goal calendar; this corrects the stale 'timezone not configured' statement but does not accept withdrawal or settlement behavior. Dated local QA evidence reports goal withdrawal/settlement, CBO subscription, share purchase, and simulated provider deposit, payout and reversal; acceptance remains unverified. The current Finance decision matrix retains unresolved policy, lending, reconciliation governance and genuine approval gaps. A prior aggregate claim that P0 was complete and P1-P8 were in progress is not independently verified here; use row-level evidence. iOS and loans are outside launch scope; other approved Finance/Grow work remains required.",
       "remaining_proof": [
-        "Implement and verify all 97 approved backend decisions P0-P9; P0 audit is complete and P1-P8 are in progress, with current row-level evidence in the Finance v1.0 decision matrix.",
+        "Reconcile every applicable approved non-loan backend decision against current main and row-level tests/evidence; do not infer completion from the prior aggregate P0/P1-P8 status.",
         "Complete guarded PostgreSQL quote-to-confirm, approval, journal, receipt, hold, restriction, callback/reversal and provider reconciliation paths.",
         "Verify fee/balance invariants, idempotency, concurrency, role/scope denial, audit/outbox, worker recovery and the approved MGR behavior."
       ],
@@ -763,11 +772,11 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "Contribution and goal-shaped program paths exist. The local Finance v1.0 feature worktree has tested MGR 50/25/25 allocation, immutable rotation sequences, automatic payout and next-cycle scheduling. P5 adds owner-scoped savings mappings for members, Groups, CBOs, Branches and Foundations, plus a personal-goal withdrawal quota foundation. H01 adds a versioned Foundation/Branch Grow catalogue and scoped Group/CBO proposal publication; H02 adds version-bound open, invitation and approval enrollment with transactional capacity protection, audit and outbox. Enrollment requires active membership in the publisher's organization ancestry but does not evaluate descriptive free-text eligibility or grant financial authority. H08 adds Foundation-scoped versioned CBO subscription policy and recurring immutable obligation generation with a scoped CBO Admin read API, but does not implement partial payment or collection. Full personal-goal settlement now requires an approved completion closeout and is locally verified to leave the early-withdrawal quota untouched. Goal withdrawals remain disabled until the business timezone is approved and configured; machine-evaluated Grow eligibility, accepted terms/payment mandates, subscription payment/settlement, overdue reminders/escalation, existing-fund access proof, emergency exceptions, collective proposal/financial approval and quota-exhausted incomplete closure remain open, as do savings transactions, welfare, milestones/grants, shares, investments, loans, penalties, recovery and broader enrollment/terms.",
+      "summary": "Contribution and goal-shaped program paths exist. The local Finance v1.0 feature worktree has tested MGR 50/25/25 allocation, immutable rotation sequences, automatic payout and next-cycle scheduling. P5 adds owner-scoped savings mappings for members, Groups, CBOs, Branches and Foundations, plus a personal-goal withdrawal quota foundation. H01 adds a versioned Foundation/Branch Grow catalogue and scoped Group/CBO proposal publication; H02 adds version-bound open, invitation and approval enrollment with transactional capacity protection, audit and outbox. Enrollment requires active membership in the publisher's organization ancestry but does not evaluate descriptive free-text eligibility or grant financial authority. H08 adds Foundation-scoped versioned CBO subscription policy and recurring immutable obligation generation with a scoped CBO Admin read API, but does not implement partial payment or collection. Full personal-goal settlement requires approved completion closeout and local evidence reports the early-withdrawal quota remains untouched. The approved Africa/Nairobi calendar is configured; withdrawal and settlement acceptance remains open. Machine-evaluated Grow eligibility, accepted terms/payment mandates, subscription payment/settlement, overdue reminders/escalation, existing-fund access proof, emergency exceptions, collective proposal/financial approval and quota-exhausted incomplete closure remain open. Other approved non-loan Finance/Grow features remain in scope and require row-level implementation and acceptance evidence; loans alone are deferred.",
       "remaining_proof": [
         "Implement machine-evaluated eligibility rules and accepted terms/payment mandates before connecting Grow enrollment to financial actions.",
         "Verify partial payment, schedule/reminders, escrow holds, authorization quorum, release/refund and ordered participants with database assertions.",
-        "Keep unsupported savings, loans and investments disabled and clearly unavailable."
+        "Complete and verify the remaining approved non-loan Finance/Grow features; do not classify them as deferred solely because acceptance is incomplete. Keep lending/loans deferred unless the approved scope changes."
       ],
       "evidence": [
         "feature-matrix",
@@ -880,14 +889,15 @@
     {
       "id": "ios-scope-decision",
       "name": "iOS inclusion or approved Android-only release scope",
-      "launch_gate": true,
-      "implementation_status": "unknown",
-      "acceptance_status": "blocked",
-      "summary": "The current scope requires a named owner decision to include and accept iOS or explicitly exclude it for an Android-only launch.",
+      "launch_gate": false,
+      "implementation_status": "deferred",
+      "acceptance_status": "deferred",
+      "summary": "iOS is explicitly deferred from the Android Client/Admin initial launch scope. No iOS implementation, build, device acceptance or release approval is implied; reopen this gate only if the approved launch scope changes.",
       "remaining_proof": [
-        "Record the release owner's channel decision; if iOS is included, complete signed iOS build and device acceptance, otherwise record an approved Android-only exclusion."
+        "Reopen and define iOS acceptance only if the approved launch scope changes."
       ],
       "evidence": [
+        "launch-scope-2026-12-07",
         "mobile-only-scope",
         "production-execution-plan"
       ],
@@ -976,10 +986,11 @@
     },
     {
       "id": "unsupported-products",
-      "name": "Unsupported savings, loans, investments and other unapproved modules",
+      "name": "Deferred lending and loan products only",
       "status": "deferred",
-      "summary": "Keep unavailable unless separately approved; do not imply successful or production-ready workflows.",
+      "summary": "Lending and loan products are deferred from the Android Client/Admin initial launch. Other approved Finance and Grow features remain in scope and must not be disabled or reclassified as deferred solely because implementation or acceptance evidence is incomplete.",
       "evidence": [
+        "launch-scope-2026-12-07",
         "mobile-only-scope",
         "feature-matrix"
       ],
