@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-07",
+  "timezone": "Africa/Nairobi",
+  "compiled_at": "2026-12-07T15:03:29.238183+03:00",
+  "scope": "Read-only source/metadata audit of five named repositories with selected supporting product evidence and HCode reads.",
+  "repositories": [
+    {
+      "full_name": "nanewarelabs/naneware-workspace",
+      "main_sha": "9cb3f470cb92a5350ee8072e328bad2b97a7ac85",
+      "tree_sha": "1643d0d0e8256bc6e6f89df6e163c4685c524885",
+      "branches": [
+        {
+          "name": "develop",
+          "sha": "9bbd49aaf25ee83a374a1532dc99607ce499e928",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "9cb3f470cb92a5350ee8072e328bad2b97a7ac85",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "c55b9f51651801c66a388c5958b9a5b9b77377f1",
+          "protected": false
+        }
+      ],
+      "source_trees_identical": true,
+      "open_prs": 0,
+      "open_issues": 0,
+      "exact_main_ci": [
+        {
+          "id": 46962182348,
+          "name": "Workspace root configuration CI",
+          "status": "completed",
+          "conclusion": "success",
+          "updated_at": "2026-12-02T20:20:32Z",
+          "url": "https://github.com/nanewarelabs/naneware-workspace/actions/runs/46962182348"
+        }
+      ],
+      "rulesets_error": {
+        "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+        "documentation_url": "https://docs.github.com/rest/repos/rules#get-all-repository-rulesets",
+        "status": "403"
+      },
+      "published_github_releases": 0,
+      "actions_artifact_count": 0
+    },
+    {
+      "full_name": "unduguvero/unduguvero-workspace",
+      "main_sha": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+      "tree_sha": "4bc7c56162520b02213b2af8881af77332f5a1e3",
+      "branches": [
+        {
+          "name": "develop",
+          "sha": "7e79327f01c2e5e7a3f1293768552703b32aeb66",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "3b6d5bc57f487175a73a084a178e90e5bc8ac871",
+          "protected": false
+        }
+      ],
+      "source_trees_identical": true,
+      "open_prs": 0,
+      "open_issues": 0,
+      "exact_main_ci": [
+        {
+          "id": 46979025891,
+          "name": "Workspace root configuration CI",
+          "status": "completed",
+          "conclusion": "success",
+          "updated_at": "2026-12-02T21:52:42Z",
+          "url": "https://github.com/unduguvero/unduguvero-workspace/actions/runs/46979025891"
+        }
+      ],
+      "rulesets_error": {
+        "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+        "documentation_url": "https://docs.github.com/rest/repos/rules#get-all-repository-rulesets",
+        "status": "403"
+      },
+      "published_github_releases": 0,
+      "actions_artifact_count": 0
+    },
+    {
+      "full_name": "nanewarelabs/naneware-infrastructure",
+      "main_sha": "4a776b3ca824d2065df931ab681e5b9a4156c849",
+      "tree_sha": "075307a77d9b8da4737d293329a4f64b9c65b123",
+      "branches": [
+        {
+          "name": "develop",
+          "sha": "7da59b808c3a5bf4e4a19e755d341b67b3525dd9",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "4a776b3ca824d2065df931ab681e5b9a4156c849",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "d6ff3f13f1257428bc60d1fc5874b27c1ded224c",
+          "protected": false
+        }
+      ],
+      "source_trees_identical": true,
+      "exact_main_ci": [
+        {
+          "id": 46962221165,
+          "name": "Naneware infrastructure CI",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-02T20:20:32Z",
+          "url": "https://github.com/nanewarelabs/naneware-infrastructure/actions/runs/46962221165",
+          "event": "push"
+        }
+      ],
+      "open_prs": 0,
+      "open_issues": 0,
+      "rulesets_error": {
+        "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+        "documentation_url": "https://docs.github.com/rest/repos/rules#get-all-repository-rulesets",
+        "status": "403"
+      }
+    },
+    {
+      "full_name": "nanewarelabs/mianni-docs",
+      "main_sha": "5fc99a62198babf5ab4a782566d00b83e590f110",
+      "tree_sha": "958c177706be95265a7f22e73da9d8ab7e7fa1a7",
+      "branches": [
+        {
+          "name": "develop",
+          "sha": "8247038d67ad0ab89978789fb86d644a03e76120",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "5fc99a62198babf5ab4a782566d00b83e590f110",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "9be339f87de356fb4ccd6afff1ea0a54760bd8f7",
+          "protected": false
+        }
+      ],
+      "source_trees_identical": true,
+      "exact_main_ci": [
+        {
+          "id": 46971961733,
+          "job_id": 143788838795,
+          "conclusion": "success",
+          "actual_scope": "Frozen install; 11 Turbo tasks covering library builds and tests; root node checks and 63 tests; no app-wide lint, app typecheck, Next/Astro builds or Playwright integration",
+          "url": "https://github.com/nanewarelabs/mianni-docs/actions/runs/46971961733"
+        }
+      ],
+      "open_prs": 0,
+      "open_issues": 0,
+      "release_decision": "NO_GO_UNTIL_INDEPENDENTLY_VERIFIED",
+      "acceptance_interpretation": "37 gates deliberately unverified; no acceptance backend"
+    },
+    {
+      "full_name": "unduguvero/uvse",
+      "main_sha": "8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35",
+      "tree_sha": "9c12754cbe020f13ab9486d80ec3ba2c3b106389",
+      "branches": [
+        {
+          "name": "develop",
+          "sha": "8741b6acdd7666a3b17b973bddb3f86e0bf27ac5",
+          "protected": false
+        },
+        {
+          "name": "main",
+          "sha": "8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35",
+          "protected": false
+        },
+        {
+          "name": "staging",
+          "sha": "499ec82a50df078ba4b7d7a0840e849466faa710",
+          "protected": false
+        }
+      ],
+      "source_trees_identical": true,
+      "exact_main_ci": [
+        {
+          "id": 46992606781,
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/unduguvero/uvse/actions/runs/46992606781"
+        }
+      ],
+      "open_prs": 0,
+      "open_issues": 0,
+      "ledger_gate_counts": {
+        "total": 16,
+        "production_released": 0,
+        "implementation": {
+          "implemented": 4,
+          "partial": 10,
+          "unknown": 1,
+          "planned": 1
+        }
+      },
+      "scope_warning": "Ledger categories are not a product completion percentage; stale scope/evidence exists."
+    }
+  ],
+  "hcode": {
+    "tools_used": [
+      "getCapabilities",
+      "listProjects",
+      "getProjectOverview",
+      "listDeployments",
+      "listDomains",
+      "listEnvironmentVariables",
+      "listBackupPolicies",
+      "listBackupArtifacts"
+    ],
+    "observed_at_utc": "2026-12-07 11:52:35 UTC",
+    "capabilities": {
+      "limits": {
+        "projects": 5,
+        "databases": 3,
+        "team_members": 3,
+        "ram_mb": 4096,
+        "storage_gb": 20,
+        "backup_retention_days": 7
+      },
+      "usage": {
+        "signals": [
+          {
+            "signal": "ram",
+            "unit": "bytes",
+            "quotaBytes": 4294967296,
+            "usedBytes": 4026531840,
+            "usedPct": 93,
+            "state": "warning",
+            "enforcing": false,
+            "oldestReportAt": null
+          },
+          {
+            "signal": "storage",
+            "unit": "bytes",
+            "quotaBytes": 21474836480,
+            "usedBytes": 159363079,
+            "usedPct": 0,
+            "state": "ok",
+            "enforcing": false,
+            "oldestReportAt": "2026-12-07T11:44:14.262662Z"
+          }
+        ]
+      },
+      "usage_status_unavailable": false
+    },
+    "memory_interpretation": "Provider quota accounting, not measured application resident memory",
+    "projects": [
+      {
+        "project_id": "1b2badde-8cea-4956-a6be-1a9af0cb7d67",
+        "name": "mianni-admin",
+        "status": {
+          "status": "running",
+          "cached": false,
+          "crashLoop": false,
+          "deploymentInProgress": false,
+          "pendingAction": null,
+          "pendingOperationId": null,
+          "sleepState": "awake",
+          "suspended": false
+        },
+        "size": "512mb",
+        "memory_size_bytes": 536870912,
+        "health_check_path": "/login",
+        "source": {
+          "repository_url": null,
+          "branch": null,
+          "github_installation_id": null
+        },
+        "last_deployed_at": "2026-12-02T01:24:00.425Z",
+        "latest_deployment": {
+          "id": "d672f47e-c3ce-4a97-b1bf-3868fd058019",
+          "projectId": "1b2badde-8cea-4956-a6be-1a9af0cb7d67",
+          "status": "success",
+          "trigger": "manual",
+          "commitSha": null,
+          "commitMessage": null,
+          "branch": null,
+          "durationSeconds": 233,
+          "startedAt": "2026-12-02T01:20:07.441Z",
+          "finishedAt": "2026-12-02T01:24:00.422Z",
+          "createdAt": "2026-12-02T01:20:06.310Z",
+          "failure": null,
+          "detectedRuntime": {
+            "summary": "Dockerfile (image CMD)",
+            "reason": "the Dockerfile's CMD runs, since the project has no start command",
+            "runtimeType": "service",
+            "outputDirectory": null,
+            "startCommand": null,
+            "unknownPaths": null,
+            "autoUnknownPaths": null
+          },
+          "buildSkipped": false,
+          "reusedImageFromDeploymentId": null
+        },
+        "domains": [
+          {
+            "hostname": "mianni-admin.hcode.site",
+            "is_primary": true,
+            "serving": true,
+            "dns_status": "configured",
+            "https_status": "active",
+            "https_checked_at": "2026-12-07T10:47:09.749Z"
+          }
+        ],
+        "databases": [],
+        "backups": [],
+        "last_successful_backup_at": null,
+        "backup_status_unavailable": false,
+        "backup_policy_listing_error": null,
+        "selected_nonsecret_flags": {}
+      },
+      {
+        "project_id": "4770610d-3715-49a1-94d9-70abceff0c3d",
+        "name": "uvse-production-api",
+        "status": {
+          "status": "running",
+          "cached": false,
+          "crashLoop": false,
+          "deploymentInProgress": false,
+          "pendingAction": null,
+          "pendingOperationId": null,
+          "sleepState": "awake",
+          "suspended": false
+        },
+        "size": "1gb",
+        "memory_size_bytes": 1073741824,
+        "health_check_path": "/health/ready",
+        "source": {
+          "repository_url": null,
+          "branch": null,
+          "github_installation_id": null
+        },
+        "last_deployed_at": "2026-12-02T04:18:17.123Z",
+        "latest_deployment": {
+          "id": "d70b0887-cbbe-4990-b843-163e70f7adc4",
+          "projectId": "4770610d-3715-49a1-94d9-70abceff0c3d",
+          "status": "success",
+          "trigger": "manual",
+          "commitSha": null,
+          "commitMessage": null,
+          "branch": null,
+          "durationSeconds": 123,
+          "startedAt": "2026-12-02T04:16:13.634Z",
+          "finishedAt": "2026-12-02T04:18:17.119Z",
+          "createdAt": "2026-12-02T04:16:13.128Z",
+          "failure": null,
+          "detectedRuntime": {
+            "summary": "Dockerfile (image CMD)",
+            "reason": "the Dockerfile's CMD runs, since the project has no start command",
+            "runtimeType": "service",
+            "outputDirectory": null,
+            "startCommand": null,
+            "unknownPaths": null,
+            "autoUnknownPaths": null
+          },
+          "buildSkipped": false,
+          "reusedImageFromDeploymentId": null
+        },
+        "domains": [
+          {
+            "hostname": "uvse-production-api.hcode.site",
+            "is_primary": true,
+            "serving": true,
+            "dns_status": "configured",
+            "https_status": "active",
+            "https_checked_at": "2026-12-07T11:06:43.281Z"
+          }
+        ],
+        "databases": [
+          {
+            "id": "73d56dd5-2630-4706-8cd1-2ebf58475c0e",
+            "projectId": "4770610d-3715-49a1-94d9-70abceff0c3d",
+            "name": "uvse_production_redis",
+            "type": "redis",
+            "status": "running",
+            "externalSlug": null,
+            "externalEnabled": false,
+            "createdAt": "2026-11-30T19:03:51.141Z"
+          },
+          {
+            "id": "ebd77a8a-0f2d-4b65-b518-2104cf2a2f62",
+            "projectId": "4770610d-3715-49a1-94d9-70abceff0c3d",
+            "name": "uvse_production",
+            "type": "postgres",
+            "status": "running",
+            "externalSlug": "uvse-production",
+            "externalEnabled": false,
+            "createdAt": "2026-11-30T19:03:45.339Z"
+          }
+        ],
+        "backups": [
+          {
+            "policy_id": "17a793da-8d9b-432b-a1c1-fe0c69f98c76",
+            "database_id": "ebd77a8a-0f2d-4b65-b518-2104cf2a2f62",
+            "schedule": "55 2 * * *",
+            "enabled": true,
+            "retention_days": 7,
+            "legacy_last_backup_at": "2026-12-01T15:50:13.795Z",
+            "artifacts": [
+              {
+                "id": "d692b38e-c2f9-408b-89e8-51818379d59b",
+                "createdAt": "2026-12-07T00:55:14.534135Z",
+                "sizeBytes": 708728,
+                "status": "ready"
+              },
+              {
+                "id": "926dcc9c-2a22-45b5-a1e0-4ca2bffa7321",
+                "createdAt": "2026-12-06T00:55:19.897153Z",
+                "sizeBytes": 708099,
+                "status": "ready"
+              },
+              {
+                "id": "b59925f9-7655-4397-9022-d48bb1f10136",
+                "createdAt": "2026-12-05T00:55:15.119717Z",
+                "sizeBytes": 708093,
+                "status": "ready"
+              },
+              {
+                "id": "c1deed2d-f2f7-4789-824a-0917629c1393",
+                "createdAt": "2026-12-04T00:55:33.217496Z",
+                "sizeBytes": 707889,
+                "status": "ready"
+              },
+              {
+                "id": "e3b5b601-9c68-46d3-a487-b719c8b0d2a2",
+                "createdAt": "2026-12-03T00:55:23.471477Z",
+                "sizeBytes": 705792,
+                "status": "ready"
+              },
+              {
+                "id": "564a627f-206c-47c4-8f04-080d75502506",
+                "createdAt": "2026-12-02T00:55:52.557031Z",
+                "sizeBytes": 685951,
+                "status": "ready"
+              },
+              {
+                "id": "44f79e1b-8c0a-4a56-bb76-ec776583ab4d",
+                "createdAt": "2026-12-01T15:50:18.553018Z",
+                "sizeBytes": 681955,
+                "status": "ready"
+              },
+              {
+                "id": "28556659-fc03-4c0d-9ed2-73e8ad6be9f9",
+                "createdAt": "2026-11-30T19:31:59.149962Z",
+                "sizeBytes": 96703,
+                "status": "ready"
+              }
+            ]
+          },
+          {
+            "policy_id": "b1e75c2b-260b-452a-b7b9-b8ce04f6f0c9",
+            "database_id": "73d56dd5-2630-4706-8cd1-2ebf58475c0e",
+            "schedule": "58 3 * * *",
+            "enabled": true,
+            "retention_days": 7,
+            "legacy_last_backup_at": null,
+            "artifacts": [
+              {
+                "id": "539583aa-935a-42f8-bf2f-54afd79e1eda",
+                "createdAt": "2026-12-07T01:58:20.962736Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "e7bcd689-af63-4206-a3f5-3064c804ed52",
+                "createdAt": "2026-12-06T01:58:16.905379Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "029c74b6-8777-476d-9def-a41adf38fd27",
+                "createdAt": "2026-12-05T01:58:14.683851Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "3957261b-3a65-4242-b84b-66aff44e9f0a",
+                "createdAt": "2026-12-04T01:58:28.591585Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "f6807510-464f-4ca5-b022-214aef36cd5a",
+                "createdAt": "2026-12-03T01:58:23.220196Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "2822afe4-9a4a-458f-a89c-334b7cdec99c",
+                "createdAt": "2026-12-02T01:58:50.882637Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              },
+              {
+                "id": "1f881312-110f-47ad-8e9a-514388f06d9f",
+                "createdAt": "2026-12-01T01:58:50.834177Z",
+                "sizeBytes": 23,
+                "status": "ready"
+              }
+            ]
+          }
+        ],
+        "last_successful_backup_at": "2026-12-07T01:58:21.029059Z",
+        "backup_status_unavailable": false,
+        "backup_policy_listing_error": "Internal error",
+        "selected_nonsecret_flags": {
+          "ENVIRONMENT": "production",
+          "DARAJA_SANDBOX_ENABLED": "false",
+          "DARAJA_STK_ENABLED": "false",
+          "UVSE_HCODE_PROVISION_DATABASE": "false",
+          "UVSE_HCODE_CONTRIBUTIONS_ENABLED": "false",
+          "UVSE_EMAIL_RESEND_ENABLED": "true",
+          "KYC_PDF_MANUAL_REVIEW_WITHOUT_SCANNER": "true",
+          "FINANCE_CALENDAR_TIMEZONE": "Africa/Nairobi"
+        }
+      },
+      {
+        "project_id": "6ece4234-27bf-4db0-a9ae-969d41d8579f",
+        "name": "mianni-api",
+        "status": {
+          "status": "running",
+          "cached": false,
+          "crashLoop": false,
+          "deploymentInProgress": false,
+          "pendingAction": null,
+          "pendingOperationId": null,
+          "sleepState": "awake",
+          "suspended": false
+        },
+        "size": "512mb",
+        "memory_size_bytes": 536870912,
+        "health_check_path": "/health/ready",
+        "source": {
+          "repository_url": null,
+          "branch": null,
+          "github_installation_id": null
+        },
+        "last_deployed_at": "2026-12-02T01:00:31.078Z",
+        "latest_deployment": {
+          "id": "67313f96-8751-4586-9e27-f7774aa073c3",
+          "projectId": "6ece4234-27bf-4db0-a9ae-969d41d8579f",
+          "status": "success",
+          "trigger": "manual",
+          "commitSha": null,
+          "commitMessage": null,
+          "branch": null,
+          "durationSeconds": 65,
+          "startedAt": "2026-12-02T00:59:25.944Z",
+          "finishedAt": "2026-12-02T01:00:31.075Z",
+          "createdAt": "2026-12-02T00:59:12.495Z",
+          "failure": null,
+          "detectedRuntime": {
+            "summary": "Dockerfile (python /app/scripts/hcode_production.py)",
+            "reason": "start command set on the project",
+            "runtimeType": "service",
+            "outputDirectory": null,
+            "startCommand": "python /app/scripts/hcode_production.py",
+            "unknownPaths": null,
+            "autoUnknownPaths": null
+          },
+          "buildSkipped": true,
+          "reusedImageFromDeploymentId": "edfc0762-4303-453e-ad66-227d7cd33519"
+        },
+        "domains": [
+          {
+            "hostname": "mianni-api.hcode.site",
+            "is_primary": true,
+            "serving": true,
+            "dns_status": "configured",
+            "https_status": "active",
+            "https_checked_at": "2026-12-07T11:46:39.003Z"
+          }
+        ],
+        "databases": [
+          {
+            "id": "9e480623-d0cb-47b7-8c04-afc0917672c8",
+            "projectId": "6ece4234-27bf-4db0-a9ae-969d41d8579f",
+            "name": "mianni-production",
+            "type": "postgres",
+            "status": "running",
+            "externalSlug": "mianni-production",
+            "externalEnabled": false,
+            "createdAt": "2026-11-30T20:48:08.761Z"
+          }
+        ],
+        "backups": [
+          {
+            "policy_id": "3d953da8-3e75-41d3-88f5-a6bdf1041ebf",
+            "database_id": "9e480623-d0cb-47b7-8c04-afc0917672c8",
+            "schedule": "26 2 * * *",
+            "enabled": true,
+            "retention_days": 7,
+            "legacy_last_backup_at": "2026-12-01T16:39:19.771Z",
+            "artifacts": [
+              {
+                "id": "237a25af-d891-4604-8f28-38d9cab8b3b1",
+                "createdAt": "2026-12-07T00:26:14.299572Z",
+                "sizeBytes": 494950,
+                "status": "ready"
+              },
+              {
+                "id": "f932d4a7-ac69-4f9b-b351-b89b25e88306",
+                "createdAt": "2026-12-06T00:26:14.792229Z",
+                "sizeBytes": 494950,
+                "status": "ready"
+              },
+              {
+                "id": "356d8792-908f-4410-b680-505eeb92b2d7",
+                "createdAt": "2026-12-05T00:26:14.856319Z",
+                "sizeBytes": 494949,
+                "status": "ready"
+              },
+              {
+                "id": "3c3edb34-596f-4c22-bac3-f084d390d3fc",
+                "createdAt": "2026-12-04T00:26:29.263368Z",
+                "sizeBytes": 495032,
+                "status": "ready"
+              },
+              {
+                "id": "e33d3ae0-568a-41ec-b981-e594a6bc046a",
+                "createdAt": "2026-12-03T00:26:23.640125Z",
+                "sizeBytes": 495035,
+                "status": "ready"
+              },
+              {
+                "id": "19d07a7d-502c-4be3-b27f-769cec675d5d",
+                "createdAt": "2026-12-02T00:26:50.246308Z",
+                "sizeBytes": 494660,
+                "status": "ready"
+              },
+              {
+                "id": "ba88e90e-296c-47ba-89ae-dc4ac1c08b61",
+                "createdAt": "2026-12-01T16:39:22.388273Z",
+                "sizeBytes": 492660,
+                "status": "ready"
+              },
+              {
+                "id": "1fd4bc66-91e6-4fef-9ce3-d9517caaea75",
+                "createdAt": "2026-11-30T21:12:07.71885Z",
+                "sizeBytes": 50106,
+                "status": "ready"
+              }
+            ]
+          }
+        ],
+        "last_successful_backup_at": "2026-12-07T00:26:14.369076Z",
+        "backup_status_unavailable": false,
+        "backup_policy_listing_error": "Internal error",
+        "selected_nonsecret_flags": {
+          "APP_ENV": "production",
+          "MIANNI_INITIALIZE_EMPTY_SCHEMA": "false",
+          "MIANNI_REQUIRE_NATIVE_MFA": "true",
+          "MIANNI_EMAIL_ENABLED": "false",
+          "MIANNI_HCODE_PRIVATE_ATTACHMENT": "true",
+          "MIANNI_STAFF_PURCHASE_WRITES_ENABLED": "true"
+        }
+      },
+      {
+        "project_id": "a8a02f26-1055-4a75-b461-36cb83b09c76",
+        "name": "mianni-client",
+        "status": {
+          "status": "running",
+          "cached": false,
+          "crashLoop": false,
+          "deploymentInProgress": false,
+          "pendingAction": null,
+          "pendingOperationId": null,
+          "sleepState": "awake",
+          "suspended": false
+        },
+        "size": "512mb",
+        "memory_size_bytes": 536870912,
+        "health_check_path": "/login",
+        "source": {
+          "repository_url": null,
+          "branch": null,
+          "github_installation_id": null
+        },
+        "last_deployed_at": "2026-12-02T01:28:21.537Z",
+        "latest_deployment": {
+          "id": "e0f82c92-048f-4b12-a81f-59878707b40b",
+          "projectId": "a8a02f26-1055-4a75-b461-36cb83b09c76",
+          "status": "success",
+          "trigger": "manual",
+          "commitSha": null,
+          "commitMessage": null,
+          "branch": null,
+          "durationSeconds": 230,
+          "startedAt": "2026-12-02T01:24:31.709Z",
+          "finishedAt": "2026-12-02T01:28:21.534Z",
+          "createdAt": "2026-12-02T01:24:30.806Z",
+          "failure": null,
+          "detectedRuntime": {
+            "summary": "Dockerfile (image CMD)",
+            "reason": "the Dockerfile's CMD runs, since the project has no start command",
+            "runtimeType": "service",
+            "outputDirectory": null,
+            "startCommand": null,
+            "unknownPaths": null,
+            "autoUnknownPaths": null
+          },
+          "buildSkipped": false,
+          "reusedImageFromDeploymentId": null
+        },
+        "domains": [
+          {
+            "hostname": "mianni-client.hcode.site",
+            "is_primary": true,
+            "serving": true,
+            "dns_status": "configured",
+            "https_status": "active",
+            "https_checked_at": "2026-12-07T10:47:07.740Z"
+          }
+        ],
+        "databases": [],
+        "backups": [],
+        "last_successful_backup_at": null,
+        "backup_status_unavailable": false,
+        "backup_policy_listing_error": null,
+        "selected_nonsecret_flags": {}
+      }
+    ]
+  },
+  "selected_sibling_candidates": [
+    {
+      "repository": "unduguvero/uvse-mobile",
+      "number": 11,
+      "state": "open",
+      "url": "https://github.com/unduguvero/uvse-mobile/pull/11",
+      "head_sha": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+      "runs": [
+        {
+          "id": 46984690047,
+          "name": "uvse-mobile-ci",
+          "head_sha": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_attempt": 1,
+          "created_at": "2026-12-02T22:24:47Z",
+          "updated_at": "2026-12-02T22:25:18Z",
+          "html_url": "https://github.com/unduguvero/uvse-mobile/actions/runs/46984690047"
+        }
+      ]
+    },
+    {
+      "repository": "unduguvero/uvse-nativekit",
+      "number": 13,
+      "state": "open",
+      "url": "https://github.com/unduguvero/uvse-nativekit/pull/13",
+      "head_sha": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+      "runs": [
+        {
+          "id": 46983641613,
+          "name": "verify-uvse-nativekit",
+          "head_sha": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 2,
+          "created_at": "2026-12-02T22:18:40Z",
+          "updated_at": "2026-12-03T16:03:21Z",
+          "html_url": "https://github.com/unduguvero/uvse-nativekit/actions/runs/46983641613"
+        }
+      ]
+    }
+  ],
+  "workspace_local_verification": {
+    "snapshot_only": true,
+    "note": "An initial source-only run lacked Git context; rerun in isolated git-initialized source snapshots. No user repositories or remote refs touched.",
+    "results": [
+      {
+        "repo": "naneware-workspace",
+        "command": "bash scripts/test-restore-root-config.sh",
+        "exit_code": 0,
+        "summary": "[PASS] default mode is read-only\n[PASS] --apply creates only the manifest files with their original modes\n[PASS] conflicting files are rejected before any writes\n[PASS] symlinked destination directories are rejected\n[PASS] symlinked destination files are rejected\n[PASS] symlinked workspace roots are rejected\n[PASS] Git worktree targets are rejected\n[PASS] management repository worktrees are ignored\n"
+      },
+      {
+        "repo": "naneware-workspace",
+        "command": "bash scripts/test-ci-command-surface.sh",
+        "exit_code": 0,
+        "summary": "P0 command surface present; disposable database guard and account-scoped budget verified.\n"
+      },
+      {
+        "repo": "naneware-workspace",
+        "command": "bash tests/test-branch-audit.sh",
+        "exit_code": 0,
+        "summary": "PASS: branch audit lifecycle classification\n"
+      },
+      {
+        "repo": "unduguvero-workspace",
+        "command": "make test",
+        "exit_code": 0,
+        "summary": "github_cli) ... ok\ntest_sync_check_blocks_dirty_tree_without_modifying_it (test_workspace_operations.WorkspaceOperationsTests.test_sync_check_blocks_dirty_tree_without_modifying_it) ... ok\ntest_sync_check_blocks_feature_branch_without_switching (test_workspace_operations.WorkspaceOperationsTests.test_sync_check_blocks_feature_branch_without_switching) ... ok\ntest_sync_check_blocks_unintegrated_local_commits_without_switching (test_workspace_operations.WorkspaceOperationsTests.test_sync_check_blocks_unintegrated_local_commits_without_switching) ... ok\ntest_sync_check_handles_missing_local_main_without_git_fatal_output (test_workspace_operations.WorkspaceOperationsTests.test_sync_check_handles_missing_local_main_without_git_fatal_output) ... ok\ntest_sync_check_is_read_only_for_clean_main (test_workspace_operations.WorkspaceOperationsTests.test_sync_check_is_read_only_for_clean_main) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 3.191s\n\nOK\n"
+      }
+    ]
+  },
+  "readiness_validator_synthetic_test": [
+    {
+      "case": "valid repository GO fixture",
+      "result": "accepted"
+    },
+    {
+      "case": "release source differs from declared source_repositories SHA",
+      "result": "accepted",
+      "declared_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "release_sha": "cccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "case": "same release_id has conflicting source SHA and same-named artifact digest across required gates",
+      "result": "accepted",
+      "rendered_GO": true
+    }
+  ],
+  "validator_interpretation": "The decisive defect is acceptance of contradictory source/artifact claims for the SAME release ID. A difference between a release SHA and a historical/current baseline alone may be legitimate.",
+  "infrastructure_backlog_snapshot": {
+    "snapshot": {
+      "as_of": "2026-11-27",
+      "mode": "local-read-only",
+      "github_sync": "not-configured",
+      "stable_id_reconciliation": {
+        "as_of": "2026-11-27",
+        "status": "exact-id-search",
+        "owners": [
+          "nanewarelabs",
+          "unduguvero"
+        ],
+        "match_count": 4,
+        "semantic_duplicate_review": "completed"
+      }
+    },
+    "counts": {
+      "total": 32,
+      "closed": 4,
+      "implemented": 1,
+      "in-review": 3,
+      "in-progress": 10,
+      "blocked": 4,
+      "backlog": 8,
+      "deferred": 2
+    },
+    "all_owners_null": true,
+    "all_release_blocker_false": true
+  },
+  "implementation_follow_up": {
+    "updated_on": "2026-12-07",
+    "production_release_status": "NO-GO",
+    "worktrees": [
+      {
+        "repository": "unduguvero/uvse",
+        "branch": "copilot/audit-release-identity-2026-12-07",
+        "base_sha": "8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35",
+        "state": "merged; local main synchronized",
+        "head_sha": "246a1d04e9e607329f91905aefadb84cf190672c",
+        "main_sha": "cab56c5fc64b5c2cafab644975c73c6eede1d2f7",
+        "pull_request": 15,
+        "pull_request_url": "https://github.com/unduguvero/uvse/pull/15"
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "branch": "copilot/mobile-session-lock-2026-12-07",
+        "base_sha": "e7ccc786bc19b90f2df83544156bde6df78547cc",
+        "state": "pushed; PR open; quality passed; Admin and Client Android jobs running",
+        "head_sha": "301fd0b5a9f405898afe9381e214716e536c2043",
+        "pull_request": 12,
+        "pull_request_url": "https://github.com/unduguvero/uvse-mobile/pull/12"
+      },
+      {
+        "repository": "unduguvero/unduguvero-workspace",
+        "branch": "audit/AUD-09-governance-checks",
+        "base_sha": "6d34a307897ab1c3e8f71564df733778cf347e0d",
+        "state": "merged; local main synchronized",
+        "head_sha": "72639b56e777312e9434811fa24d54a6d10017ac",
+        "main_sha": "5167f76d29bd9a903b7258da73d996b790ca53e3",
+        "pull_request": 12,
+        "pull_request_url": "https://github.com/unduguvero/unduguvero-workspace/pull/12"
+      },
+      {
+        "repository": "nanewarelabs/naneware-infrastructure",
+        "branch": "copilot/audit-ci-budget-freshness-2026-12-07",
+        "base_sha": "4a776b3ca824d2065df931ab681e5b9a4156c849",
+        "state": "merged; local main synchronized",
+        "head_sha": "253cff720e104f7044828dc7cae34f1defc89c7d",
+        "main_sha": "ddadc0389f3b4dad64e87cd7382ecc3db2d103c1",
+        "pull_request": 26,
+        "pull_request_url": "https://github.com/nanewarelabs/naneware-infrastructure/pull/26"
+      },
+      {
+        "repository": "nanewarelabs/mianni-docs",
+        "branch": "codex/aud-10-ci-coverage",
+        "base_sha": "5fc99a62198babf5ab4a782566d00b83e590f110",
+        "state": "merged; local main synchronized",
+        "head_sha": "dcbc1c8df78b9a92b53f32053820bf6ef3b46905",
+        "main_sha": "d0dfae10c8384bb7e0fb5e4de167f02655c93142",
+        "pull_request": 66,
+        "pull_request_url": "https://github.com/nanewarelabs/mianni-docs/pull/66"
+      },
+      {
+        "repository": "nanewarelabs/naneware-workspace",
+        "branch": "feat/aud-09-local-inventory-audit",
+        "base_sha": "9cb3f470cb92a5350ee8072e328bad2b97a7ac85",
+        "state": "no source change; clean and synchronized",
+        "main_sha": "9cb3f470cb92a5350ee8072e328bad2b97a7ac85"
+      }
+    ],
+    "verification_results": [
+      {
+        "repository": "unduguvero/uvse",
+        "command": "python3 -m unittest discover -s tooling/workspace -p 'test_*.py' -v",
+        "result": "PASS, 46 tests"
+      },
+      {
+        "repository": "unduguvero/unduguvero-workspace",
+        "command": "make test",
+        "result": "PASS, 59 unit tests; shell syntax, compileall and root-restore tests passed"
+      },
+      {
+        "repository": "unduguvero/unduguvero-workspace",
+        "command": "make workspace-stale-check",
+        "result": "PASS; no stale references in 85 active configuration files after false-positive correction"
+      },
+      {
+        "repository": "nanewarelabs/naneware-infrastructure",
+        "command": "make verify",
+        "result": "PASS; Ruff, mypy and 69 unit tests"
+      },
+      {
+        "repository": "nanewarelabs/mianni-docs",
+        "command": "Control app test; Turbo lint/typecheck/build for shipped apps; workspace:verify",
+        "result": "PASS; 17 app tests, 13 Turbo tasks and 11 workspace verification tasks"
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "command": "Mobile Runtime typecheck/lint/test; Admin and Client typecheck; targeted business-navigation and idle-reset Jest tests; full Admin and Client Jest suites",
+        "result": "Runtime PASS (74 tests); runtime lint/typecheck and both app typechecks PASS. Focused text-entry idle-reset regression PASS in Admin and Client. Full Admin Jest PASS (14 suites, 166 tests). Full Client Jest PASS (16 suites, 178 tests); the Grow opt-out scenario now derives a future cycle start date instead of relying on the stale 2026-12-01 fixture."
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "command": "scripts/android-build-sequential.sh all --debug-arm64 --install; scripts/android-build-sequential.sh admin --debug-arm64",
+        "result": "Client and Admin arm64 debug APK builds PASS. Client SHA-256 ab9a9371f79f9b1907bd62b09a3252a71656e4167e788d9d751fd73bf2b8af0d; Admin SHA-256 b0bb03f28e602d05a4b116567970314e604fc0659f6756434e1aea74de674082. Samsung SM-A165F (Android 16, arm64-v8a) is connected. Client install was rejected by INSTALL_FAILED_VERSION_DOWNGRADE (candidate versionCode 1 vs installed 10); runner stopped before Admin install. Neither APK was installed; no app was launched and no physical-device acceptance was claimed. Owner directed preserving installed apps/data; no downgrade or uninstall was authorized."
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "command": "Hosted uvse-mobile-ci on PR #12 head 301fd0b5a9f405898afe9381e214716e536c2043 (run 47856861808)",
+        "result": "quality PASS; Admin and Client Android jobs IN_PROGRESS at 2026-12-07T15:47:53Z; PR remains open."
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "command": "Hosted uvse-mobile-ci on PR #12 head 301fd0b5a9f405898afe9381e214716e536c2043 (run 47856861808)",
+        "result": "quality PASS; Admin and Client Android jobs IN_PROGRESS at 2026-12-07T15:47:53Z; PR remains open."
+      }
+    ],
+    "workspace_audits": [
+      {
+        "repository": "unduguvero/unduguvero-workspace",
+        "command": "make workspace-audit-offline",
+        "timestamp": "20261207T130342Z",
+        "result": "FAIL overall after stale-reference correction: 43 passed, 5 failed, 18 skipped",
+        "details": [
+          "Three feature worktrees are dirty from the current uncommitted changes and were not cleaned.",
+          "Root configuration parity still reports AGENTS.md, Makefile and .gitignore differences; all are existing files and restore-check classifies them as conflicts. No apply was attempted.",
+          "The stale-reference false positive in the UVSE Docs CI concurrency group was fixed; the active scan now passes.",
+          "Code Review Graph indexes are stale for the current repository SHAs.",
+          "Unallocated listeners were reported at ports 53, 631, 5432 and 6379; no process was stopped.",
+          "Protected E2E database service on 127.0.0.1:5546 and its volume were preserved."
+        ]
+      },
+      {
+        "repository": "nanewarelabs/naneware-workspace",
+        "command": "scripts/naneware-repo-audit.sh --offline --format text",
+        "completed_at": "2026-12-07T16:01:54+03:00",
+        "result": "Exit 1: 463 successful and 58 failed commands across 8 repositories. The script ignored the unsupported --offline argument, fetched/pruned local origin refs and queried GitHub. No source worktree cleanup or branch deletion was performed.",
+        "details": [
+          "All 8 observed local main SHAs matched live remote main.",
+          "Open draft NativeKit PR #14 has unstable merge state and no required checks were reported.",
+          "The Mianni API checkout contains an untracked Playwright capture; it was preserved.",
+          "Existing extra worktrees and non-main branch tips were not removed."
+        ],
+        "report": "local-only audit report (not committed): repository-audit-20261207-155742.txt"
+      }
+    ],
+    "dependency_candidate_status": [
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "pull_request": 11,
+        "head_sha": "5b9731df02c7e456430a1c39d2cbeae0143a8e8a",
+        "status": "OPEN; quality jobs failed; Android candidate build skipped",
+        "url": "https://github.com/unduguvero/uvse-mobile/pull/11"
+      },
+      {
+        "repository": "unduguvero/uvse-nativekit",
+        "pull_request": 13,
+        "head_sha": "21c22b5020df102b6f0acfb978607db341aa4c6b",
+        "status": "OPEN; libraries and bundles passed; no promotion performed",
+        "url": "https://github.com/unduguvero/uvse-nativekit/pull/13"
+      }
+    ],
+    "gates_not_performed": [
+      "No production signing, source-to-artifact provenance or candidate freeze.",
+      "No paid CI dispatch, production deployment, provider transaction, database mutation or backup restore.",
+      "No production secret rotation or provider configuration change.",
+      "No independent security/release approval or Samsung SM-A165F acceptance."
+    ],
+    "pull_requests": [
+      {
+        "repository": "nanewarelabs/naneware-infrastructure",
+        "number": 26,
+        "url": "https://github.com/nanewarelabs/naneware-infrastructure/pull/26",
+        "state": "MERGED",
+        "head_sha": "253cff720e104f7044828dc7cae34f1defc89c7d",
+        "merge_sha": "ddadc0389f3b4dad64e87cd7382ecc3db2d103c1",
+        "checks": "PASS: infrastructure CI"
+      },
+      {
+        "repository": "unduguvero/unduguvero-workspace",
+        "number": 12,
+        "url": "https://github.com/unduguvero/unduguvero-workspace/pull/12",
+        "state": "MERGED",
+        "head_sha": "72639b56e777312e9434811fa24d54a6d10017ac",
+        "merge_sha": "5167f76d29bd9a903b7258da73d996b790ca53e3",
+        "checks": "PASS: workspace CI"
+      },
+      {
+        "repository": "unduguvero/uvse",
+        "number": 15,
+        "url": "https://github.com/unduguvero/uvse/pull/15",
+        "state": "MERGED",
+        "head_sha": "246a1d04e9e607329f91905aefadb84cf190672c",
+        "merge_sha": "cab56c5fc64b5c2cafab644975c73c6eede1d2f7",
+        "checks": "PASS: docs and readiness contracts"
+      },
+      {
+        "repository": "nanewarelabs/mianni-docs",
+        "number": 66,
+        "url": "https://github.com/nanewarelabs/mianni-docs/pull/66",
+        "state": "MERGED",
+        "head_sha": "dcbc1c8df78b9a92b53f32053820bf6ef3b46905",
+        "merge_sha": "d0dfae10c8384bb7e0fb5e4de167f02655c93142",
+        "checks": "PASS: Docs portal CI"
+      },
+      {
+        "repository": "unduguvero/uvse-mobile",
+        "number": 12,
+        "url": "https://github.com/unduguvero/uvse-mobile/pull/12",
+        "state": "OPEN",
+        "head_sha": "301fd0b5a9f405898afe9381e214716e536c2043",
+        "checks": "quality PASS; Admin and Client Android jobs IN_PROGRESS; run 47856861808"
+      }
+    ],
+    "canonical_audit_documents": "docs/audit/AUDIT_ACTION_REGISTER_2026-12-07.json and docs/audit/AUDIT_EVIDENCE_2026-12-07.json; source standalone files were outside Git."
+  },
+  "limitations": [
+    "Not an exhaustive fresh audit of all17 codebases",
+    "Actual user workstation/local branches/worktrees not accessible",
+    "No provider payment, customer transaction, database restore, load test, or physical-device acceptance executed. Local arm64 debug development-client APKs were built, but no production application build or signed release candidate was produced.",
+    "No secret values or customer database rows retrieved",
+    "Runtime source equivalence not established from HCode null source fields alone"
+  ],
+  "referenced_public_frameworks": [
+    "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "https://asvs.owasp.org/",
+    "https://slsa.dev/spec/v1.2/build-provenance"
+  ]
+}

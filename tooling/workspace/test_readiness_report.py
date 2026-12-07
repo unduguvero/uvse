@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import sys
 import tempfile
@@ -98,9 +99,30 @@ def add_evidence(data: dict[str, object], root: Path, evidence_id: str, kind: st
     )
 
 
+def manifest_digest(manifest: dict[str, object]) -> str:
+    unsigned = {key: value for key, value in manifest.items() if key != "approvals"}
+    encoded = json.dumps(
+        unsigned,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+    return "sha256:" + hashlib.sha256(encoded).hexdigest()
+
+
 def go_ledger(root: Path) -> dict[str, object]:
     data = minimal_ledger(root)
     release_id = "uvse-mobile-release-2026-11-25.1"
+    release_manifest: dict[str, object] = {
+        "schema_version": 1,
+        "workspace": "uvse",
+        "release_id": release_id,
+        "repositories": [{"owner": "unduguvero", "name": "uvse", "sha": "a" * 40}],
+        "artifacts": [{"name": "client-release", "sha256": "sha256:" + "b" * 64}],
+        "approvals": [],
+    }
+    release_manifest_sha256 = manifest_digest(release_manifest)
     add_evidence(data, root, "owner-proof", "owner_approval")
     add_evidence(data, root, "review-proof", "independent_review")
     add_evidence(data, root, "release-proof", "production_release")
@@ -110,13 +132,17 @@ def go_ledger(root: Path) -> dict[str, object]:
         if item["id"] == "owner-proof":
             item["approved_by"] = "Release owner"
             item["release_id"] = release_id
+            item["manifest_sha256"] = release_manifest_sha256
         elif item["id"] == "review-proof":
             item["reviewed_by"] = "External reviewer"
             item["release_id"] = release_id
+            item["manifest_sha256"] = release_manifest_sha256
         elif item["id"] == "release-proof":
             item["release_id"] = release_id
             item["repository_shas"] = {"uvse": "a" * 40}
             item["artifact_digests"] = {"client-release": "sha256:" + "b" * 64}
+            item["release_manifest"] = release_manifest
+            item["manifest_sha256"] = release_manifest_sha256
     data["gates"][0]["implementation_status"] = "implemented"  # type: ignore[index]
     data["gates"][0]["acceptance_status"] = "production_released"  # type: ignore[index]
     data["gates"][0]["remaining_proof"] = []  # type: ignore[index]
@@ -132,6 +158,7 @@ def go_ledger(root: Path) -> dict[str, object]:
             "reviewed_at": "2026-11-25",
             "review_evidence": "review-proof",
             "release_id": release_id,
+            "manifest_sha256": release_manifest_sha256,
         },
     }
     return data
@@ -391,6 +418,41 @@ class ReadinessReportTests(unittest.TestCase):
             release = next(item for item in data["evidence"] if item["id"] == "release-proof")  # type: ignore[union-attr]
             release["release_id"] = "different-release"
             with self.assertRaises(ReadinessDataError):
+                validate_readiness_data(data, root)
+
+    def test_go_rejects_manifest_digest_substitution(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = go_ledger(root)
+            release = next(item for item in data["evidence"] if item["id"] == "release-proof")  # type: ignore[union-attr]
+            release["release_manifest"]["repositories"][0]["sha"] = "c" * 40
+            release["repository_shas"] = {"uvse": "c" * 40}
+            with self.assertRaisesRegex(ReadinessDataError, "manifest_sha256"):
+                validate_readiness_data(data, root)
+
+    def test_go_requires_owner_and_reviewer_to_bind_the_manifest_digest(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = go_ledger(root)
+            data["decision"]["approval"]["manifest_sha256"] = "sha256:" + "c" * 64  # type: ignore[index]
+            with self.assertRaisesRegex(ReadinessDataError, "canonical release manifest digest"):
+                validate_readiness_data(data, root)
+
+    def test_same_release_id_rejects_conflicting_canonical_manifests(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = go_ledger(root)
+            release = next(item for item in data["evidence"] if item["id"] == "release-proof")  # type: ignore[union-attr]
+            conflicting = copy.deepcopy(release)
+            conflicting["id"] = "release-proof-conflicting"
+            conflicting["release_manifest"]["repositories"][0]["sha"] = "c" * 40
+            conflicting["release_manifest"]["artifacts"][0]["sha256"] = "sha256:" + "d" * 64
+            conflicting["repository_shas"] = {"uvse": "c" * 40}
+            conflicting["artifact_digests"] = {"client-release": "sha256:" + "d" * 64}
+            conflicting["manifest_sha256"] = manifest_digest(conflicting["release_manifest"])
+            data["evidence"].append(conflicting)  # type: ignore[union-attr]
+            data["gates"][0]["evidence"].append("release-proof-conflicting")  # type: ignore[index]
+            with self.assertRaisesRegex(ReadinessDataError, "conflicting manifests"):
                 validate_readiness_data(data, root)
 
     def test_go_approval_evidence_must_name_the_approver_and_release(self) -> None:

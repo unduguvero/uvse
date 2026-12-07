@@ -1,5 +1,7 @@
 # UVSE documentation hub
 
+> **7 December 2026 audit status:** The [action register](audit/AUDIT_ACTION_REGISTER_2026-12-07.json) and [evidence record](audit/AUDIT_EVIDENCE_2026-12-07.json) are the current cross-repository closeout. Infrastructure #26, workspace #12, UVSE #15 and Mianni Docs #66 are merged; Mobile #12 remains open while Android CI completes. Production remains **NO-GO**; no production-signed candidate or physical-device acceptance was produced.
+
 > **KYC implementation update (21 November 2026):** National ID and passport routes require their respective document number and evidence. KRA PIN and certificate are optional as a pair for either route; a supplied pair is manually verified by an authorized reviewer in the official KRA PIN Checker. API passed 955 tests with zero skips on guarded disposable PostgreSQL; Mobile and Studio checks passed. Current Samsung captures cover Welcome, sign-in forms and invitation Step 1 only, without credentials or KYC submission/review. KYC physical upload/review and independent security acceptance remain open. See the [identifier and KRA certificate specification](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md).
 
 > **KYC privacy boundary:** [Secure ID/passport PDF and image intake with Sanity review integration](readiness/kyc-national-id-passport-upload-2026-11-20.md). Raw identity files must not go to ordinary Sanity dataset assets; the current branch keeps encrypted files in FastAPI and uses scoped Studio access.

@@ -3,6 +3,8 @@ title: UVSE Engineering, Knowledge and Operations Hub
 description: Seven-repository source audit, production readiness and secure implementation plan.
 ---
 
+> **7 December 2026 audit status:** See the [action register](audit/AUDIT_ACTION_REGISTER_2026-12-07.json) and [evidence record](audit/AUDIT_EVIDENCE_2026-12-07.json). Four implementation PRs are merged; Mobile PR #12 remains open with Android CI pending. Production remains **NO-GO**.
+
 > **KYC form addition:** [National ID/passport number and image/PDF evidence](readiness/kyc-national-id-passport-upload-2026-11-20.md) plus [optional paired KRA PIN/certificate review](readiness/kyc-identity-numbers-kra-pin-certificate-2026-11-20.md) are implemented on current feature branches. API passed 955 tests with zero skips on guarded disposable PostgreSQL; Mobile/Studio automated checks passed. Current Client/Admin Samsung captures cover Welcome, sign-in forms and invitation Step 1 only; KYC physical upload/review and independent security acceptance remain open. See the [production execution plan](delivery/production-execution-plan-2026-11-20.md) for verification details.
 
 # UVSE — current production completion project
