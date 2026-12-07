@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import posixpath
 import re
@@ -113,6 +114,64 @@ def _validate_document_path(document: Any, repo_root: Path, label: str) -> str:
     return value
 
 
+def _release_manifest_identity(
+    manifest_value: Any, label: str
+) -> tuple[str, dict[str, str], dict[str, str], str]:
+    manifest = _mapping(manifest_value, label)
+    if manifest.get("schema_version") != 1:
+        raise ReadinessDataError(f"{label}.schema_version must be 1")
+    release_id = _nonempty_string(manifest.get("release_id"), f"{label}.release_id")
+    if not isinstance(manifest.get("approvals"), list):
+        raise ReadinessDataError(f"{label}.approvals must be a list")
+
+    repositories = _list(manifest.get("repositories"), f"{label}.repositories")
+    if not repositories:
+        raise ReadinessDataError(f"{label}.repositories must not be empty")
+    repository_shas: dict[str, str] = {}
+    for index, value in enumerate(repositories):
+        repository = _mapping(value, f"{label}.repositories[{index}]")
+        _nonempty_string(repository.get("owner"), f"{label}.repositories[{index}].owner")
+        name = _nonempty_string(repository.get("name"), f"{label}.repositories[{index}].name")
+        sha = _nonempty_string(repository.get("sha"), f"{label}.repositories[{index}].sha")
+        if not SHA_PATTERN.fullmatch(sha):
+            raise ReadinessDataError(
+                f"{label}.repositories[{index}].sha must be a full 40-character SHA"
+            )
+        if name in repository_shas:
+            raise ReadinessDataError(f"{label}.repositories contains duplicate names")
+        repository_shas[name] = sha
+
+    artifacts = _list(manifest.get("artifacts"), f"{label}.artifacts")
+    if not artifacts:
+        raise ReadinessDataError(f"{label}.artifacts must not be empty")
+    artifact_digests: dict[str, str] = {}
+    for index, value in enumerate(artifacts):
+        artifact = _mapping(value, f"{label}.artifacts[{index}]")
+        name = _nonempty_string(artifact.get("name"), f"{label}.artifacts[{index}].name")
+        digest = artifact.get("sha256")
+        if not isinstance(digest, str) or not ARTIFACT_DIGEST_PATTERN.fullmatch(digest):
+            raise ReadinessDataError(
+                f"{label}.artifacts[{index}].sha256 must be a full sha256 digest"
+            )
+        if name in artifact_digests:
+            raise ReadinessDataError(f"{label}.artifacts contains duplicate names")
+        artifact_digests[name] = digest
+
+    unsigned = {key: value for key, value in manifest.items() if key != "approvals"}
+    try:
+        encoded = json.dumps(
+            unsigned,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    except (TypeError, ValueError) as error:
+        raise ReadinessDataError(f"{label} cannot be canonically encoded") from error
+    digest = f"sha256:{hashlib.sha256(encoded).hexdigest()}"
+    return release_id, repository_shas, artifact_digests, digest
+
+
 def validate_readiness_data(data: Any, repo_root: Path) -> None:
     """Validate status, provenance and release-decision invariants in the ledger."""
     root = repo_root.resolve()
@@ -149,6 +208,7 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
         raise ReadinessDataError("evidence must not be empty")
     evidence_ids = _unique_ids(evidence, "evidence")
     evidence_by_id: dict[str, dict[str, Any]] = {}
+    release_manifests: dict[str, str] = {}
     for index, item in enumerate(evidence):
         record = _mapping(item, f"evidence[{index}]")
         evidence_id = _nonempty_string(record.get("id"), f"evidence[{index}].id")
@@ -171,7 +231,7 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
                     f"evidence[{index}].repository_shas[{repository_name}] must be a full 40-character SHA"
                 )
         if record.get("kind") == "production_release":
-            _nonempty_string(record.get("release_id"), f"evidence[{index}].release_id")
+            release_id = _nonempty_string(record.get("release_id"), f"evidence[{index}].release_id")
             if not repository_shas:
                 raise ReadinessDataError(f"evidence[{index}].repository_shas must identify the released source")
             artifact_digests = _mapping(record.get("artifact_digests"), f"evidence[{index}].artifact_digests")
@@ -183,6 +243,31 @@ def validate_readiness_data(data: Any, repo_root: Path) -> None:
                     raise ReadinessDataError(
                         f"evidence[{index}].artifact_digests[{artifact_name}] must be a full sha256 digest"
                     )
+            manifest_release_id, manifest_shas, manifest_artifacts, manifest_digest = (
+                _release_manifest_identity(record.get("release_manifest"), f"evidence[{index}].release_manifest")
+            )
+            if manifest_release_id != release_id:
+                raise ReadinessDataError(
+                    f"evidence[{index}].release_manifest.release_id does not match release_id"
+                )
+            if repository_shas != manifest_shas:
+                raise ReadinessDataError(
+                    f"evidence[{index}].repository_shas do not match the canonical release manifest"
+                )
+            if artifact_digests != manifest_artifacts:
+                raise ReadinessDataError(
+                    f"evidence[{index}].artifact_digests do not match the canonical release manifest"
+                )
+            declared_digest = record.get("manifest_sha256")
+            if declared_digest != manifest_digest:
+                raise ReadinessDataError(
+                    f"evidence[{index}].manifest_sha256 does not match the canonical release manifest"
+                )
+            previous_digest = release_manifests.setdefault(release_id, manifest_digest)
+            if previous_digest != manifest_digest:
+                raise ReadinessDataError(
+                    f"production_release evidence contains conflicting manifests for release_id {release_id}"
+                )
     gates = _list(ledger.get("gates"), "gates")
     if not gates:
         raise ReadinessDataError("gates must not be empty")
@@ -259,6 +344,9 @@ def _validate_go_decision(
     if approved_at > as_of or reviewed_at > as_of:
         raise ReadinessDataError("GO approval dates must not follow readiness as_of")
     release_id = _nonempty_string(approval.get("release_id"), "decision.approval.release_id")
+    manifest_digest = approval.get("manifest_sha256")
+    if not isinstance(manifest_digest, str) or not ARTIFACT_DIGEST_PATTERN.fullmatch(manifest_digest):
+        raise ReadinessDataError("GO approval must identify the canonical release manifest digest")
     owner_evidence_id = _nonempty_string(approval.get("owner_evidence"), "decision.approval.owner_evidence")
     review_evidence_id = _nonempty_string(approval.get("review_evidence"), "decision.approval.review_evidence")
     owner_evidence = evidence_by_id.get(owner_evidence_id, {})
@@ -275,6 +363,13 @@ def _validate_go_decision(
         raise ReadinessDataError("GO independent review evidence must name the independent reviewer")
     if owner_evidence.get("release_id") != release_id or review_evidence.get("release_id") != release_id:
         raise ReadinessDataError("GO owner approval and independent review must bind to the approved release_id")
+    if (
+        owner_evidence.get("manifest_sha256") != manifest_digest
+        or review_evidence.get("manifest_sha256") != manifest_digest
+    ):
+        raise ReadinessDataError(
+            "GO owner approval and independent review must bind to the canonical release manifest digest"
+        )
     if date.fromisoformat(owner_evidence["date"]) > approved_at:
         raise ReadinessDataError("GO owner approval evidence date must not follow approved_at")
     if date.fromisoformat(review_evidence["date"]) > reviewed_at:
@@ -295,11 +390,13 @@ def _validate_go_decision(
         required_repositories = set(gate["owner_repositories"])
         if not any(
             item.get("release_id") == release_id
+            and item.get("manifest_sha256") == manifest_digest
             and required_repositories.issubset(item["repository_shas"])
             for item in release_evidence
         ):
             raise ReadinessDataError(
-                f"GO requires release_id {release_id} with exact source SHAs for every owner repository: {gate['id']}"
+                f"GO requires release_id {release_id} and canonical manifest digest with exact source SHAs "
+                f"for every owner repository: {gate['id']}"
             )
 
 

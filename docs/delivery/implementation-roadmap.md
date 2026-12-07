@@ -1,5 +1,7 @@
 ---
 
+> **7 December 2026 audit reconciliation:** The initial launch scope is Android Client/Admin, with iOS and lending/loans deferred; all other approved Finance and Grow work remains in scope. The Admin `/approvals` route is present on current Mobile main, correcting the older feature-matrix entry, but source presence is not acceptance. The Africa/Nairobi personal-goal timezone is configured; goal withdrawal/settlement acceptance remains open. Production remains **NO-GO**. This addendum supersedes conflicting older scope/status wording below without rewriting historical evidence.
+
 > **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](../status/2026-12-01-presentation-closeout.md)
 title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
