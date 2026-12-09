@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-09",
   "scope": "MOBILE-ONLY first production release: Android Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations. iOS and lending/loans are deferred; all other approved Finance and Grow scope remains in scope. Production decision remains NO-GO.",
   "decision": {
     "status": "NO-GO",
@@ -11,7 +11,7 @@
     {
       "name": "uvse-api",
       "branch": "main",
-      "sha": "2ba0f0ee1a22c5f523b86912a385f94b7e5030f3",
+      "sha": "d28533fa94636b33916721959421f8fc4c17fa15",
       "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"
     },
     {
@@ -23,13 +23,13 @@
     {
       "name": "uvse-mobile",
       "branch": "main",
-      "sha": "e7ccc786bc19b90f2df83544156bde6df78547cc",
+      "sha": "9babf26c922b62c87a3728ba4cd67979e70a32ff",
       "role": "Client and Admin Expo apps and API clients"
     },
     {
       "name": "uvse-nativekit",
       "branch": "main",
-      "sha": "af026aa8aedf9605f1df32846c8d929f89efde4f",
+      "sha": "8a2e3cfd962bc2394e45bdd5d23711144653882a",
       "role": "React Native UI library used by mobile apps"
     },
     {
@@ -47,9 +47,15 @@
     {
       "name": "uvse",
       "branch": "main",
-      "sha": "8ad6ed1d1f18d8e6550eb3aa31f14816e0801f35",
+      "sha": "fde68e6148ec7658783897d05ff7d744be23a701",
       "role": "Documentation and engineering coordination hub",
       "snapshot_note": "Current audited main baseline; pending workspace audit changes are not merged or independently accepted."
+    },
+    {
+      "name": "uvse-site",
+      "branch": "main",
+      "sha": "bcf78a8e11530445c3841df4103b266af243b19c",
+      "role": "Title-only unhosted Next.js scaffold; outside mobile launch acceptance"
     }
   ],
   "evidence": [
@@ -61,6 +67,17 @@
       "document": "docs/readiness/mobile-only-launch-scope-2026-11-20.md",
       "summary": "The owner-directed audit scope confirms Android Client and Admin as the initial apps, defers iOS and loans, and retains all other approved Finance and Grow scope. This scope decision does not accept product readiness or authorize release.",
       "repository_shas": {}
+    },
+    {
+      "id": "uvse-site-scaffold-closeout",
+      "date": "2026-12-09",
+      "kind": "local_build_test_report",
+      "title": "UVSE title-only site scaffold and lifecycle promotion",
+      "document": "docs/workspace/local-orchestration-and-agents.md",
+      "summary": "uvse-site main bcf78a8e11530445c3841df4103b266af243b19c has the same source tree as develop and staging (f5f476f7b06b4be68e764f3d65c40336a0114668). Frozen install, lint, typecheck, production build and local opening verified the sole “Undugu Vero” title page; the source-bound site-checks job passed promotion PR #3. The site remains unhosted and is not a mobile-release gate; no product-readiness gate changed.",
+      "repository_shas": {
+        "uvse-site": "bcf78a8e11530445c3841df4103b266af243b19c"
+      }
     },
     {
       "id": "workspace-migration",
