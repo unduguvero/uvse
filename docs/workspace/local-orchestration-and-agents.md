@@ -1,8 +1,8 @@
 # Undugu Vero local workspace orchestration — design contract
 
-**Product workspace parent:** The parent is not a Git repository. Its seven independent repositories are **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, and uvse**. The separate eighth repository, `unduguvero-workspace`, is its sibling and owns parent configuration, orchestration, bootstrap and repository governance. The `uvse` repository is the documentation/coordination hub, not a deployed system. Retired generic surfacekit and undugufcms are not workspace roots.
+**Product workspace parent:** The parent is not a Git repository. Its eight independent repositories are **uvse-api, uvse-design-tokens, uvse-mobile, uvse-nativekit, uvse-surfacekit, uvse-web, uvse-site, and uvse**. The separate ninth repository, `unduguvero-workspace`, is its sibling and owns parent configuration, orchestration, bootstrap and repository governance. The `uvse` repository is the documentation/coordination hub, not a deployed system. Retired generic surfacekit and undugufcms are not workspace roots.
 
-**Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all seven repos available for review; prioritize verify-api, guarded verify-api-pg, verify-mobile and verify-nativekit. Web, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
+**Mobile-only release priority:** [Binding scope](../readiness/mobile-only-launch-scope-2026-11-20.md). Keep all eight product repos available for review; prioritize verify-api, guarded verify-api-pg, verify-mobile and verify-nativekit. Web, the title-only unhosted site, SurfaceKit and broad token refresh checks are optional maintenance and must **not block mobile launch** unless they are discovered dependencies of a critical mobile operation. Do not turn root tooling work into a new application project.
 
 ## Canonical workspace management
 
@@ -33,6 +33,7 @@ reports are retained as originally recorded.
       uvse-nativekit/                 # independent Git repo, Node/pnpm
       uvse-surfacekit/                # independent Git repo, Node/pnpm
       uvse-web/                       # independent Git repo, Node/pnpm
+      uvse-site/                      # independent Git repo, title-only Next.js scaffold
       uvse/                           # documentation/coordination repository
 
 Sibling to this directory:
@@ -55,8 +56,8 @@ Sibling to this directory:
 | workspace-fetch | Fetch origin metadata per repo with user confirmation for network operations | Never auto pull/merge/reset |
 | workspace-config-check | Compare every manifest-approved parent file against management `root-files/` | Report paths only; no writes |
 | workspace-restore-check / apply | Check parity or restore missing allowlisted files | Apply never overwrites conflicts or enters product repositories |
-| workspace-audit-offline / fetch | Audit all eight repositories locally or with explicit ref fetch and live GitHub governance queries | Unavailable remote checks remain unknown; reports are private and sanitized |
-| workspace-isolation-check | Check all eight identities/remotes, `_local`, Compose/Docker resources, configuration-derived ports, graph registration/index SHAs, ADB and Gradle state | No database queries, service startup, process termination, device cleanup or Docker cleanup |
+| workspace-audit-offline / fetch | Audit all nine repositories locally or with explicit ref fetch and live GitHub governance queries | Unavailable remote checks remain unknown; reports are private and sanitized |
+| workspace-isolation-check | Check all nine identities/remotes, `_local`, Compose/Docker resources, configuration-derived ports, graph registration/index SHAs, ADB and Gradle state | No database queries, service startup, process termination, device cleanup or Docker cleanup |
 | workspace-sync-check | Preflight clean main branches for fast-forward | No branch switches, reset, stash or merge of features |
 | graph-check | Probe code-review-graph install, index location and freshness | Fail with useful guidance if missing |
 | graph-update | Update code graph after source changes in selected repo/workspace | Never run automatic source edits |
@@ -89,7 +90,7 @@ Code-review-graph:
 ## Local-main confirmation (safe)
 
     cd <product-workspace-root>
-    for repo in uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web uvse; do
+    for repo in uvse-api uvse-design-tokens uvse-mobile uvse-nativekit uvse-surfacekit uvse-web uvse-site uvse; do
       printf '\n=== %s ===\n' "$repo"
       git -C "$repo" status -sb
       git -C "$repo" rev-parse --abbrev-ref HEAD
@@ -98,7 +99,7 @@ Code-review-graph:
       git -C "$repo" rev-list --left-right --count main...origin/main
     done
 
-A clean output and 0 0 divergence **after explicit fetch** establish parity. If a repo is ahead/behind, investigate; never reset or force-push. All seven repositories already have local checkouts; do not clone another copy.
+A clean output and 0 0 divergence **after explicit fetch** establish parity. If a repo is ahead/behind, investigate; never reset or force-push. All eight product repositories already have local checkouts; do not clone another copy.
 
 ## Safety and secrets
 
