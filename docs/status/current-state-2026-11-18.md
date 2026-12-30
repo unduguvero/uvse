@@ -1,5 +1,7 @@
 # UVSE current-state snapshot — 18 November 2026
 
+> **30 December 2026 Android release reconciliation.** Use the [current candidate evidence](../release/2026-12-30/00-EXECUTIVE-STATUS.md) for exact API and Mobile sources, staged recovery, signed APKs, current device scope and remaining approvals. The independent marketing site is live on HCode. Public APK links and lead forms remain inactive. Production remains **NO-GO**.
+
 > **Superseded launch-priority note:** the [20 November mobile-only scope](../readiness/mobile-only-launch-scope-2026-11-20.md) is binding. This dated snapshot predates that decision; Web Admin/Client parity and new hub services are deferred from the mobile release.
 
 > **Historical snapshot (18 November 2026).** Superseded for current repo heads and API/Mobile tests by the [20 November six-repository production audit](production-audit-2026-11-20.md). Do not reuse older alpha.6 or 212-pass/662-skipped as current-state evidence; the 20 November Mobile record reports NativeKit alpha.8 and 885 API PostgreSQL tests passing in its separate local run. Overall production remains **NO-GO**.
