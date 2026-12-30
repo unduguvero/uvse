@@ -1,61 +1,66 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-30",
   "scope": "MOBILE-ONLY first production release: Android Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations. iOS and lending/loans are deferred; all other approved Finance and Grow scope remains in scope. Production decision remains NO-GO.",
   "decision": {
     "status": "NO-GO",
-    "reason": "Exact-source repository verification, public readiness and static APK identity checks are recorded separately from dated supplied physical observations. Genuine role/business acceptance, provider settlement, hosted backup restoration, complete artifact/source binding, production signing, independent legal/security review and attributable release approvals remain open; production stays NO-GO.",
+    "reason": "The December 28 Android-first source reconciliation, scoped safeguards, candidate APK signatures and isolated staging backup rehearsals are recorded. Physical Samsung acceptance, attributable hosted business evidence, approved provider operations, production restore, independent review and release approvals remain open.",
     "approval": null
   },
   "source_repositories": [
     {
       "name": "uvse-api",
       "branch": "main",
-      "sha": "d28533fa94636b33916721959421f8fc4c17fa15",
+      "sha": "2ea3b0f394cc211901a10b04773c11a74ea2eab5",
       "role": "FastAPI authority for identity, consent, KYC, community, ledger, finance, providers and audit"
     },
     {
       "name": "uvse-design-tokens",
       "branch": "main",
-      "sha": "35c3321486ec8b7eb543fc4f9449a30a5e0bd124",
+      "sha": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
       "role": "Neutral design-token package; web-only adoption is deferred"
     },
     {
       "name": "uvse-mobile",
       "branch": "main",
-      "sha": "9babf26c922b62c87a3728ba4cd67979e70a32ff",
+      "sha": "6e187ca78ae532f02639ae450c216a2a933e87ac",
       "role": "Client and Admin Expo apps and API clients"
     },
     {
       "name": "uvse-nativekit",
       "branch": "main",
-      "sha": "8a2e3cfd962bc2394e45bdd5d23711144653882a",
+      "sha": "745049dfb5018506ffae8a2b2a4f58e054f77845",
       "role": "React Native UI library used by mobile apps"
     },
     {
       "name": "uvse-surfacekit",
       "branch": "main",
-      "sha": "791ce3847373a180c4be602f6b5bd8afe67651b6",
+      "sha": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
       "role": "Browser UI library; first-launch host adoption is deferred"
     },
     {
       "name": "uvse-web",
       "branch": "main",
-      "sha": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
+      "sha": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
       "role": "Sanity Studio legal/KYC support; general Web business parity is deferred"
     },
     {
       "name": "uvse",
       "branch": "main",
-      "sha": "fde68e6148ec7658783897d05ff7d744be23a701",
-      "role": "Documentation and engineering coordination hub",
-      "snapshot_note": "Current audited main baseline; pending workspace audit changes are not merged or independently accepted."
+      "sha": "6e0ac110bf3ad84612050512832c49d3f4b19b6e",
+      "role": "Documentation and engineering coordination hub"
     },
     {
       "name": "uvse-site",
       "branch": "main",
-      "sha": "bcf78a8e11530445c3841df4103b266af243b19c",
+      "sha": "29f49b10c1a5c024e6a4d43af02880f46627c709",
       "role": "Title-only unhosted Next.js scaffold; outside mobile launch acceptance"
+    },
+    {
+      "name": "unduguvero-workspace",
+      "branch": "main",
+      "sha": "6e52f689a77cd30ae70027c92404fe0e65b65443",
+      "role": "Canonical workspace configuration and governance"
     }
   ],
   "evidence": [
@@ -553,6 +558,70 @@
         "uvse-web": "eb70f8cfd42534724c741de6f7bd2b986222a0d0",
         "uvse": "8f2b04717e60346d225306282885ca17d3e363d2"
       }
+    },
+    {
+      "id": "rc-source-2026-12-30",
+      "date": "2026-12-30",
+      "kind": "repository_verification_report",
+      "title": "Android release repository baseline",
+      "document": "docs/release/2026-12-30/01-REPOSITORY-AND-BRANCH-INVENTORY.md",
+      "summary": "Nine-repository branch/worktree inventory and tree-equivalent core reconciliation. The dated manifest identifies later promotions, source candidates and explicitly retained work.",
+      "repository_shas": {
+        "uvse-api": "2ea3b0f394cc211901a10b04773c11a74ea2eab5",
+        "uvse-mobile": "6e187ca78ae532f02639ae450c216a2a933e87ac",
+        "uvse": "6e0ac110bf3ad84612050512832c49d3f4b19b6e",
+        "uvse-web": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
+        "uvse-site": "29f49b10c1a5c024e6a4d43af02880f46627c709",
+        "uvse-nativekit": "745049dfb5018506ffae8a2b2a4f58e054f77845",
+        "uvse-surfacekit": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
+        "uvse-design-tokens": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
+        "unduguvero-workspace": "6e52f689a77cd30ae70027c92404fe0e65b65443"
+      }
+    },
+    {
+      "id": "rc-tests-2026-12-30",
+      "date": "2026-12-30",
+      "kind": "test_report",
+      "title": "Android scope contract and regression evidence",
+      "document": "docs/release/2026-12-30/02-CI-AND-TEST-EVIDENCE.md",
+      "summary": "December 28 API PostgreSQL 17 and Mobile quality CI, exact 486-path API/Mobile contract match, and locally scoped PostgreSQL compatibility and safeguards. Physical flows and provider acceptance still need evidence.",
+      "repository_shas": {
+        "uvse-api": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+        "uvse-mobile": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67"
+      }
+    },
+    {
+      "id": "rc-staging-recovery-2026-12-30",
+      "date": "2026-12-30",
+      "kind": "operations_rehearsal",
+      "title": "HCode staging backup and isolated recovery rehearsal",
+      "document": "docs/release/2026-12-30/03-HCODE-SERVICES-AND-DATABASES.md",
+      "summary": "Restored an identified staging backup on isolated PostgreSQL 16.15. Verified exact candidate migration, clean schema comparison and compatible recovery retaining post-migration synthetic state. Production restoration and monitored hosted operations remain open.",
+      "repository_shas": {
+        "uvse-api": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d"
+      }
+    },
+    {
+      "id": "rc-android-qa-2026-12-30",
+      "date": "2026-12-30",
+      "kind": "artifact_verification",
+      "title": "Android staging-signed APK pair",
+      "document": "docs/release/2026-12-30/04-ANDROID-APKS-AND-SAMSUNG-A16.md",
+      "summary": "The candidate standalone Client and Admin arm64 APKs passed signature, package, ABI and embedded API origin verification. Earlier Samsung results apply to earlier builds. Current A16 and production signing gates are open.",
+      "repository_shas": {
+        "uvse-mobile": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67"
+      }
+    },
+    {
+      "id": "rc-marketing-2026-12-30",
+      "date": "2026-12-30",
+      "kind": "hosted_read_only",
+      "title": "Marketing legal publication and distribution gating",
+      "document": "docs/release/2026-12-30/07-MARKETING-AND-DISTRIBUTION.md",
+      "summary": "Verified the live marketing origin, approved public Privacy and Terms 1.0.2 text hashes, disabled forms and no public APK destination. Stage uses synthetic legal records. On-device consent acceptance remains open.",
+      "repository_shas": {
+        "uvse-site": "29f49b10c1a5c024e6a4d43af02880f46627c709"
+      }
     }
   ],
   "gates": [
@@ -572,7 +641,8 @@
         "feature-matrix",
         "production-audit",
         "presentation-hosted-https-2026-12-02",
-        "presentation-genuine-uvse-role-and-kyc-2026-12-01"
+        "presentation-genuine-uvse-role-and-kyc-2026-12-01",
+        "rc-marketing-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -596,7 +666,8 @@
         "feature-matrix",
         "android-emulator-smoke",
         "postmerge-safe-suite",
-        "presentation-genuine-uvse-role-and-kyc-2026-12-01"
+        "presentation-genuine-uvse-role-and-kyc-2026-12-01",
+        "rc-tests-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -666,7 +737,8 @@
         "feature-matrix",
         "postmerge-safe-suite",
         "android-emulator-smoke",
-        "production-audit"
+        "production-audit",
+        "rc-tests-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -709,7 +781,8 @@
       "evidence": [
         "feature-matrix",
         "production-audit",
-        "production-execution-plan"
+        "production-execution-plan",
+        "rc-tests-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -750,7 +823,8 @@
         "finance-v1-p6-grow-program-enrollment",
         "finance-v1-p6-grow-proposals",
         "presentation-native-provider-contract-2026-12-02",
-        "presentation-hosted-https-2026-12-02"
+        "presentation-hosted-https-2026-12-02",
+        "rc-tests-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -866,7 +940,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "unverified",
-      "summary": "The fresh UVSE HCode API passes HTTPS and uses a separate private database and restricted runtime role. A comparable disposable recovery passed. Exact provider restore, monitored operations and incident ownership remain open.",
+      "summary": "The HCode projects have separate PostgreSQL resources and report HTTPS readiness. The December 30 staging PostgreSQL backup passed an isolated restore and the exact candidate migrated, rolled back an empty evidence table and re-upgraded without projection drift. Production restore and monitoring remain open.",
       "remaining_proof": [
         "Restore the exact HCode backup in an isolated target with the required provider access.",
         "Complete independently evidenced monitoring, incident exercise and staffed on-call/support acceptance."
@@ -874,7 +948,8 @@
       "evidence": [
         "production-audit",
         "production-execution-plan",
-        "presentation-hosted-https-2026-12-02"
+        "presentation-hosted-https-2026-12-02",
+        "rc-staging-recovery-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-api",
@@ -887,7 +962,7 @@
       "launch_gate": true,
       "implementation_status": "partial",
       "acceptance_status": "device_tested_partial",
-      "summary": "Signed standalone UVSE Admin v11 and Client v10 coexisted and cold-started on the Samsung A16 with exact artifact digests. Client reopened the real Kawangware chairperson and verified identity. Admin reached its branded entry. The complete current-build journey remains open.",
+      "summary": "The December 30 arm64 QA pair has verified signatures, matching embedded release bundles and the staging API origin. Previous physical A16 results are retained as historical bounded evidence. Current A16 and production signing remain open.",
       "remaining_proof": [
         "Complete the current physical Admin sign-in and the remaining scoped role and cross-app journeys.",
         "Verify release accessibility and error states, rollback and distribution acceptance. Keep iOS separate unless included by owner decision."
@@ -896,7 +971,8 @@
         "android-debug-builds",
         "android-emulator-smoke",
         "mobile-only-scope",
-        "presentation-android-a16-2026-12-01"
+        "presentation-android-a16-2026-12-01",
+        "rc-android-qa-2026-12-30"
       ],
       "owner_repositories": [
         "uvse-mobile",
@@ -948,14 +1024,15 @@
     "title": "Workspace migration evidence (not product acceptance)",
     "status": "completed for workspace preparation",
     "summary": "The migration report records seven clean local main checkouts synchronized with origin/main; pinned toolchain checks; workspace, documentation, graph and stale-path checks; app/library verification; two debug APK builds; and a limited no-wipe emulator smoke. This is a reported November baseline, not a fresh re-run by this renderer.",
-    "database_preservation": "The existing uvse_e2e container and original volume were inspected through a rolled-back REPEATABLE READ READ ONLY transaction with transaction_read_only=on. Only aggregate counts were read; no record values, migration, reset, seed or write occurred. Mutating journeys remain restricted to the guarded disposable database.",
+    "database_preservation": "The existing uvse_e2e container and original volume were inspected through a rolled-back REPEATABLE READ READ ONLY transaction with transaction_read_only=on. Only aggregate counts were read; no record values, migration, reset, seed or write occurred. Mutating journeys remain restricted to the guarded disposable database. On 30 December, the reusable PostgreSQL 17.11 fixture was verified in a rolled-back read-only transaction at schema 0060. The two disposable regression databases and isolated staging restore were separate.",
     "evidence": [
       "workspace-migration",
       "postmerge-safe-suite",
       "application-library-checks",
       "android-debug-builds",
       "android-emulator-smoke",
-      "e2e-read-only-preservation"
+      "e2e-read-only-preservation",
+      "rc-source-2026-12-30"
     ]
   },
   "deferred_work": [
@@ -1024,6 +1101,5 @@
     "Optional avatar selection must not block activation; avatar capability and private owner-only lifecycle still require acceptance.",
     "Web Admin/Client parity and Control Center, Starlight and MCP remain deferred and are not mobile-release blockers absent a demonstrated essential dependency.",
     "Workspace migration, successful report generation, local test reports, debug APKs and empty sign-in screenshots do not establish production readiness."
-  ],
-  "reason": "Exact-source repository verification, public readiness and static APK identity checks are recorded separately from dated supplied physical observations. Genuine role/business acceptance, provider settlement, hosted backup restoration, complete artifact/source binding, production signing, independent legal/security review and attributable release approvals remain open; production stays NO-GO."
+  ]
 }

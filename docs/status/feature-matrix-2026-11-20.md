@@ -1,5 +1,7 @@
 # UVSE role × feature × evidence matrix — 20 November 2026
 
+> **30 December 2026 Android release reconciliation.** Use the [current candidate evidence](../release/2026-12-30/05-FEATURE-ROLE-AND-FINANCE-MATRIX.md) for exact API and Mobile sources, staged recovery, signed APKs, current device scope and remaining approvals. The independent marketing site is live on HCode. Public APK links and lead forms remain inactive. Production remains **NO-GO**.
+
 > **7 December 2026 source and scope reconciliation.** Current UVSE Mobile main contains the Admin `/approvals` route and role-scoped queue tests; the earlier “route unavailable” entry below is stale. Source/test presence does not constitute device or production acceptance. The initial release is Android Client/Admin only; iOS and loans are deferred. All other approved Finance and Grow features remain required, including incomplete work. The approved Africa/Nairobi personal-goal timezone is configured; withdrawal/settlement acceptance is still open. Production remains **NO-GO**.
 
 > **7 December 2026 implementation status.** The [action register](../audit/AUDIT_ACTION_REGISTER_2026-12-07.json) records the current PR and acceptance states: four implementation PRs are merged; Mobile PR #12 has quality CI passed and Android jobs pending. No new product acceptance is inferred from those merges; production signing, provenance, provider/restore, independent review and physical-device gates remain open.
