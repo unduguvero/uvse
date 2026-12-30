@@ -92,18 +92,188 @@
   },
   "mobile": {
     "develop_commit": "c480a1c7a6a4c645832ca1315a96f54c507d32bb",
-    "android_build_commit": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67",
-    "android_build_tree": "d18a91d18ed9caa79247c358864307e92cab5a8a",
+    "android_build_commit": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+    "android_build_tree": "8dc08b7e3875fa76634c65fd5897a92aed91f65b",
     "node": "24.22.3",
     "pnpm": "12.21.0",
     "gradle": "9.4.1",
     "android_build_tools": "36.0.0",
     "ci_run_ids": [
       52303587380,
-      52685378092
+      52685378092,
+      52689512065
     ],
     "pr": "https://github.com/unduguvero/uvse-mobile/pull/33",
     "arm64_artifacts": [
+      {
+        "label": "Undugu",
+        "application_id": "com.nanelabs.undugu.member",
+        "version": "0.1.1",
+        "version_code": 11,
+        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "sha256": "0009f26a00441dbcd82c29f89c6838b4a540e4b2125800f9475830554a8a1f19",
+        "embedded_bundle_sha256": "801d6f295674d4a7433baba7ae0134df5d5cc58eff819fb8aea23760a32861b1",
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+        "signing_identity": "Prior staging QA signer",
+        "origin": "https://api.staging.unduguvero.com",
+        "file": "Undugu-client-6cb66bb-arm64-staging.apk",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "permissions": [
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.CAMERA",
+          "android.permission.INTERNET",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.READ_APP_BADGE",
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.RECORD_AUDIO",
+          "android.permission.SYSTEM_ALERT_WINDOW",
+          "android.permission.USE_BIOMETRIC",
+          "android.permission.USE_FINGERPRINT",
+          "android.permission.VIBRATE",
+          "android.permission.WAKE_LOCK",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "com.google.android.c2dm.permission.RECEIVE",
+          "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+          "com.htc.launcher.permission.READ_SETTINGS",
+          "com.htc.launcher.permission.UPDATE_SHORTCUT",
+          "com.huawei.android.launcher.permission.CHANGE_BADGE",
+          "com.huawei.android.launcher.permission.READ_SETTINGS",
+          "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+          "com.majeur.launcher.permission.UPDATE_BADGE",
+          "com.nanelabs.undugu.member.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "com.oppo.launcher.permission.READ_SETTINGS",
+          "com.oppo.launcher.permission.WRITE_SETTINGS",
+          "com.sec.android.provider.badge.permission.READ",
+          "com.sec.android.provider.badge.permission.WRITE",
+          "com.sonyericsson.home.permission.BROADCAST_BADGE",
+          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+          "me.everything.badger.permission.BADGE_COUNT_READ",
+          "me.everything.badger.permission.BADGE_COUNT_WRITE"
+        ]
+      },
+      {
+        "label": "Undugu Admin",
+        "application_id": "com.nanelabs.undugu.admin",
+        "version": "0.1.1",
+        "version_code": 12,
+        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "sha256": "d21679d73516dd4bed6a19181c6da67e84088c48f459dc00c03a7e24d087e39c",
+        "embedded_bundle_sha256": "4ef3cdbf57f705d9cb7c48d96ec14ccecfe715bc8d93c71f2d11efaa6d740c22",
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+        "signing_identity": "Prior staging QA signer",
+        "origin": "https://api.staging.unduguvero.com",
+        "file": "Undugu-admin-6cb66bb-arm64-staging.apk",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "permissions": [
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.CAMERA",
+          "android.permission.INTERNET",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.READ_APP_BADGE",
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.RECORD_AUDIO",
+          "android.permission.SYSTEM_ALERT_WINDOW",
+          "android.permission.USE_BIOMETRIC",
+          "android.permission.USE_FINGERPRINT",
+          "android.permission.VIBRATE",
+          "android.permission.WAKE_LOCK",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "com.google.android.c2dm.permission.RECEIVE",
+          "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+          "com.htc.launcher.permission.READ_SETTINGS",
+          "com.htc.launcher.permission.UPDATE_SHORTCUT",
+          "com.huawei.android.launcher.permission.CHANGE_BADGE",
+          "com.huawei.android.launcher.permission.READ_SETTINGS",
+          "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+          "com.majeur.launcher.permission.UPDATE_BADGE",
+          "com.nanelabs.undugu.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "com.oppo.launcher.permission.READ_SETTINGS",
+          "com.oppo.launcher.permission.WRITE_SETTINGS",
+          "com.sec.android.provider.badge.permission.READ",
+          "com.sec.android.provider.badge.permission.WRITE",
+          "com.sonyericsson.home.permission.BROADCAST_BADGE",
+          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+          "me.everything.badger.permission.BADGE_COUNT_READ",
+          "me.everything.badger.permission.BADGE_COUNT_WRITE"
+        ]
+      }
+    ],
+    "physical_samsung_a16": {
+      "state": "blocked",
+      "reason": "ADB did not expose an authorized physical target",
+      "installed_digests": null
+    },
+    "emulator": {
+      "api_level": 35,
+      "abi": "x86_64",
+      "arm64_translation": "install succeeded; startup failed loading the x86_64 React Native DSO",
+      "x86_64_artifacts": [],
+      "lineage_staging_smoke": {
+        "deployment_id": "0bab67e0-94ef-4eb5-a829-66617f6e1c96",
+        "completed_apps": [
+          "client",
+          "admin"
+        ],
+        "steps": [
+          "synthetic password and MFA",
+          "allowed scope",
+          "Finance and Settings reads",
+          "sign-out"
+        ]
+      },
+      "lineage_welcome_captures": [
+        {
+          "app": "client",
+          "theme": "light",
+          "verified": true,
+          "width_dp": 360,
+          "file": "client-welcome-360dp-light.png",
+          "sha256": "64474e1e6436cfba0df9e836bd627c7e0bea7f1a5f3d7b47da4140d0a9ed69eb",
+          "capture_scope": "public Welcome controls; no fixture account shown"
+        },
+        {
+          "app": "client",
+          "theme": "dark",
+          "verified": true,
+          "width_dp": 360,
+          "file": "client-welcome-360dp-dark.png",
+          "sha256": "fc4f97d55d78239ef27a716cb55c8c98534f1eaecef018e8642fdb44308fbc77",
+          "capture_scope": "public Welcome controls; no fixture account shown"
+        },
+        {
+          "app": "admin",
+          "theme": "light",
+          "verified": true,
+          "width_dp": 360,
+          "file": "admin-welcome-360dp-light.png",
+          "sha256": "faa6cf44cc68e16d90276cb5000dd6621a1347ef655557cb8b391c46bf0c132e",
+          "capture_scope": "public Welcome controls; no fixture account shown"
+        },
+        {
+          "app": "admin",
+          "theme": "dark",
+          "verified": true,
+          "width_dp": 360,
+          "file": "admin-welcome-360dp-dark.png",
+          "sha256": "ea620de0c92afb75ab1b5ad839930778e40248a1b21a4bd911526bd28a8dbcd5",
+          "capture_scope": "public Welcome controls; no fixture account shown"
+        }
+      ]
+    },
+    "production_signing_verified": false,
+    "lineage_arm64_artifacts": [
       {
         "source_sha": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67",
         "file": "Undugu-Client-f5bfbf1-arm64-staging.apk",
@@ -215,18 +385,9 @@
         "signing_identity": "prior staging QA signer"
       }
     ],
-    "physical_samsung_a16": {
-      "state": "blocked",
-      "reason": "ADB did not expose an authorized physical target",
-      "installed_digests": null
-    },
-    "emulator": {
-      "api_level": 35,
-      "abi": "x86_64",
-      "arm64_translation": "install succeeded; startup failed loading the x86_64 React Native DSO",
-      "x86_64_artifacts": []
-    },
-    "production_signing_verified": false
+    "lineage_commit": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67",
+    "lineage_tree": "d18a91d18ed9caa79247c358864307e92cab5a8a",
+    "staging_merge_commit": "4412024a0ffe6b926fe8c8f6288c079bbc8483ba"
   },
   "hcode": {
     "staging": {
@@ -241,7 +402,9 @@
       "backup_restore_rehearsed": "isolated network-none PG16.15",
       "forward_recovery_source_upload_id": "9cb24cca-2e26-4c05-9819-748edb195441",
       "forward_recovery_source_commit": "e9bbac42de824ff1b0f24e4eb9c9c66759079643",
-      "forward_recovery_source_zip_sha256": "696dace597a681c1094da94195b4f13736d3a88152bc5a03595064289a40143b"
+      "forward_recovery_source_zip_sha256": "696dace597a681c1094da94195b4f13736d3a88152bc5a03595064289a40143b",
+      "latest_preflight_backup_artifact_id": "bd074889-82f1-45ec-92d8-bf2011c7df2c",
+      "latest_preflight_backup_transport_sha256": "dd460e61589bb358cab5e814048c3271ea3f7b93788b94c9b119538773979956"
     },
     "production": {
       "origin": "https://api.unduguvero.com",
