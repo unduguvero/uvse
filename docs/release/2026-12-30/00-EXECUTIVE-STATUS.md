@@ -3,14 +3,14 @@
 **30 December 2026, Africa/Nairobi**
 **Presentation BLOCKED · Production NO-GO**
 
-The December 28 API and Mobile development trees were reconciled with main's history without changing either tree. Mobile's 486-path OpenAPI snapshot exactly matches both the reconciled API and the follow-up safeguards candidate. The earlier signed Samsung evidence applies to prior builds. The current release still needs an accepted staged API with both Android applications exercised against it, including scoped finance journeys.
+The December 28 API and Mobile development trees were reconciled with main's history without changing either tree. Mobile's 486-path OpenAPI snapshot exactly matches both the reconciled API and the follow-up safeguards candidate. The earlier signed Samsung evidence applies to prior builds. The exact API candidate is deployed to synthetic HCode staging. Hosted scope and savings replay checks are available. The release still needs the current Samsung A16 run and the remaining end-to-end role and financial journeys.
 
 | Workstream | Status |
 | --- | --- |
 | Nine repositories | Initial source and CI inventory complete. Existing linked worktrees, stashes and unpublished work were preserved. |
-| API and database | Hosted December 28 full PostgreSQL 17 regression passed. Exact history-only candidate passed PostgreSQL 16 compatibility and a December 30 staging backup restore and migration rehearsal. Safeguards candidate is separate. |
-| Mobile | December 28 quality passed. Android artifact verification and device results are tracked separately. |
-| Hosted staging | Baseline live/ready and isolated backup verified. Current candidate deployment and hosted business acceptance are still open. |
+| API and database | Exact safeguards candidate passed 1,955 PostgreSQL 17 tests and 30 subtests. PostgreSQL 16 compatibility and isolated stage backup restore, migration and forward recovery passed. |
+| Mobile | Patched tree on develop and staging. Client and Admin ARM64 APKs verified and QA-signed. Both current x86_64 apps passed the hosted smoke. Current Samsung acceptance remains blocked. |
+| Hosted staging | Exact candidate reports live and ready over HTTPS with all 486 OpenAPI paths matching. Five synthetic scopes passed Finance reads. Savings replay kept the original journal and wallet. Broader journeys remain open. |
 | Marketing | Canonical HTTPS and public legal pages verified. Both download destinations and lead forms remain inactive. |
 | Production | All launch gates remain open. No production deployment, real provider operation or public APK publication was authorized. |
 

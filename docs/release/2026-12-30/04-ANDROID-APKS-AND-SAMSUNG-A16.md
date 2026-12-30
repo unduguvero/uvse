@@ -1,6 +1,6 @@
 # Android artifacts and Samsung A16
 
-Mobile source `6cb66bbcfb8546b095c8d084dd30792bc77bf0b8`, tree `8dc08b7e3875fa76634c65fd5897a92aed91f65b`, carries the December 28 development tree and the scoped dependency fixes in Mobile PR #33. The candidate APKs use embedded release JavaScript and staging signage, target [the isolated HTTPS staging API](https://api.staging.unduguvero.com/), and use the existing presentation QA signing identity.
+Mobile source `14a792f99fa2ee2b1b874ebc20b29ea67db2c856`, tree `8f5b7eaaf22fbb4b223e75f1d1284c14ceeb5974`, carries the December 28 development tree and the scoped dependency fixes and the shared Welcome text contrast correction. The candidate APKs use embedded release JavaScript and staging signage, target [the isolated HTTPS staging API](https://api.staging.unduguvero.com/), and use the existing presentation QA signing identity.
 
 | App | Launcher | Package | Version | Deep-link scheme |
 | --- | --- | --- | --- | --- |
@@ -11,10 +11,12 @@ Config and generated native source confirmed the names and identifiers. Both sav
 
 | APK | SHA-256 |
 | --- | --- |
-| `Undugu-client-6cb66bb-arm64-staging.apk` | `0009f26a00441dbcd82c29f89c6838b4a540e4b2125800f9475830554a8a1f19` |
-| `Undugu-admin-6cb66bb-arm64-staging.apk` | `d21679d73516dd4bed6a19181c6da67e84088c48f459dc00c03a7e24d087e39c` |
+| `Undugu-client-14a792f-arm64-staging.apk` | `3d3bf1e2776998ad3c5371344cc01792304cc0c796741e9280da080b27aaf892` |
+| `Undugu-admin-14a792f-arm64-staging.apk` | `9e86991cfc350796d823b3244202405ec7f0a3992a8bb299c1f169c602ce9bfa` |
 
 The earlier lineage ARM64 files installed through Android translation on the disposable API 35 x86_64 emulator and stopped at startup when SoLoader selected an x86_64 library path. Both current arm64-v8a APKs contain the expected ARM React Native library and embedded bundle. The ABI-matched lineage pair then passed synthetic password/MFA, scoped workspace selection, Finance and Settings reads and sign-out against the December 23 hosted staging deployment. The manifest retains separate identities for lineage and patched artifacts.
+
+Both current x86_64 APKs matched the installed bytes by SHA-256. Both completed password/MFA, scope selection, Finance and Settings, background lock, reauthentication and sign-out against the exact HCode deployment. The prior dependency-patched build verified that the Client and Admin schemes resolve to their own Android packages and that guarded Finance redirects signed-out users to authentication. Each scope has its own artifact receipt.
 
 **Samsung SM-A165F is BLOCKED.** ADB did not expose an authorized physical Samsung target. Prior Samsung results belong to earlier source and artifact digests. Both hosted Android jobs skipped. The signed artifacts above were built and verified locally with the existing staging QA identity. Review the declared camera, microphone, overlay, notification, storage and biometric permissions before production signing.
 

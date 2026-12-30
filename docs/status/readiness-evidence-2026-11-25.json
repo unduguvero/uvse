@@ -4,7 +4,7 @@
   "scope": "MOBILE-ONLY first production release: Android Client and Admin Expo apps, FastAPI, PostgreSQL, required providers, workers, security and operations. iOS and lending/loans are deferred; all other approved Finance and Grow scope remains in scope. Production decision remains NO-GO.",
   "decision": {
     "status": "NO-GO",
-    "reason": "The December 28 Android-first source reconciliation, scoped safeguards, candidate APK signatures and isolated staging backup rehearsals are recorded. Physical Samsung acceptance, attributable hosted business evidence, approved provider operations, production restore, independent review and release approvals remain open.",
+    "reason": "Exact Android-first source reconciliation, hosted API verification and isolated recovery are recorded. Current Samsung acceptance, remaining end-to-end business journeys, approved provider operations, production restore, independent review and release approvals remain open.",
     "approval": null
   },
   "source_repositories": [
@@ -29,7 +29,7 @@
     {
       "name": "uvse-nativekit",
       "branch": "main",
-      "sha": "745049dfb5018506ffae8a2b2a4f58e054f77845",
+      "sha": "aef5ab7818e0e130de1cef5b890c2beca4e07122",
       "role": "React Native UI library used by mobile apps"
     },
     {
@@ -584,10 +584,10 @@
       "kind": "test_report",
       "title": "Android scope contract and regression evidence",
       "document": "docs/release/2026-12-30/02-CI-AND-TEST-EVIDENCE.md",
-      "summary": "December 28 API PostgreSQL 17 and Mobile quality CI, exact 486-path API/Mobile contract match, and locally scoped PostgreSQL compatibility and safeguards. Physical flows and provider acceptance still need evidence.",
+      "summary": "Exact API full PostgreSQL 17 regression passed 1,955 tests and 30 subtests. PostgreSQL 16 compatibility and exact 486-path Mobile/API contract passed. Hosted synthetic role and savings replay receipts are recorded. Current physical flows and provider acceptance remain open.",
       "repository_shas": {
         "uvse-api": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
-        "uvse-mobile": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67"
+        "uvse-mobile": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856"
       }
     },
     {
@@ -596,7 +596,7 @@
       "kind": "operations_rehearsal",
       "title": "HCode staging backup and isolated recovery rehearsal",
       "document": "docs/release/2026-12-30/03-HCODE-SERVICES-AND-DATABASES.md",
-      "summary": "Restored an identified staging backup on isolated PostgreSQL 16.15. Verified exact candidate migration, clean schema comparison and compatible recovery retaining post-migration synthetic state. Production restoration and monitored hosted operations remain open.",
+      "summary": "The exact HCode staging API deployment reports ready with synthetic binding, schema 0188, all 486 API paths, balanced journals and reconciled wallets. Staging backup restore and compatible recovery retaining post-migration state passed in isolation. Production restoration and monitored worker acceptance remain open.",
       "repository_shas": {
         "uvse-api": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d"
       }
@@ -607,9 +607,9 @@
       "kind": "artifact_verification",
       "title": "Android staging-signed APK pair",
       "document": "docs/release/2026-12-30/04-ANDROID-APKS-AND-SAMSUNG-A16.md",
-      "summary": "The candidate standalone Client and Admin arm64 APKs passed signature, package, ABI and embedded API origin verification. Earlier Samsung results apply to earlier builds. Current A16 and production signing gates are open.",
+      "summary": "The current standalone Client and Admin ARM64 QA APKs passed signature, identity, ABI and embedded origin verification. ABI-matched patched builds installed with byte-identical checks and passed signed-out deep links. Current physical A16 and production signing remain open.",
       "repository_shas": {
-        "uvse-mobile": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67"
+        "uvse-mobile": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856"
       }
     },
     {

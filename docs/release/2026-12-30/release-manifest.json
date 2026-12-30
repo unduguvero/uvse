@@ -17,53 +17,6 @@
     ]
   },
   "baseline_observed_utc": "2026-12-30T05:05:40.976519+00:00",
-  "repository_remote_tracking": {
-    "uvse-api": {
-      "main": "2ea3b0f394cc211901a10b04773c11a74ea2eab5",
-      "develop": "c88cfa2f1f27b466ccec359bc1dd6aeccca6d492",
-      "staging": "ef1950d6211f6745022c4bd095fb11af1b570a24"
-    },
-    "uvse-mobile": {
-      "main": "6e187ca78ae532f02639ae450c216a2a933e87ac",
-      "develop": "c480a1c7a6a4c645832ca1315a96f54c507d32bb",
-      "staging": "9bdca46c591c5b268e1d9b583e9459f196e393e0"
-    },
-    "uvse": {
-      "main": "6e0ac110bf3ad84612050512832c49d3f4b19b6e",
-      "develop": "9fe10033db8a933302d1d39199a6558ea9c5bdee",
-      "staging": "35ec9ce15ec5e218528890f6b3dd469c67c15111"
-    },
-    "uvse-web": {
-      "main": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
-      "develop": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
-      "staging": "6344b9e34a3e4618219a256a9a9ce9e224fb38da"
-    },
-    "uvse-site": {
-      "main": "29f49b10c1a5c024e6a4d43af02880f46627c709",
-      "develop": "29f49b10c1a5c024e6a4d43af02880f46627c709",
-      "staging": "29f49b10c1a5c024e6a4d43af02880f46627c709"
-    },
-    "uvse-nativekit": {
-      "main": "745049dfb5018506ffae8a2b2a4f58e054f77845",
-      "develop": "745049dfb5018506ffae8a2b2a4f58e054f77845",
-      "staging": "745049dfb5018506ffae8a2b2a4f58e054f77845"
-    },
-    "uvse-surfacekit": {
-      "main": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
-      "develop": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
-      "staging": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4"
-    },
-    "uvse-design-tokens": {
-      "main": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
-      "develop": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
-      "staging": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf"
-    },
-    "unduguvero-workspace": {
-      "main": "6e52f689a77cd30ae70027c92404fe0e65b65443",
-      "develop": "6e52f689a77cd30ae70027c92404fe0e65b65443",
-      "staging": "6e52f689a77cd30ae70027c92404fe0e65b65443"
-    }
-  },
   "api": {
     "develop_commit": "c88cfa2f1f27b466ccec359bc1dd6aeccca6d492",
     "lineage_commit": "382743bd44074877b9b8cd62bbc9d3392606a251",
@@ -83,17 +36,30 @@
       52303584369,
       52686320886
     ],
-    "pr": "https://github.com/unduguvero/uvse-api/pull/31"
+    "pr": "https://github.com/unduguvero/uvse-api/pull/31",
+    "develop_merge_commit": "6caf2c14a5b087c06d5018e6f32d2d7c7c9965e5",
+    "staging_pr": "https://github.com/unduguvero/uvse-api/pull/32",
+    "postgres_17_full_regression": {
+      "run_id": 52686320886,
+      "passed": 1955,
+      "subtests_passed": 30
+    },
+    "staging_merge_commit": "13eb5f9d28cb633dc088fbea0d676ffdfbc7fa9d",
+    "repeat_lifecycle_run_ids": [
+      52693607800,
+      52693709876
+    ]
   },
   "contracts": {
     "semantic_match": true,
     "paths": 486,
-    "canonical_export_sha256": "344169563036f8ab8d1e31d6bb936dee7d0916fcd8f3ae6c346e3ffb8e483904"
+    "export_file_sha256": "344169563036f8ab8d1e31d6bb936dee7d0916fcd8f3ae6c346e3ffb8e483904",
+    "canonical_json_sha256": "003345a5bbda70eae3101ef7762195ec33ce1564d39db0fd8624fae9ca032a85"
   },
   "mobile": {
     "develop_commit": "c480a1c7a6a4c645832ca1315a96f54c507d32bb",
-    "android_build_commit": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
-    "android_build_tree": "8dc08b7e3875fa76634c65fd5897a92aed91f65b",
+    "android_build_commit": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856",
+    "android_build_tree": "8f5b7eaaf22fbb4b223e75f1d1284c14ceeb5974",
     "node": "24.22.3",
     "pnpm": "12.21.0",
     "gradle": "9.4.1",
@@ -101,110 +67,118 @@
     "ci_run_ids": [
       52303587380,
       52685378092,
-      52689512065
+      52689512065,
+      52693088921,
+      52693905301,
+      52693931174,
+      52694889149
     ],
     "pr": "https://github.com/unduguvero/uvse-mobile/pull/33",
     "arm64_artifacts": [
       {
-        "label": "Undugu",
+        "source_sha": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856",
+        "app": "client",
         "application_id": "com.nanelabs.undugu.member",
+        "label": "Undugu",
+        "file": "Undugu-client-14a792f-arm64-staging.apk",
+        "sha256": "3d3bf1e2776998ad3c5371344cc01792304cc0c796741e9280da080b27aaf892",
+        "embedded_bundle_sha256": "92b347e5dca87f066071683964efd0e14c5792878d12c25037dfa7796ce8282c",
         "version": "0.1.1",
         "version_code": 11,
-        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "origin": "https://api.staging.unduguvero.com",
         "abis": [
           "arm64-v8a"
         ],
-        "sha256": "0009f26a00441dbcd82c29f89c6838b4a540e4b2125800f9475830554a8a1f19",
-        "embedded_bundle_sha256": "801d6f295674d4a7433baba7ae0134df5d5cc58eff819fb8aea23760a32861b1",
         "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
-        "signing_identity": "Prior staging QA signer",
-        "origin": "https://api.staging.unduguvero.com",
-        "file": "Undugu-client-6cb66bb-arm64-staging.apk",
-        "min_sdk": 24,
-        "target_sdk": 36,
+        "signing_identity": "prior staging QA signer",
+        "signature_v2_verified": true,
         "permissions": [
-          "android.permission.ACCESS_NETWORK_STATE",
-          "android.permission.CAMERA",
           "android.permission.INTERNET",
-          "android.permission.POST_NOTIFICATIONS",
-          "android.permission.READ_APP_BADGE",
           "android.permission.READ_EXTERNAL_STORAGE",
-          "android.permission.RECEIVE_BOOT_COMPLETED",
           "android.permission.RECORD_AUDIO",
           "android.permission.SYSTEM_ALERT_WINDOW",
           "android.permission.USE_BIOMETRIC",
           "android.permission.USE_FINGERPRINT",
           "android.permission.VIBRATE",
-          "android.permission.WAKE_LOCK",
           "android.permission.WRITE_EXTERNAL_STORAGE",
-          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "android.permission.CAMERA",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.WAKE_LOCK",
           "com.google.android.c2dm.permission.RECEIVE",
+          "com.nanelabs.undugu.member.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
           "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+          "com.sec.android.provider.badge.permission.READ",
+          "com.sec.android.provider.badge.permission.WRITE",
           "com.htc.launcher.permission.READ_SETTINGS",
           "com.htc.launcher.permission.UPDATE_SHORTCUT",
+          "com.sonyericsson.home.permission.BROADCAST_BADGE",
+          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "com.majeur.launcher.permission.UPDATE_BADGE",
           "com.huawei.android.launcher.permission.CHANGE_BADGE",
           "com.huawei.android.launcher.permission.READ_SETTINGS",
           "com.huawei.android.launcher.permission.WRITE_SETTINGS",
-          "com.majeur.launcher.permission.UPDATE_BADGE",
-          "com.nanelabs.undugu.member.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.READ_APP_BADGE",
           "com.oppo.launcher.permission.READ_SETTINGS",
           "com.oppo.launcher.permission.WRITE_SETTINGS",
-          "com.sec.android.provider.badge.permission.READ",
-          "com.sec.android.provider.badge.permission.WRITE",
-          "com.sonyericsson.home.permission.BROADCAST_BADGE",
-          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
           "me.everything.badger.permission.BADGE_COUNT_READ",
           "me.everything.badger.permission.BADGE_COUNT_WRITE"
         ]
       },
       {
-        "label": "Undugu Admin",
+        "source_sha": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856",
+        "app": "admin",
         "application_id": "com.nanelabs.undugu.admin",
+        "label": "Undugu Admin",
+        "file": "Undugu-admin-14a792f-arm64-staging.apk",
+        "sha256": "9e86991cfc350796d823b3244202405ec7f0a3992a8bb299c1f169c602ce9bfa",
+        "embedded_bundle_sha256": "716317fcfb416a44f879c1f30cfacc51bf9d546fcccef6a21d032e9dfd0af715",
         "version": "0.1.1",
         "version_code": 12,
-        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "origin": "https://api.staging.unduguvero.com",
         "abis": [
           "arm64-v8a"
         ],
-        "sha256": "d21679d73516dd4bed6a19181c6da67e84088c48f459dc00c03a7e24d087e39c",
-        "embedded_bundle_sha256": "4ef3cdbf57f705d9cb7c48d96ec14ccecfe715bc8d93c71f2d11efaa6d740c22",
         "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
-        "signing_identity": "Prior staging QA signer",
-        "origin": "https://api.staging.unduguvero.com",
-        "file": "Undugu-admin-6cb66bb-arm64-staging.apk",
-        "min_sdk": 24,
-        "target_sdk": 36,
+        "signing_identity": "prior staging QA signer",
+        "signature_v2_verified": true,
         "permissions": [
-          "android.permission.ACCESS_NETWORK_STATE",
-          "android.permission.CAMERA",
           "android.permission.INTERNET",
-          "android.permission.POST_NOTIFICATIONS",
-          "android.permission.READ_APP_BADGE",
           "android.permission.READ_EXTERNAL_STORAGE",
-          "android.permission.RECEIVE_BOOT_COMPLETED",
           "android.permission.RECORD_AUDIO",
           "android.permission.SYSTEM_ALERT_WINDOW",
           "android.permission.USE_BIOMETRIC",
           "android.permission.USE_FINGERPRINT",
           "android.permission.VIBRATE",
-          "android.permission.WAKE_LOCK",
           "android.permission.WRITE_EXTERNAL_STORAGE",
-          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "android.permission.CAMERA",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.WAKE_LOCK",
           "com.google.android.c2dm.permission.RECEIVE",
+          "com.nanelabs.undugu.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
           "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+          "com.sec.android.provider.badge.permission.READ",
+          "com.sec.android.provider.badge.permission.WRITE",
           "com.htc.launcher.permission.READ_SETTINGS",
           "com.htc.launcher.permission.UPDATE_SHORTCUT",
+          "com.sonyericsson.home.permission.BROADCAST_BADGE",
+          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+          "com.anddoes.launcher.permission.UPDATE_COUNT",
+          "com.majeur.launcher.permission.UPDATE_BADGE",
           "com.huawei.android.launcher.permission.CHANGE_BADGE",
           "com.huawei.android.launcher.permission.READ_SETTINGS",
           "com.huawei.android.launcher.permission.WRITE_SETTINGS",
-          "com.majeur.launcher.permission.UPDATE_BADGE",
-          "com.nanelabs.undugu.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+          "android.permission.READ_APP_BADGE",
           "com.oppo.launcher.permission.READ_SETTINGS",
           "com.oppo.launcher.permission.WRITE_SETTINGS",
-          "com.sec.android.provider.badge.permission.READ",
-          "com.sec.android.provider.badge.permission.WRITE",
-          "com.sonyericsson.home.permission.BROADCAST_BADGE",
-          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
           "me.everything.badger.permission.BADGE_COUNT_READ",
           "me.everything.badger.permission.BADGE_COUNT_WRITE"
         ]
@@ -219,7 +193,118 @@
       "api_level": 35,
       "abi": "x86_64",
       "arm64_translation": "install succeeded; startup failed loading the x86_64 React Native DSO",
-      "x86_64_artifacts": [],
+      "x86_64_artifacts": [
+        {
+          "source_sha": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856",
+          "app": "client",
+          "application_id": "com.nanelabs.undugu.member",
+          "label": "Undugu",
+          "file": "Undugu-client-14a792f-x86_64-staging.apk",
+          "sha256": "65d382ff375625a8e7bfe5246bfd635287dceee76aca59564e6e0857fc2795e7",
+          "embedded_bundle_sha256": "92b347e5dca87f066071683964efd0e14c5792878d12c25037dfa7796ce8282c",
+          "version": "0.1.1",
+          "version_code": 11,
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "origin": "https://api.staging.unduguvero.com",
+          "abis": [
+            "x86_64"
+          ],
+          "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+          "signing_identity": "prior staging QA signer",
+          "signature_v2_verified": true,
+          "permissions": [
+            "android.permission.INTERNET",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.RECORD_AUDIO",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.USE_BIOMETRIC",
+            "android.permission.USE_FINGERPRINT",
+            "android.permission.VIBRATE",
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            "android.permission.CAMERA",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.WAKE_LOCK",
+            "com.google.android.c2dm.permission.RECEIVE",
+            "com.nanelabs.undugu.member.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+            "com.sec.android.provider.badge.permission.READ",
+            "com.sec.android.provider.badge.permission.WRITE",
+            "com.htc.launcher.permission.READ_SETTINGS",
+            "com.htc.launcher.permission.UPDATE_SHORTCUT",
+            "com.sonyericsson.home.permission.BROADCAST_BADGE",
+            "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+            "com.anddoes.launcher.permission.UPDATE_COUNT",
+            "com.majeur.launcher.permission.UPDATE_BADGE",
+            "com.huawei.android.launcher.permission.CHANGE_BADGE",
+            "com.huawei.android.launcher.permission.READ_SETTINGS",
+            "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+            "android.permission.READ_APP_BADGE",
+            "com.oppo.launcher.permission.READ_SETTINGS",
+            "com.oppo.launcher.permission.WRITE_SETTINGS",
+            "me.everything.badger.permission.BADGE_COUNT_READ",
+            "me.everything.badger.permission.BADGE_COUNT_WRITE"
+          ],
+          "installed_bytes_verified": true
+        },
+        {
+          "source_sha": "14a792f99fa2ee2b1b874ebc20b29ea67db2c856",
+          "app": "admin",
+          "application_id": "com.nanelabs.undugu.admin",
+          "label": "Undugu Admin",
+          "file": "Undugu-admin-14a792f-x86_64-staging.apk",
+          "sha256": "2ae587a3b0e5c71c9df06285f59155179c2d2182236cefe8acbff8ab33fc9c19",
+          "embedded_bundle_sha256": "716317fcfb416a44f879c1f30cfacc51bf9d546fcccef6a21d032e9dfd0af715",
+          "version": "0.1.1",
+          "version_code": 12,
+          "min_sdk": 24,
+          "target_sdk": 36,
+          "origin": "https://api.staging.unduguvero.com",
+          "abis": [
+            "x86_64"
+          ],
+          "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+          "signing_identity": "prior staging QA signer",
+          "signature_v2_verified": true,
+          "permissions": [
+            "android.permission.INTERNET",
+            "android.permission.READ_EXTERNAL_STORAGE",
+            "android.permission.RECORD_AUDIO",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.USE_BIOMETRIC",
+            "android.permission.USE_FINGERPRINT",
+            "android.permission.VIBRATE",
+            "android.permission.WRITE_EXTERNAL_STORAGE",
+            "android.permission.CAMERA",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.ACCESS_NETWORK_STATE",
+            "android.permission.WAKE_LOCK",
+            "com.google.android.c2dm.permission.RECEIVE",
+            "com.nanelabs.undugu.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+            "com.sec.android.provider.badge.permission.READ",
+            "com.sec.android.provider.badge.permission.WRITE",
+            "com.htc.launcher.permission.READ_SETTINGS",
+            "com.htc.launcher.permission.UPDATE_SHORTCUT",
+            "com.sonyericsson.home.permission.BROADCAST_BADGE",
+            "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
+            "com.anddoes.launcher.permission.UPDATE_COUNT",
+            "com.majeur.launcher.permission.UPDATE_BADGE",
+            "com.huawei.android.launcher.permission.CHANGE_BADGE",
+            "com.huawei.android.launcher.permission.READ_SETTINGS",
+            "com.huawei.android.launcher.permission.WRITE_SETTINGS",
+            "android.permission.READ_APP_BADGE",
+            "com.oppo.launcher.permission.READ_SETTINGS",
+            "com.oppo.launcher.permission.WRITE_SETTINGS",
+            "me.everything.badger.permission.BADGE_COUNT_READ",
+            "me.everything.badger.permission.BADGE_COUNT_WRITE"
+          ],
+          "installed_bytes_verified": true
+        }
+      ],
       "lineage_staging_smoke": {
         "deployment_id": "0bab67e0-94ef-4eb5-a829-66617f6e1c96",
         "completed_apps": [
@@ -270,7 +355,124 @@
           "sha256": "ea620de0c92afb75ab1b5ad839930778e40248a1b21a4bd911526bd28a8dbcd5",
           "capture_scope": "public Welcome controls; no fixture account shown"
         }
-      ]
+      ],
+      "patched_signed_out_deep_links": [
+        {
+          "app": "client",
+          "path": "login",
+          "resolved_to_correct_package": true,
+          "launched": true,
+          "signed_out_route_observed": true
+        },
+        {
+          "app": "client",
+          "path": "finance",
+          "resolved_to_correct_package": true,
+          "launched": true,
+          "signed_out_route_observed": true
+        },
+        {
+          "app": "admin",
+          "path": "login",
+          "resolved_to_correct_package": true,
+          "launched": true,
+          "signed_out_route_observed": true
+        },
+        {
+          "app": "admin",
+          "path": "finance",
+          "resolved_to_correct_package": true,
+          "launched": true,
+          "signed_out_route_observed": true
+        }
+      ],
+      "dependency_candidate_artifacts": [
+        {
+          "app": "client",
+          "file": "Undugu-client-6cb66bb-x86_64-staging.apk",
+          "sha256": "1f0efbe05a3ce580b884f4d4dd51e85066abe41b546b4bccfbbb5b74ce38cc42",
+          "installed_bytes_verified": true
+        },
+        {
+          "app": "admin",
+          "file": "Undugu-admin-6cb66bb-x86_64-staging.apk",
+          "sha256": "2b023ca5e6cacca056a5b6dbb92ecdf868fc0fc75a4018a4887d34e5483b895b",
+          "installed_bytes_verified": true
+        }
+      ],
+      "current_welcome_captures": [
+        {
+          "app": "client",
+          "theme": "light",
+          "width_dp": 360,
+          "verified": true,
+          "description_sample_contrast": 13.394,
+          "subtitle_sample_contrast": 13.394,
+          "file": "final-client-welcome-360dp-light.png",
+          "image_sha256": "b3af6f72cc38a0fa5f26eb0e177b57e27157b24ddc64048a4ffd5eae8e3cb816",
+          "installed_apk_sha256": "65d382ff375625a8e7bfe5246bfd635287dceee76aca59564e6e0857fc2795e7",
+          "capture_scope": "public Welcome controls"
+        },
+        {
+          "app": "client",
+          "theme": "dark",
+          "width_dp": 360,
+          "verified": true,
+          "description_sample_contrast": 15.716,
+          "subtitle_sample_contrast": 15.716,
+          "file": "final-client-welcome-360dp-dark.png",
+          "image_sha256": "2ed5cfbe6068f47e6ea95c4a3ec04d90510b56d81ccb15bc44443e7e2bbe06d4",
+          "installed_apk_sha256": "65d382ff375625a8e7bfe5246bfd635287dceee76aca59564e6e0857fc2795e7",
+          "capture_scope": "public Welcome controls"
+        },
+        {
+          "app": "admin",
+          "theme": "light",
+          "width_dp": 360,
+          "verified": true,
+          "description_sample_contrast": 13.394,
+          "subtitle_sample_contrast": 13.394,
+          "file": "final-admin-welcome-360dp-light.png",
+          "image_sha256": "e86e77c1127b53e3af6d4e03bea3564797b737d167c9bcdbcdec181a6721bdda",
+          "installed_apk_sha256": "2ae587a3b0e5c71c9df06285f59155179c2d2182236cefe8acbff8ab33fc9c19",
+          "capture_scope": "public Welcome controls"
+        },
+        {
+          "app": "admin",
+          "theme": "dark",
+          "width_dp": 360,
+          "verified": true,
+          "description_sample_contrast": 15.716,
+          "subtitle_sample_contrast": 15.716,
+          "file": "final-admin-welcome-360dp-dark.png",
+          "image_sha256": "d00096dd049ba9404f7fecacf696dd5d86e845de048555b1557f52b784c73a88",
+          "installed_apk_sha256": "2ae587a3b0e5c71c9df06285f59155179c2d2182236cefe8acbff8ab33fc9c19",
+          "capture_scope": "public Welcome controls"
+        }
+      ],
+      "exact_candidate_hosted_smoke": {
+        "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+        "apps": {
+          "client": {
+            "installed_artifact_sha256": "65d382ff375625a8e7bfe5246bfd635287dceee76aca59564e6e0857fc2795e7",
+            "log_file": "final-client-exact-stage-smoke.log",
+            "password_mfa_workspace_and_finance": true,
+            "background_lock": true,
+            "password_and_mfa_reentry": true,
+            "settings": true,
+            "sign_out": true
+          },
+          "admin": {
+            "installed_artifact_sha256": "2ae587a3b0e5c71c9df06285f59155179c2d2182236cefe8acbff8ab33fc9c19",
+            "log_file": "final-admin-exact-stage-smoke.log",
+            "password_mfa_workspace_and_finance": true,
+            "background_lock": true,
+            "password_and_mfa_reentry": true,
+            "settings": true,
+            "sign_out": true
+          }
+        }
+      }
     },
     "production_signing_verified": false,
     "lineage_arm64_artifacts": [
@@ -279,115 +481,61 @@
         "file": "Undugu-Client-f5bfbf1-arm64-staging.apk",
         "sha256": "c895ba1c4179773e2f418a24a6d9fd861988c0c9ba2b44f83f0ac97ee91bef2a",
         "embedded_bundle_sha256": "801d6f295674d4a7433baba7ae0134df5d5cc58eff819fb8aea23760a32861b1",
-        "label": "Undugu",
         "application_id": "com.nanelabs.undugu.member",
-        "version": "0.1.1",
-        "version_code": 11,
         "abis": [
           "arm64-v8a"
         ],
-        "origin": "https://api.staging.unduguvero.com",
-        "min_sdk": 24,
-        "target_sdk": 36,
-        "permissions": [
-          "android.permission.ACCESS_NETWORK_STATE",
-          "android.permission.CAMERA",
-          "android.permission.INTERNET",
-          "android.permission.POST_NOTIFICATIONS",
-          "android.permission.READ_APP_BADGE",
-          "android.permission.READ_EXTERNAL_STORAGE",
-          "android.permission.RECEIVE_BOOT_COMPLETED",
-          "android.permission.RECORD_AUDIO",
-          "android.permission.SYSTEM_ALERT_WINDOW",
-          "android.permission.USE_BIOMETRIC",
-          "android.permission.USE_FINGERPRINT",
-          "android.permission.VIBRATE",
-          "android.permission.WAKE_LOCK",
-          "android.permission.WRITE_EXTERNAL_STORAGE",
-          "com.anddoes.launcher.permission.UPDATE_COUNT",
-          "com.google.android.c2dm.permission.RECEIVE",
-          "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
-          "com.htc.launcher.permission.READ_SETTINGS",
-          "com.htc.launcher.permission.UPDATE_SHORTCUT",
-          "com.huawei.android.launcher.permission.CHANGE_BADGE",
-          "com.huawei.android.launcher.permission.READ_SETTINGS",
-          "com.huawei.android.launcher.permission.WRITE_SETTINGS",
-          "com.majeur.launcher.permission.UPDATE_BADGE",
-          "com.nanelabs.undugu.member.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-          "com.oppo.launcher.permission.READ_SETTINGS",
-          "com.oppo.launcher.permission.WRITE_SETTINGS",
-          "com.sec.android.provider.badge.permission.READ",
-          "com.sec.android.provider.badge.permission.WRITE",
-          "com.sonyericsson.home.permission.BROADCAST_BADGE",
-          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
-          "me.everything.badger.permission.BADGE_COUNT_READ",
-          "me.everything.badger.permission.BADGE_COUNT_WRITE"
-        ],
-        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
-        "verified_signature_schemes": [
-          "Verified using v2 scheme (APK Signature Scheme v2): true"
-        ],
-        "signing_identity": "prior staging QA signer"
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
       },
       {
         "source_sha": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67",
         "file": "Undugu-Admin-f5bfbf1-arm64-staging.apk",
         "sha256": "07ff15b75416f30b151c984faa0134dfce624455446b4e580421477240e20391",
         "embedded_bundle_sha256": "4ef3cdbf57f705d9cb7c48d96ec14ccecfe715bc8d93c71f2d11efaa6d740c22",
-        "label": "Undugu Admin",
         "application_id": "com.nanelabs.undugu.admin",
-        "version": "0.1.1",
-        "version_code": 12,
         "abis": [
           "arm64-v8a"
         ],
-        "origin": "https://api.staging.unduguvero.com",
-        "min_sdk": 24,
-        "target_sdk": 36,
-        "permissions": [
-          "android.permission.ACCESS_NETWORK_STATE",
-          "android.permission.CAMERA",
-          "android.permission.INTERNET",
-          "android.permission.POST_NOTIFICATIONS",
-          "android.permission.READ_APP_BADGE",
-          "android.permission.READ_EXTERNAL_STORAGE",
-          "android.permission.RECEIVE_BOOT_COMPLETED",
-          "android.permission.RECORD_AUDIO",
-          "android.permission.SYSTEM_ALERT_WINDOW",
-          "android.permission.USE_BIOMETRIC",
-          "android.permission.USE_FINGERPRINT",
-          "android.permission.VIBRATE",
-          "android.permission.WAKE_LOCK",
-          "android.permission.WRITE_EXTERNAL_STORAGE",
-          "com.anddoes.launcher.permission.UPDATE_COUNT",
-          "com.google.android.c2dm.permission.RECEIVE",
-          "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
-          "com.htc.launcher.permission.READ_SETTINGS",
-          "com.htc.launcher.permission.UPDATE_SHORTCUT",
-          "com.huawei.android.launcher.permission.CHANGE_BADGE",
-          "com.huawei.android.launcher.permission.READ_SETTINGS",
-          "com.huawei.android.launcher.permission.WRITE_SETTINGS",
-          "com.majeur.launcher.permission.UPDATE_BADGE",
-          "com.nanelabs.undugu.admin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-          "com.oppo.launcher.permission.READ_SETTINGS",
-          "com.oppo.launcher.permission.WRITE_SETTINGS",
-          "com.sec.android.provider.badge.permission.READ",
-          "com.sec.android.provider.badge.permission.WRITE",
-          "com.sonyericsson.home.permission.BROADCAST_BADGE",
-          "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE",
-          "me.everything.badger.permission.BADGE_COUNT_READ",
-          "me.everything.badger.permission.BADGE_COUNT_WRITE"
-        ],
-        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
-        "verified_signature_schemes": [
-          "Verified using v2 scheme (APK Signature Scheme v2): true"
-        ],
-        "signing_identity": "prior staging QA signer"
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
       }
     ],
     "lineage_commit": "f5bfbf1e7d432a540e1b3c63dab09d24f78a5c67",
     "lineage_tree": "d18a91d18ed9caa79247c358864307e92cab5a8a",
-    "staging_merge_commit": "4412024a0ffe6b926fe8c8f6288c079bbc8483ba"
+    "staging_merge_commit": "fbf540af210da76d75a88d7128bb1b104e866bbd",
+    "develop_merge_commit": "7614da4f8c2f677ee8db98972aad769ccd05828a",
+    "dependency_candidate_commit": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+    "dependency_candidate_arm64_artifacts": [
+      {
+        "application_id": "com.nanelabs.undugu.member",
+        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "sha256": "0009f26a00441dbcd82c29f89c6838b4a540e4b2125800f9475830554a8a1f19",
+        "embedded_bundle_sha256": "801d6f295674d4a7433baba7ae0134df5d5cc58eff819fb8aea23760a32861b1",
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+        "file": "Undugu-client-6cb66bb-arm64-staging.apk"
+      },
+      {
+        "application_id": "com.nanelabs.undugu.admin",
+        "source_sha": "6cb66bbcfb8546b095c8d084dd30792bc77bf0b8",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "sha256": "d21679d73516dd4bed6a19181c6da67e84088c48f459dc00c03a7e24d087e39c",
+        "embedded_bundle_sha256": "4ef3cdbf57f705d9cb7c48d96ec14ccecfe715bc8d93c71f2d11efaa6d740c22",
+        "signer_certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+        "file": "Undugu-admin-6cb66bb-arm64-staging.apk"
+      }
+    ],
+    "previous_develop_merge_commit": "292d44c294e3e5f7ee0f776553d8e1073ea46edf",
+    "pr_ids": [
+      33,
+      34,
+      35,
+      36
+    ],
+    "previous_staging_merge_commit": "4412024a0ffe6b926fe8c8f6288c079bbc8483ba"
   },
   "hcode": {
     "staging": {
@@ -396,7 +544,7 @@
       "baseline_provider_commit_sha": null,
       "baseline_alembic_revision": "0187_exit_payout_failure",
       "candidate_source_upload_id": "8b71eb1d-653c-4764-9ea3-72737036d2b6",
-      "candidate_deployment_id": null,
+      "candidate_deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
       "backup_artifact_id": "dc413b61-999b-4447-9d01-d1db1036e239",
       "backup_transport_sha256": "83259b232a902173a92053fe04df368542e4f20fe4565088a66973a003e52147",
       "backup_restore_rehearsed": "isolated network-none PG16.15",
@@ -404,7 +552,136 @@
       "forward_recovery_source_commit": "e9bbac42de824ff1b0f24e4eb9c9c66759079643",
       "forward_recovery_source_zip_sha256": "696dace597a681c1094da94195b4f13736d3a88152bc5a03595064289a40143b",
       "latest_preflight_backup_artifact_id": "bd074889-82f1-45ec-92d8-bf2011c7df2c",
-      "latest_preflight_backup_transport_sha256": "dd460e61589bb358cab5e814048c3271ea3f7b93788b94c9b119538773979956"
+      "latest_preflight_backup_transport_sha256": "dd460e61589bb358cab5e814048c3271ea3f7b93788b94c9b119538773979956",
+      "deployment_completed_utc": "2026-12-30T06:22:44.375Z",
+      "runtime": "Dockerfile (image CMD)",
+      "provider_commit_sha": null,
+      "candidate_alembic_revision": "0188_welfare_proposal_evidence",
+      "https_ready": true,
+      "https_live": true,
+      "exact_live_contract": true,
+      "synthetic_only": true,
+      "provider_rails_disabled": true,
+      "posted_journal_batches": 29,
+      "balanced_journals": true,
+      "wallet_projections_reconciled": true,
+      "transient_https_status_during_rollout": 502,
+      "hosted_roles": [
+        {
+          "role": "foundation_admin",
+          "audience": "admin",
+          "confirmed_scope": true,
+          "finance_http": 200,
+          "wrong_audience_denied": true,
+          "signed_out_and_reuse_denied": true,
+          "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+          "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+          "synthetic_only": true
+        },
+        {
+          "role": "branch_admin",
+          "audience": "admin",
+          "confirmed_scope": true,
+          "finance_http": 200,
+          "wrong_audience_denied": true,
+          "signed_out_and_reuse_denied": true,
+          "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+          "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+          "synthetic_only": true
+        },
+        {
+          "role": "cbo_admin",
+          "audience": "admin",
+          "confirmed_scope": true,
+          "finance_http": 200,
+          "wrong_audience_denied": true,
+          "own_savings_http": 200,
+          "wrong_synthetic_scope_denied": true,
+          "signed_out_and_reuse_denied": true,
+          "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+          "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+          "synthetic_only": true
+        },
+        {
+          "role": "group_leader",
+          "audience": "admin",
+          "confirmed_scope": true,
+          "finance_http": 200,
+          "wrong_audience_denied": true,
+          "own_savings_http": 200,
+          "wrong_synthetic_scope_denied": true,
+          "signed_out_and_reuse_denied": true,
+          "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+          "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+          "synthetic_only": true
+        },
+        {
+          "role": "member",
+          "audience": "client",
+          "confirmed_scope": true,
+          "finance_http": 200,
+          "wrong_audience_denied": true,
+          "signed_out_and_reuse_denied": true,
+          "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+          "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+          "synthetic_only": true
+        }
+      ],
+      "original_synthetic_receipt_replay": {
+        "source_sha": "c4183ac0ed940b93cbaf4d48d9e92376b584f84d",
+        "deployment_id": "23dee975-0790-4514-9281-0440e5789b6c",
+        "original_receipt_replayed": true,
+        "same_journal": true,
+        "unchanged_principal_and_history": true,
+        "unchanged_wallet_projection": true,
+        "synthetic_only": true
+      },
+      "runtime_worker_sample": {
+        "observedAfterUtc": "2026-12-30T06:22:45Z",
+        "observedAtUtc": "2026-12-30T06:27:50.201Z",
+        "logRows": 21,
+        "successfulWorkerInvocations": 21,
+        "successfulWorkerKinds": 20,
+        "terminationOrNonzeroWorkerMarkers": 0,
+        "knownRolloutTransient502": true
+      },
+      "recorded_worker_state": {
+        "completed_jobs": 1,
+        "due_pending_jobs": 0,
+        "enabled_schedules": 0,
+        "expired_job_leases": 0,
+        "expired_outbox_leases": 0,
+        "inbox_records": 338,
+        "job_dead_letters": 0,
+        "outbox_dead_letters": 0,
+        "outbox_sent": 89,
+        "read_only": "on"
+      },
+      "secret_variable_names": [
+        "DATABASE_URL",
+        "PRIVATE_ASSET_ENCRYPTION_KEY",
+        "PROFILE_AVATAR_ENCRYPTION_KEY",
+        "PROOF_ENCRYPTION_KEY",
+        "PROOF_INTEGRITY_KEY",
+        "UVSE_PRESENTATION_DATABASE_HOST",
+        "UVSE_PRESENTATION_DATABASE_ROLE",
+        "UVSE_PRESENTATION_DEPLOYMENT_NONCE",
+        "WALLET_PIN_PEPPERS"
+      ],
+      "public_legal_documents": [
+        {
+          "type": "privacy_policy",
+          "version": "presentation-synthetic-hcode-1",
+          "declared_sha256": "fed85356cb3da15d00b0b1b862856c9e0d6d9b95fdd7606bf270bad37e59b930",
+          "computed_matches": true
+        },
+        {
+          "type": "terms_of_service",
+          "version": "presentation-synthetic-hcode-1",
+          "declared_sha256": "fed85356cb3da15d00b0b1b862856c9e0d6d9b95fdd7606bf270bad37e59b930",
+          "computed_matches": true
+        }
+      ]
     },
     "production": {
       "origin": "https://api.unduguvero.com",
@@ -418,7 +695,33 @@
       "provider_commit_sha": null,
       "public_apks_enabled": false,
       "lead_forms_enabled": false
-    }
+    },
+    "tls_certificates": [
+      {
+        "host": "api.unduguvero.com",
+        "verified_hostname": true,
+        "tls_version": "TLSv1.3",
+        "leaf_sha256": "899a9f980a80cc104de653f87e451c5a53955910e28c90756db818c0f28549f2",
+        "not_after": "Mar 18 21:13:27 2027 GMT",
+        "issuer_common_name": "Cloudflare TLS Issuing ECC CA 8"
+      },
+      {
+        "host": "api.staging.unduguvero.com",
+        "verified_hostname": true,
+        "tls_version": "TLSv1.3",
+        "leaf_sha256": "9907b2f48325d2bf67c07bf67d897f0623382778887bbbe95d5541f6c566acdc",
+        "not_after": "Mar 16 01:49:37 2027 GMT",
+        "issuer_common_name": "Cloudflare TLS Issuing ECC CA 4"
+      },
+      {
+        "host": "site.unduguvero.com",
+        "verified_hostname": true,
+        "tls_version": "TLSv1.3",
+        "leaf_sha256": "f48ddc03188a50c599ad2f39bc2035dab39fd288831ff713fcf502f3691de156",
+        "not_after": "Feb 16 20:14:35 2027 GMT",
+        "issuer_common_name": "WE6"
+      }
+    ]
   },
   "storage": {
     "observed_utc": "2026-12-30T05:34:20.704407+00:00",
@@ -443,5 +746,60 @@
   "approval": {
     "production_release_owner": null,
     "independent_release_reviewer": null
+  },
+  "nativekit": {
+    "main_commit": "aef5ab7818e0e130de1cef5b890c2beca4e07122",
+    "staging_commit": "3b878ef20355d7deb3145749b8722e8c577feb6a",
+    "develop_commit": "018e924304ce935b295dd018f62a406dd2e8cca4",
+    "common_tree": "bd24d4f42619442f6f662a7bf6ca9d3720413a8b",
+    "published": false,
+    "production_audit_high_or_critical": 0
+  },
+  "baseline_repository_snapshot": {
+    "uvse-api": {
+      "main": "2ea3b0f394cc211901a10b04773c11a74ea2eab5",
+      "develop": "c88cfa2f1f27b466ccec359bc1dd6aeccca6d492",
+      "staging": "ef1950d6211f6745022c4bd095fb11af1b570a24"
+    },
+    "uvse-mobile": {
+      "main": "6e187ca78ae532f02639ae450c216a2a933e87ac",
+      "develop": "c480a1c7a6a4c645832ca1315a96f54c507d32bb",
+      "staging": "9bdca46c591c5b268e1d9b583e9459f196e393e0"
+    },
+    "uvse": {
+      "main": "6e0ac110bf3ad84612050512832c49d3f4b19b6e",
+      "develop": "9fe10033db8a933302d1d39199a6558ea9c5bdee",
+      "staging": "35ec9ce15ec5e218528890f6b3dd469c67c15111"
+    },
+    "uvse-web": {
+      "main": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
+      "develop": "6344b9e34a3e4618219a256a9a9ce9e224fb38da",
+      "staging": "6344b9e34a3e4618219a256a9a9ce9e224fb38da"
+    },
+    "uvse-site": {
+      "main": "29f49b10c1a5c024e6a4d43af02880f46627c709",
+      "develop": "29f49b10c1a5c024e6a4d43af02880f46627c709",
+      "staging": "29f49b10c1a5c024e6a4d43af02880f46627c709"
+    },
+    "uvse-nativekit": {
+      "main": "745049dfb5018506ffae8a2b2a4f58e054f77845",
+      "develop": "745049dfb5018506ffae8a2b2a4f58e054f77845",
+      "staging": "745049dfb5018506ffae8a2b2a4f58e054f77845"
+    },
+    "uvse-surfacekit": {
+      "main": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
+      "develop": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4",
+      "staging": "3e79f11fd970d5bdc269d3a0a70278df7375b8d4"
+    },
+    "uvse-design-tokens": {
+      "main": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
+      "develop": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf",
+      "staging": "dbb482fcc5d0af69886d86e4ff81e48e69ef1bdf"
+    },
+    "unduguvero-workspace": {
+      "main": "6e52f689a77cd30ae70027c92404fe0e65b65443",
+      "develop": "6e52f689a77cd30ae70027c92404fe0e65b65443",
+      "staging": "6e52f689a77cd30ae70027c92404fe0e65b65443"
+    }
   }
 }
