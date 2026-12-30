@@ -88,7 +88,7 @@
   "contracts": {
     "semantic_match": true,
     "paths": 486,
-    "canonical_openapi_export_sha256": "344169563036f8ab8d1e31d6bb936dee7d0916fcd8f3ae6c346e3ffb8e483904"
+    "canonical_export_sha256": "344169563036f8ab8d1e31d6bb936dee7d0916fcd8f3ae6c346e3ffb8e483904"
   },
   "mobile": {
     "develop_commit": "c480a1c7a6a4c645832ca1315a96f54c507d32bb",
