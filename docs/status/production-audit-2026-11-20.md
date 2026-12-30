@@ -1,5 +1,7 @@
 # UVSE production-readiness audit — 20 November 2026
 
+> **30 December 2026 Android release reconciliation.** Use the [current candidate evidence](../release/2026-12-30/08-PRODUCTION-GATES-AND-ROLLBACK.md) for exact API and Mobile sources, staged recovery, signed APKs, current device scope and remaining approvals. The independent marketing site is live on HCode. Public APK links and lead forms remain inactive. Production remains **NO-GO**.
+
 > **7 December 2026 implementation closeout.** The current [action register](../audit/AUDIT_ACTION_REGISTER_2026-12-07.json) and [evidence record](../audit/AUDIT_EVIDENCE_2026-12-07.json) track four merged implementation PRs and the still-open Mobile PR #12. Mobile quality CI passed; its Admin and Client Android jobs are pending. The source changes do not constitute a signed release, complete provenance, production deployment, provider acceptance, backup restore, independent approval or device acceptance. Production remains **NO-GO**.
 
 > **3 December 2026 repository and evidence review.** [Current reconciliation record](2026-12-03-repository-reconciliation.md) separates exact source/CI results, current hosted metadata, independently checked UVSE APK identity and dated supplied device observations. All 16 launch-gate states, the 97 approved finance decisions and **NO-GO** remain unchanged. Real provider settlement, hosted-backup restore, complete source/artifact binding, remaining genuine role/business journeys and independent release approvals remain open; general Web parity stays deferred.

@@ -3,6 +3,8 @@ title: Implementation Milestones and Acceptance Plan
 description: Sequence hub and ecosystem work safely, recording what has actually passed.
 ---
 
+> **30 December 2026 Android release reconciliation.** Use the [current candidate evidence](../release/2026-12-30/09-CLOSEOUT-AND-NEXT-GOAL.md) for exact API and Mobile sources, staged recovery, signed APKs, current device scope and remaining approvals. The independent marketing site is live on HCode. Public APK links and lead forms remain inactive. Production remains **NO-GO**.
+
 > **7 December 2026 audit reconciliation:** The initial launch scope is Android Client/Admin, with iOS and lending/loans deferred; all other approved Finance and Grow work remains in scope. The Admin `/approvals` route is present on current Mobile main, correcting the older feature-matrix entry, but source presence is not acceptance. The Africa/Nairobi personal-goal timezone is configured; goal withdrawal/settlement acceptance remains open. Production remains **NO-GO**. This addendum supersedes conflicting older scope/status wording below without rewriting historical evidence.
 
 > **2 December presentation follow-up.** The current signed Admin and Client cold-started on the physical A16. The isolated signed Client completed provider deposit, withdrawal and full reversal with balanced PostgreSQL journals. Real provider acceptance, remaining role journeys and exact HCode backup restoration remain open. [Current presentation checkpoint](../status/2026-12-01-presentation-closeout.md)
